@@ -85,3 +85,12 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | aws and azure to google-cloud, workload identity | `aws/login-everything`, `aws/staff-admin`, `azure/login-resources`, `azure/app-contributor` | `google-cloud/app-outside` | `google-cloud/name-the-outside-system` → smaller |
 
 Left out: Google sign-in for Entra guests (the page is about Gmail users), and a repository file that adds to Cursor's list of commands that run without asking (no page describes it as a connection to GitHub).
+
+## Changed while building
+
+The pages didn't support everything above. [GAPS.md](../GAPS.md) says why items were left out.
+
+- google-workspace: `second-approval` is out. `staff-shared-files` and `app-user-data` are "if-made", because the first has no stated default and the second needs somebody to allow an app.
+- aws: `staff-public-files` is "if-made" and about S3 storage only.
+- cursor: `app-send-out` is "if-made", because only cloud agents do it.
+- digitalocean to github: no setting cuts it.
