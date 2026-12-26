@@ -12,7 +12,12 @@ What the site leaves out or can't say, and why. Products that aren't covered at 
 | DigitalOcean and GitHub | A setting that limits what App Platform may read on GitHub | No page we opened says how the access is given, so we can't say that choosing repositories limits it |
 | GitHub and Cursor | A file in a repository that adds to the list of commands Cursor runs without asking | The page describes the file, not a connection to GitHub |
 | Google Workspace and Entra ID | Guests who sign in with Google | The page is about Gmail users, not about company accounts |
-| Password reset by email, other than for AWS and GitHub | A link from the mailbox to nearly every other product | We only show it where a vendor's page describes it. This is the biggest known gap: whoever reads your email can often reset other passwords |
+| Password reset by email, other than for AWS and GitHub | A link from the mailbox to nearly every other product | We only show it where a vendor's page describes it for somebody who isn't signed in. DigitalOcean's page names a reset by email, but only inside the control panel; the link through signing in with Google covers the same lines. This is the biggest known gap: whoever reads your email can often reset other passwords |
+| Google Workspace | A super administrator who sets a new password for a coworker and signs in to other products as that coworker | The site follows one person's login. It says that the administrator login controls users and passwords |
+| GitHub and DigitalOcean | Changed code that App Platform puts online by itself | The page says that an app can redeploy when its branch changes. We have no line at DigitalOcean for "the app you run there" yet |
+| GitHub and Azure | An Azure password stored in GitHub for workflows | The page says that such passwords can be stored, not what they open. The links to AWS and Google Cloud are there |
+| Cursor and AWS | AWS keys entered in Cursor's settings to use its models | The page doesn't say whether somebody with the login can read the key back |
+| GitHub | SSH keys, deploy keys and fine-grained tokens | The list of keys shows the widest kind, the classic token |
 | Google Workspace | The same link from an app or a program that may read a mailbox | The pages on resets speak of the person who gets the email. An app that may read all mail could read that one too |
 
 ### Open questions

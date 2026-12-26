@@ -7,7 +7,8 @@
     "github/staff-main-branch",
     "github/key-classic-token",
     "github/app-installed-repos",
-    "github/app-workflow-write"
+    "github/app-workflow-write",
+    "github/app-propose-code"
   ],
   "gives": [
     "azure/app-outside"

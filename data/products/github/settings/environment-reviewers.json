@@ -14,7 +14,7 @@
   "advice_from": "vendor",
   "plan": {
     "needs": "paid-for-private",
-    "note": "Public repositories: every current GitHub plan. Private repositories need GitHub Enterprise for required reviewers."
+    "note": "Public repositories: every current GitHub plan. Private repositories need GitHub Enterprise for required reviewers. Making a public repository private can end the protection."
   },
   "audience": "everyone",
   "who": "A repository administrator",
@@ -70,6 +70,16 @@
         "limit"
       ],
       "quote": "Anyone that can edit workflows in the repository can create environments via a workflow file, but only repository admins can configure the environment.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "If you convert a repository from public to private, any configured protection rules or environment secrets will be ignored, and you will not be able to configure any environments.",
       "from": "vendor",
       "source_name": "GitHub Docs, Managing environments for deployment",
       "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",

@@ -46,7 +46,7 @@ test("the results come in the order of the specification", async ({ page }) => {
   await page.goto(stack("google-workspace", "github", "aws", "slack"));
   await ready(page);
   await expect(page.locator("#output")).toContainText("1 of your 4 products isn't covered, so this list is incomplete");
-  await expect(page.locator("#output")).toContainText("After every change, your login still reaches 8 of 10 lines, 7 of them smaller.");
+  await expect(page.locator("#output")).toContainText("After every change, your login still reaches 8 of 11 lines, 7 of them smaller.");
   await expect(page.locator("#output")).toContainText("If you connected them");
   await expect(page.locator("#output")).toContainText("Through Google Workspace, with");
   await expect(page.locator("#output h3")).toHaveText([/^Google Workspace/, /^GitHub/, /AWS/, "Keeping people out", "The ten changes that cut the most", "Checklist, by product", "Products that aren't covered"]);

@@ -5,7 +5,7 @@
     {
       "thing": "staff-shared-files",
       "to": {
-        "smaller": "Trusted domains, if you keep any, still get files. Gemini Notebook has its own sharing settings."
+        "smaller": "Trusted domains, if you keep any, still get files. Files can still be downloaded and passed on. Gemini Notebook has its own settings."
       }
     }
   ],

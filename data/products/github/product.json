@@ -198,9 +198,9 @@
     {
       "id": "app-workflow-write",
       "way": "app",
-      "text": "A hijacked automated workflow changes the code of its repository",
+      "text": "A hijacked automated workflow reads stored keys and changes its repository's code",
       "when": "older",
-      "when_note": "Only if workflows are given write access. New organizations start them with read access.",
+      "when_note": "It changes code only if workflows are given write access. New organizations start them with read access.",
       "evidence": [
         {
           "supports": [
@@ -228,7 +228,8 @@
       "id": "staff-main-branch",
       "way": "staff",
       "text": "Put code straight into the live branch",
-      "when": "default",
+      "when": "if-made",
+      "when_note": "Only if the coworker has write access to the repository. New members can only read.",
       "evidence": [
         {
           "supports": [
@@ -249,6 +250,16 @@
           "source_name": "GitHub Docs, Available rules for rulesets",
           "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
           "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, members of an organization will have Read permissions to the organization's public repositories.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Setting base permissions for an organization",
+          "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization",
+          "read": "2026-12-26"
         }
       ]
     },
@@ -256,7 +267,8 @@
       "id": "staff-workflow-secrets",
       "way": "staff",
       "text": "Use the passwords and keys stored for automated workflows",
-      "when": "default",
+      "when": "if-made",
+      "when_note": "Only if the coworker has write access to the repository. New members can only read.",
       "evidence": [
         {
           "supports": [
@@ -266,6 +278,16 @@
           "from": "vendor",
           "source_name": "GitHub Docs, Secure use reference",
           "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, members of an organization will have Read permissions to the organization's public repositories.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Setting base permissions for an organization",
+          "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization",
           "read": "2026-12-26"
         }
       ]

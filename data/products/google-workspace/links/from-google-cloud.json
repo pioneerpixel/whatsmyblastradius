@@ -4,7 +4,8 @@
   "type": "oauth-app",
   "needs": [
     "google-cloud/login-projects",
-    "google-cloud/app-default-editor"
+    "google-cloud/app-default-editor",
+    "google-cloud/key-service-account"
   ],
   "gives": [
     "google-workspace/app-domain-wide"
@@ -24,7 +25,7 @@
       ]
     }
   ],
-  "before": "If you connected them, an attacker who controls the Google Cloud project of a delegated service account may reach all users' data.",
+  "before": "If you connected them, an attacker with a key of a delegated service account, or control of its Google Cloud project, may reach all users' data.",
   "after": "With narrow scopes the service account still reaches every user, but only for those kinds of data.",
   "evidence": [
     {
@@ -62,6 +63,16 @@
         "limit"
       ],
       "quote": "Although OAuth scopes don't restrict which users the service account can impersonate, they restrict the types of user data that the service account can access.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Domain-wide delegation best practices",
+      "url": "https://knowledge.workspace.google.com/admin/apps/domain-wide-delegation-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "This limits service account impersonation through service account keys.",
       "from": "vendor",
       "source_name": "Google Workspace Help, Domain-wide delegation best practices",
       "url": "https://knowledge.workspace.google.com/admin/apps/domain-wide-delegation-best-practices",

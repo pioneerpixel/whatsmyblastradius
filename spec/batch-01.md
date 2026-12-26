@@ -61,7 +61,7 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 
 ## Links
 
-"Workflow things" are `github/login-code`, `github/staff-main-branch`, `github/key-classic-token`, `github/app-installed-repos` and `github/app-workflow-write`.
+"Workflow things" are `github/login-code`, `github/staff-main-branch`, `github/key-classic-token`, `github/app-installed-repos`, `github/app-propose-code` and `github/app-workflow-write`.
 
 | File | Needs any of | Gives | Cuts |
 | --- | --- | --- | --- |
@@ -69,14 +69,17 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | github to google-cloud, workflow identity | workflow things | `google-cloud/app-outside` | `google-cloud/name-the-outside-system` → smaller |
 | github to azure, workflow identity | workflow things | `azure/app-outside` | `azure/name-the-outside-system` → smaller |
 | github to digitalocean, stored token | workflow things, `github/staff-workflow-secrets` | `digitalocean/key-full-token` | `digitalocean/custom-token-scopes` → smaller |
+| github to aws, stored key | workflow things, `github/staff-workflow-secrets` | `aws/key-long-lived` | `aws/temporary-credentials` → removed |
+| github to google-cloud, stored key | the same | `google-cloud/key-service-account` | `google-cloud/no-service-account-keys` → removed |
 | github to digitalocean, sign-in | `github/login-account` | all `digitalocean/login-` things | none: secure sign-in accepts GitHub |
-| digitalocean to github, App Platform | `digitalocean/login-resources` | `github/app-read-code` | `github/selected-repositories` → smaller |
+| digitalocean to github, App Platform | `digitalocean/login-resources`, `digitalocean/staff-full`, `digitalocean/key-full-token` | `github/app-read-code` | none |
 | cursor to github, GitHub app | `cursor/login-repos`, `cursor/app-send-out` | `github/app-propose-code` | `github/selected-repositories` → smaller |
 | cursor to aws, agent identity | `cursor/login-cloud-secrets`, `cursor/app-send-out` | `aws/app-role` | `aws/name-the-outside-system` → smaller |
 | cursor to google-cloud, agent identity | the same | `google-cloud/app-outside` | `google-cloud/name-the-outside-system` → smaller |
 | cursor to azure, agent identity | the same | `azure/app-outside` | `azure/name-the-outside-system` → smaller |
 | google-workspace to google-cloud, same accounts | `google-workspace/login-admin` | `google-cloud/login-grant`, `google-cloud/login-projects` | `google-workspace/separate-admin-account` → removed |
-| google-cloud to google-workspace, domain-wide delegation | `google-cloud/login-projects`, `google-cloud/app-default-editor` | `google-workspace/app-domain-wide` | `google-workspace/narrow-domain-wide` → smaller |
+| google-workspace to google-cloud, the everyday login | `google-workspace/login-account` | `google-cloud/login-projects`, `google-cloud/login-grant` | `google-cloud/separate-org-admin` → grant removed. With `google-cloud/no-basic-roles` → projects smaller |
+| google-cloud to google-workspace, domain-wide delegation | `google-cloud/login-projects`, `google-cloud/app-default-editor`, `google-cloud/key-service-account` | `google-workspace/app-domain-wide` | `google-workspace/narrow-domain-wide` → smaller |
 | google-workspace to github, sign in with Google | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → smaller: a passkey saved in the Google account still opens it |
 | google-workspace to github, password reset by email | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → smaller, for the same reason |
 | google-workspace to aws, password reset by email | `google-workspace/login-account` | `aws/login-everything`, `aws/login-root-only` | `aws/root-mfa` → smaller: the mailbox and the phone together still open it |
@@ -84,7 +87,7 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | google-workspace to aws, company sign-in | `google-workspace/login-account` | `aws/login-assigned` | `aws/narrow-everyday-rights` → smaller |
 | google-workspace and entra to cursor, company sign-in | `google-workspace/login-account`, `entra/login-directory` | all `cursor/login-` things | none |
 | entra to azure, elevated access | `entra/login-azure` | all `azure/login-` things | `entra/separate-admin-account` → removed. `entra/just-in-time` → smaller |
-| aws and azure to google-cloud, workload identity | `aws/login-everything`, `aws/staff-admin`, `azure/login-resources`, `azure/app-contributor` | `google-cloud/app-outside` | `google-cloud/name-the-outside-system` → smaller |
+| aws and azure to google-cloud, workload identity | every AWS thing except `login-root-only` and `staff-public-files`, `azure/login-resources`, `azure/app-contributor`, `azure/app-outside`, `azure/staff-owners` | `google-cloud/app-outside` | `google-cloud/name-the-outside-system` → smaller |
 
 Left out: Google sign-in for Entra guests (the page is about Gmail users), and a repository file that adds to Cursor's list of commands that run without asking (no page describes it as a connection to GitHub).
 
@@ -95,4 +98,5 @@ The pages didn't support everything above. [GAPS.md](../GAPS.md) says why items 
 - google-workspace: `second-approval` is out. `staff-shared-files` and `app-user-data` are "if-made", because the first has no stated default and the second needs somebody to allow an app.
 - aws: `staff-public-files` is "if-made" and about S3 storage only.
 - cursor: `app-send-out` is "if-made", because only cloud agents do it.
-- digitalocean to github: no setting cuts it.
+- digitalocean: `staff-full` is "if-made", because no page says which role a new member gets.
+- github: `staff-main-branch` and `staff-workflow-secrets` are "if-made", because new members can only read.

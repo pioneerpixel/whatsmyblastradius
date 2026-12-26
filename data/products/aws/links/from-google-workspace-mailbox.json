@@ -62,6 +62,16 @@
       "source_name": "AWS Identity and Access Management User Guide, Multi-factor authentication for AWS account root user",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
       "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "These use credential managers from providers such as Google, Apple, Microsoft accounts, and third-party services like 1Password, Dashlane, and Bitwarden as a second factor.",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
     }
   ]
 }

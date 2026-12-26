@@ -12,7 +12,7 @@
     }
   ],
   "default": "The vendor doesn't say",
-  "recommended": "Give each super administrator two accounts. Use the super admin one only for admin tasks, and remove admin roles from the everyday account.",
+  "recommended": "Give each super administrator two accounts. Use the super admin one only for admin tasks, and remove admin roles from the everyday one. Don't use your everyday mailbox for its recovery.",
   "advice_from": "vendor",
   "plan": {
     "needs": "none",
@@ -95,6 +95,16 @@
       "from": "vendor",
       "source_name": "Google Workspace Help, Make a user an admin",
       "url": "https://knowledge.workspace.google.com/admin/users/make-a-user-an-admin",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "If super admin account self-recovery is turned on, super admins who added recovery options to their accounts can reset their password using email or phone recovery options.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+      "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
       "read": "2026-12-26"
     }
   ]

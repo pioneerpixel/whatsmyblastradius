@@ -9,7 +9,13 @@
     "aws/login-everything",
     "aws/staff-admin",
     "azure/login-resources",
-    "azure/app-contributor"
+    "azure/app-contributor",
+    "aws/login-assigned",
+    "aws/key-root",
+    "aws/key-long-lived",
+    "aws/app-role",
+    "azure/staff-owners",
+    "azure/app-outside"
   ],
   "gives": [
     "google-cloud/app-outside"
@@ -29,7 +35,7 @@
       ]
     }
   ],
-  "before": "If you connected them, an attacker who controls the AWS account or Azure subscription may use what Google Cloud gave to it.",
+  "before": "If you connected them, an attacker with an AWS or Azure login, key or role that Google Cloud trusts may use what Google Cloud gave to it.",
   "after": "The named role or account still reaches Google Cloud, so whoever can use it does too.",
   "evidence": [
     {

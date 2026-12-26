@@ -5,7 +5,7 @@
     {
       "thing": "app-workflow-write",
       "to": {
-        "smaller": "A workflow file that asks for write access still gets it, and anyone with write access can edit it."
+        "smaller": "Stored passwords and keys stay within reach, and a workflow file that asks for write access gets it."
       }
     }
   ],

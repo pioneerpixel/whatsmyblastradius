@@ -121,7 +121,8 @@
       "way": "staff",
       "text": "A coworker on the team manages servers, databases and files",
       "whole": true,
-      "when": "default",
+      "when": "if-made",
+      "when_note": "Only if somebody on your team has a role that allows this.",
       "evidence": [
         {
           "supports": [

@@ -5,7 +5,7 @@
     {
       "thing": "key-classic-token",
       "to": {
-        "smaller": "The owner's own repositories, and public ones of the organization, stay within reach."
+        "smaller": "Their own repositories, other organizations, public ones, and SSH keys the token made stay within reach."
       }
     }
   ],

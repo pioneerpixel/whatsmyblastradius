@@ -1,0 +1,64 @@
+{
+  "from": "github",
+  "to": "google-cloud",
+  "type": "token",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code",
+    "github/staff-workflow-secrets"
+  ],
+  "gives": [
+    "google-cloud/key-service-account"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "google-cloud/no-service-account-keys"
+      ],
+      "limits": [
+        {
+          "thing": "google-cloud/key-service-account",
+          "to": "removed"
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by storing a Google Cloud key in GitHub, an attacker who can change the code that a workflow runs may get that key.",
+  "after": "The old key no longer works. Workflows then sign in without a stored key, and that way in stays within reach.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "OpenID Connect (OIDC) allows your GitHub Actions workflows to access resources in Google Cloud Platform (GCP), without needing to store the GCP credentials as long-lived GitHub secrets.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configuring OpenID Connect in Google Cloud Platform",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-google-cloud-platform",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Any user with write access to your repository has read access to all secrets configured in your repository.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "By default, service account keys that you create and download from IAM don't have an expiry time and stay valid until you delete them.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Best practices for managing service account keys",
+      "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys",
+      "read": "2026-12-26"
+    }
+  ]
+}

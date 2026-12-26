@@ -19,7 +19,7 @@
   "audience": "organizations",
   "who": "A team owner",
   "undo": "Team owners change roles. A coworker who isn't an owner can't give the old role back.",
-  "existing": "Change the role of people already on the team. Their tokens lose removed rights too.",
+  "existing": "Change the role of people already on the team. Their tokens lose removed rights too. The vendor doesn't say so for storage keys, so replace those.",
   "could_break": "New products are not added to custom roles until you edit them.",
   "lockout": "Work or deploys that need a right the role lacks are refused.",
   "way_back": "Before: note each person's role. After: an owner changes the role again.",

@@ -14,7 +14,7 @@
   "existing": "It applies to sign-ins. The vendor doesn't say that it ends apps or tokens that already have access.",
   "could_break": "Users who haven't enrolled by the date can't sign in.",
   "lockout": "Users who don't meet the policy are locked out of their accounts.",
-  "way_back": "Before: have users enroll and save backup codes. After: put a locked-out user in a group where 2-Step Verification isn't enforced.",
+  "way_back": "Before: have users enroll and save backup codes. After: put a locked-out user in a group without enforcement. That doesn't work for administrators, who need another super administrator.",
   "check": "Open Reporting, User Reports, Security to see who has enrolled and where it is enforced.",
   "evidence": [
     {
@@ -45,6 +45,16 @@
       "from": "vendor",
       "source_name": "Google Workspace Help, Avoid account lockouts when 2-Step Verification is enforced by your organization",
       "url": "https://knowledge.workspace.google.com/admin/security/avoid-account-lockouts-when-2-step-verification-is-enforced-by-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Admins subject to the Google-set 2SV enforcement policy cannot bypass it.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, About 2SV enforcement for admins",
+      "url": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins",
       "read": "2026-12-26"
     }
   ]

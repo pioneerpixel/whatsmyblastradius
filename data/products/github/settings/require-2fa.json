@@ -14,7 +14,7 @@
   "existing": "People without it lose access at once. Outside collaborators without it are removed. The vendor doesn't say what happens to tokens and apps.",
   "could_break": "Bots and shared accounts without it can be removed and lose access.",
   "lockout": "Members without it can't reach the organization, nor can those with text messages set up if you allow only stronger methods. Outside collaborators are removed.",
-  "way_back": "Before: ask everybody to set it up. After: removed people can be reinstated within three months if they turn it on.",
+  "way_back": "Before: turn it on for your own account and ask everybody to do the same. After: an owner can switch the rule off, and removed people can be reinstated within three months.",
   "check": "The organization's People page shows who uses two-factor authentication.",
   "evidence": [
     {
@@ -42,6 +42,16 @@
         "default"
       ],
       "quote": "As of March 2023, GitHub required all users who contribute code on GitHub.com to enable one or more forms of two-factor authentication (2FA).",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Before you can require organization members, outside collaborators, and billing managers to use two-factor authentication, you must enable 2FA for your account.",
       "from": "vendor",
       "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
       "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",

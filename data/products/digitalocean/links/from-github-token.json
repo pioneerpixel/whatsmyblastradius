@@ -8,7 +8,8 @@
     "github/key-classic-token",
     "github/app-installed-repos",
     "github/app-workflow-write",
-    "github/staff-workflow-secrets"
+    "github/staff-workflow-secrets",
+    "github/app-propose-code"
   ],
   "gives": [
     "digitalocean/key-full-token"
@@ -45,7 +46,7 @@
       "supports": [
         "link"
       ],
-      "quote": "The API token authenticates your workflow’s deployment to App Platform.",
+      "quote": "This workflow runs when you open a pull request in your repository.",
       "from": "vendor",
       "source_name": "DigitalOcean Docs, How to Deploy using GitHub Actions",
       "url": "https://docs.digitalocean.com/products/app-platform/how-to/deploy-from-github-actions/",

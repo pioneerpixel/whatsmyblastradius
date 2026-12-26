@@ -3,7 +3,9 @@
   "to": "github",
   "type": "oauth-app",
   "needs": [
-    "digitalocean/login-resources"
+    "digitalocean/login-resources",
+    "digitalocean/staff-full",
+    "digitalocean/key-full-token"
   ],
   "gives": [
     "github/app-read-code"

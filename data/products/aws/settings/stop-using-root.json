@@ -8,7 +8,7 @@
     }
   ],
   "default": "A new account starts with the root user, which has access to everything.",
-  "recommended": "Make a separate administrator for everyday work. Keep the root login apart and use it only for tasks that need it.",
+  "recommended": "Make a separate administrator for everyday work. Keep the root login apart, with an email address used for nothing else, and use it only for tasks that need it.",
   "advice_from": "vendor",
   "plan": {
     "needs": "none",
@@ -51,6 +51,16 @@
       "from": "vendor",
       "source_name": "AWS documentation, AWS account root user",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "The email address used for the root user should not be used for other purposes.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Root user best practices for your AWS account",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
       "read": "2026-12-26"
     }
   ]

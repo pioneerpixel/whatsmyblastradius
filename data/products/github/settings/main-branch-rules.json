@@ -10,7 +10,7 @@
     }
   ],
   "default": "The vendor doesn't say",
-  "recommended": "Add a ruleset for the main branch that requires a pull request with at least one approval. Keep the bypass list short, without the coworkers it is meant for.",
+  "recommended": "Require a pull request with at least one approval for the main branch. Dismiss old approvals when new changes are pushed, and don't let workflows approve. Keep the coworkers it is meant for off the bypass list.",
   "advice_from": "ours",
   "plan": {
     "needs": "paid-for-private",
@@ -21,8 +21,8 @@
   "undo": "Only repository administrators, or a role with the right to edit rules, can change rulesets. This holds for a coworker without it.",
   "existing": "Check who is on the bypass list and which other branches go live.",
   "could_break": "Scripts that push straight to the branch are refused.",
-  "lockout": "A deploy or script that pushes straight to the branch stops.",
-  "way_back": "Before: find what pushes to the branch. After: a repository administrator can disable the ruleset.",
+  "lockout": "A deploy or script that pushes straight to the branch stops. If nobody else can approve, no change reaches the branch.",
+  "way_back": "Before: find what pushes to the branch, and make sure a second person with write access can review. After: a repository administrator can disable the ruleset.",
   "check": "Open the repository's Settings, Rulesets, and see that the ruleset is Active.",
   "evidence": [
     {
@@ -63,6 +63,16 @@
       "from": "vendor",
       "source_name": "GitHub Docs, About rulesets",
       "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Optionally, you can choose to dismiss stale pull request approvals when commits are pushed that affect the diff in the pull request.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Available rules for rulesets",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
       "read": "2026-12-26"
     }
   ]
