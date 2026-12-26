@@ -4,7 +4,7 @@
   "limits": [],
   "default": "Off until an owner turns it on. GitHub already asks many people who contribute code to use it.",
   "recommended": "Require two-factor authentication, and allow only the stronger methods, such as passkeys, security keys or authenticator apps.",
-  "advice_from": "vendor",
+  "advice_from": "ours",
   "plan": {
     "needs": "none",
     "note": "GitHub's page names no paid plan"
@@ -13,20 +13,10 @@
   "who": "An organization owner",
   "existing": "People without it lose access at once. Outside collaborators without it are removed. The vendor doesn't say what happens to tokens and apps.",
   "could_break": "Bots and shared accounts without it can be removed and lose access.",
-  "lockout": "Members without it can't reach the organization. Outside collaborators without it are removed.",
+  "lockout": "Members without it can't reach the organization, nor can those with text messages set up if you allow only stronger methods. Outside collaborators are removed.",
   "way_back": "Before: ask everybody to set it up. After: removed people can be reinstated within three months if they turn it on.",
   "check": "The organization's People page shows who uses two-factor authentication.",
   "evidence": [
-    {
-      "supports": [
-        "recommendation"
-      ],
-      "quote": "If you didn't receive a notification, then you were not part of a group required to enable 2FA, though we strongly recommend it.",
-      "from": "vendor",
-      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
-      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
-      "read": "2026-12-26"
-    },
     {
       "supports": [
         "lockout"

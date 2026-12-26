@@ -26,3 +26,5 @@ What the site leaves out or can't say, and why. Products that aren't covered at 
 | Azure | Whether an approver can approve their own request for a role on Azure resources. The page about Entra roles says no |
 | Azure | A newer kind of federated credential, in preview, may allow patterns instead of one exact name |
 | Cursor | The defaults of the list of allowed outside tools and of company sign-in, and what that list can break |
+| GitHub | A plain sentence that says who may change the live branch if no rule protects it. The page says that people with write access push to a project, and that a rule can stop them |
+| GitHub, Google Cloud, Azure | Whether every app that may change code can also change the workflow files. We only say that it can change the code a workflow runs |

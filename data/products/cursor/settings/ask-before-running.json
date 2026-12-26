@@ -5,12 +5,12 @@
     {
       "thing": "app-commands",
       "to": {
-        "smaller": "Commands you approve or allowlist still run. The vendor says this is no hard security boundary."
+        "smaller": "Commands you approve or allowlist still run, and so may commands in the sandbox. The vendor calls this no hard security boundary."
       }
     }
   ],
   "default": "Terminal commands need your approval by default.",
-  "recommended": "Turn off Run Everything. Under Settings > Agents > Approvals & Execution, pick Allowlist and keep the list empty or very short.",
+  "recommended": "Turn off Run Everything. Pick Allowlist with a very short list and without sandboxing. The vendor calls Auto-review the best start for most people: it asks less often.",
   "advice_from": "ours",
   "plan": {
     "needs": "none",

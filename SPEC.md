@@ -54,7 +54,7 @@ For every way in of every chosen product, "before" (the vendor's defaults) and "
 So in a chain A to B to C, C is reached only if what the attacker gets in B is enough to use the link to C. "After" can never be larger than "before": it starts with the same or less, and every link gives the
 same or less. Each thing shows one shortest path. If two are equally short, the one with the link ID that sorts first.
 
-**Worked example.** Workspace has `login-account` and `login-admin`, GitHub `login-code` and `staff-main-branch`, AWS `app-role`. Workspace to GitHub (sign in with Google) needs `login-account`, gives `login-code`, and is cut by
+**Worked example**, simpler than the real data. Workspace has `login-account` and `login-admin`, GitHub `login-code` and `staff-main-branch`, AWS `app-role`. Workspace to GitHub (sign in with Google) needs `login-account`, gives `login-code`, and is cut by
 GitHub's second sign-in step (removed). GitHub to AWS (deploy workflow) needs `login-code` or `staff-main-branch`, gives `app-role`, and is made smaller by AWS's setting "name the repository". That setting also makes AWS's own
 `app-role` smaller. A separate administrator account removes `login-admin`. A rule for the main branch makes `staff-main-branch` smaller.
 

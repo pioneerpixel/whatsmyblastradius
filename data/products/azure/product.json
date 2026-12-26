@@ -27,44 +27,6 @@
               84
             ]
           }
-        },
-        {
-          "supports": [
-            "default"
-          ],
-          "quote": "The account that is used to sign up for Azure is automatically set as both the Account Administrator and Service Administrator.",
-          "from": "vendor",
-          "source_name": "Azure docs, Azure roles, Microsoft Entra roles, and classic subscription administrator roles",
-          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
-          "read": "2026-12-26",
-          "repo": {
-            "repository": "MicrosoftDocs/azure-docs",
-            "file": "articles/role-based-access-control/rbac-and-directory-admin-roles.md",
-            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
-            "lines": [
-              101,
-              101
-            ]
-          }
-        },
-        {
-          "supports": [
-            "reach"
-          ],
-          "quote": "The Service Administrator and the Co-Administrators had the equivalent access of users who have been assigned the Owner role (an Azure role) at the subscription scope.",
-          "from": "vendor",
-          "source_name": "Azure docs, Azure roles, Microsoft Entra roles, and classic subscription administrator roles",
-          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
-          "read": "2026-12-26",
-          "repo": {
-            "repository": "MicrosoftDocs/azure-docs",
-            "file": "articles/role-based-access-control/rbac-and-directory-admin-roles.md",
-            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
-            "lines": [
-              101,
-              101
-            ]
-          }
         }
       ]
     },

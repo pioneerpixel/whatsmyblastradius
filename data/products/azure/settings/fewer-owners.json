@@ -18,7 +18,7 @@
   },
   "audience": "everyone",
   "who": "An Owner or User Access Administrator",
-  "undo": "Only somebody who can assign roles gives Owner back, and a removed person can't unless they hold another such role.",
+  "undo": "Only somebody who can assign roles gives Owner back. A removed person can't, unless they hold another such role or are Global Administrator in Entra ID.",
   "existing": "Also remove Owner grants at management group level, and other roles that can assign roles.",
   "could_break": "A person or program that relied on Owner is refused.",
   "lockout": "If you remove every Owner, nobody may be able to manage access.",

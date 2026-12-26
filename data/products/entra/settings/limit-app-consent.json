@@ -5,12 +5,12 @@
     {
       "thing": "app-consent",
       "to": {
-        "smaller": "People can still allow apps from verified publishers, and apps allowed earlier keep their access."
+        "smaller": "Apps allowed earlier keep access. Unless you turn consent off, people can still allow verified or own apps low-risk access."
       }
     }
   ],
   "default": "All users may allow apps for permissions that don't need an administrator.",
-  "recommended": "Allow user consent only for apps from verified publishers, or turn it off. Then review the apps already allowed and revoke the rest.",
+  "recommended": "Allow user consent only for apps from verified publishers, with permissions you class as low risk, or turn it off. Then review the apps already allowed and revoke the rest.",
   "advice_from": "vendor",
   "plan": {
     "needs": "none",

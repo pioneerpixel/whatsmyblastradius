@@ -28,7 +28,7 @@
       ]
     }
   ],
-  "before": "If you connected them by storing a DigitalOcean token in GitHub, an attacker who can change a GitHub workflow may get what that token can do.",
+  "before": "If you connected them by storing a DigitalOcean token in GitHub, an attacker who can change the code that a workflow runs may get what that token can do.",
   "after": "They get what the token's scopes allow, such as changing your apps.",
   "evidence": [
     {

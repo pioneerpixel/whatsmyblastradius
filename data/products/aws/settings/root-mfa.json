@@ -29,6 +29,26 @@
     },
     {
       "supports": [
+        "recommendation"
+      ],
+      "quote": "AWS recommends that you use a passkey or security key for MFA to AWS, wherever possible as they are more resistant to attacks such as phishing.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We strongly recommend enabling multiple MFA devices for your root user credentials to provide additional flexibility and resiliency in your security strategy.",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Root user best practices for your AWS account",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
         "default"
       ],
       "quote": "All AWS account types (standalone, management, and member accounts) require MFA to be configured for their root user.",

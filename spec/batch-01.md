@@ -55,7 +55,7 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
   `security-defaults` (entry). `emergency-accounts` (recovery). `just-in-time` (`login-directory`, `login-azure` → smaller, with approval, paid)
 - **google-cloud**: `no-basic-roles` (`login-projects` → smaller, only with `separate-org-admin`). `separate-org-admin` (`login-grant` → removed). `no-service-account-keys` (`key-service-account` → removed, existing). `no-automatic-editor` (`app-default-editor` → smaller, existing).
   `restrict-api-keys` (`key-api` → smaller). `remove-project-creator` (`staff-create-projects` → removed). `name-the-outside-system` (`app-outside` → smaller). `require-2-step` (entry)
-- **cursor**: `ask-before-running` (`app-commands` → smaller: the vendor calls it no security boundary). `ignore-file` (`app-project-files` → smaller: commands and outside tools still read them). `limit-outside-tools` (`app-tools` → smaller, Enterprise). `runtime-secrets` (`app-cloud-secrets` → smaller).
+- **cursor**: `ask-before-running` (`app-commands` → smaller: the vendor calls it no security boundary). `ignore-file` (`app-project-files` → smaller: commands and outside tools still read them). `limit-outside-tools` (`app-tools` → smaller, Enterprise). `runtime-secrets`, `http-secrets` (`app-cloud-secrets` → smaller).
   `cloud-network-allowlist` (`app-send-out` → smaller). `company-sign-in` (entry, paid)
 - **digitalocean**: `custom-token-scopes` (`key-full-token` → smaller, existing). `limited-storage-keys` (`key-all-buckets` → smaller, existing). `narrower-roles` (`staff-full` → smaller). `require-secure-sign-in` (entry). `token-expiry` (time)
 
@@ -77,8 +77,8 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | cursor to azure, agent identity | the same | `azure/app-outside` | `azure/name-the-outside-system` → smaller |
 | google-workspace to google-cloud, same accounts | `google-workspace/login-admin` | `google-cloud/login-grant`, `google-cloud/login-projects` | `google-workspace/separate-admin-account` → removed |
 | google-cloud to google-workspace, domain-wide delegation | `google-cloud/login-projects`, `google-cloud/app-default-editor` | `google-workspace/app-domain-wide` | `google-workspace/narrow-domain-wide` → smaller |
-| google-workspace to github, sign in with Google | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → removed |
-| google-workspace to github, password reset by email | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → removed |
+| google-workspace to github, sign in with Google | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → smaller: a passkey saved in the Google account still opens it |
+| google-workspace to github, password reset by email | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → smaller, for the same reason |
 | google-workspace to aws, password reset by email | `google-workspace/login-account` | `aws/login-everything`, `aws/login-root-only` | `aws/root-mfa` → smaller: the mailbox and the phone together still open it |
 | google-workspace to digitalocean, sign in with Google | `google-workspace/login-account` | all `digitalocean/login-` things | none: secure sign-in accepts Google |
 | google-workspace to aws, company sign-in | `google-workspace/login-account` | `aws/login-assigned` | `aws/narrow-everyday-rights` → smaller |

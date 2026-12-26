@@ -18,21 +18,27 @@
       "limits": [
         {
           "thing": "github/login-account",
-          "to": "removed"
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
         },
         {
           "thing": "github/login-code",
-          "to": "removed"
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
         },
         {
           "thing": "github/login-people",
-          "to": "removed"
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
         }
       ]
     }
   ],
   "before": "If you connected them by using this mailbox for your GitHub account, an attacker who reads it can set a new GitHub password and sign in.",
-  "after": "With two-factor authentication on, GitHub asks for its own second step during a password reset too.",
+  "after": "With two-factor authentication on, GitHub asks for its second step during a reset too. The mailbox alone is no longer enough.",
   "evidence": [
     {
       "supports": [
@@ -52,6 +58,16 @@
       "from": "vendor",
       "source_name": "GitHub Docs, Updating your GitHub access credentials",
       "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/updating-your-github-access-credentials",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Cloud-backed passkey services allow passkeys to be synced across devices (such as Apple devices, Android devices, or password managers) so they can be used from more places and are less easily lost.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About passkeys",
+      "url": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
       "read": "2026-12-26"
     }
   ]

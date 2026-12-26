@@ -9,7 +9,7 @@
       }
     }
   ],
-  "default": "Read access for new organizations. Older ones may still give read and write.",
+  "default": "Read access for new organizations. The page doesn't say what older ones have.",
   "recommended": "Under Actions, General, Workflow permissions, choose read access for the contents and packages permissions.",
   "advice_from": "vendor",
   "plan": {

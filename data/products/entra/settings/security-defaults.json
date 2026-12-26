@@ -12,7 +12,7 @@
   "audience": "organizations",
   "who": "At least a Conditional Access Administrator",
   "existing": "People already signed in are not asked at once. Revoke existing sessions so that everyone registers the second step.",
-  "could_break": "Programs and apps that use old sign-in methods without a second step are blocked.",
+  "could_break": "Programs that use old sign-in methods are blocked, and so are devices and tools that sign in with a typed code (device code flow).",
   "lockout": "Somebody who can't complete the second step can't sign in.",
   "way_back": "Before: check administrators don't use old sign-in methods. After: an administrator can disable security defaults.",
   "check": "Open Entra ID > Overview > Properties > Manage security defaults.",

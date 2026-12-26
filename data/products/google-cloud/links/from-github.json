@@ -27,7 +27,7 @@
       ]
     }
   ],
-  "before": "If you connected them, an attacker who can change a workflow on GitHub may use what Google Cloud gave to GitHub.",
+  "before": "If you connected them, an attacker who can change the code that a GitHub workflow runs may use what Google Cloud gave to GitHub.",
   "after": "The named repository or branch can still use it, so whoever can change it still reaches Google Cloud.",
   "evidence": [
     {

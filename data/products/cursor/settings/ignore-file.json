@@ -28,10 +28,10 @@
       "supports": [
         "limit"
       ],
-      "quote": "Grok Build blocks access to files listed in .cursorignore from:",
+      "quote": "Use .cursorignore to block agent access to specific files.",
       "from": "vendor",
-      "source_name": "Grok Build docs, Ignore file",
-      "url": "https://docs.grok.com/build/agents-window/reference/ignore-file",
+      "source_name": "Grok Build docs, Agent security",
+      "url": "https://docs.grok.com/build/agents-window/agent/security",
       "read": "2026-12-26"
     },
     {

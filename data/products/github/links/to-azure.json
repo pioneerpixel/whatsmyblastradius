@@ -27,7 +27,7 @@
       ]
     }
   ],
-  "before": "If you connected them, an attacker who can change a workflow on GitHub may use what Azure gave to GitHub.",
+  "before": "If you connected them, an attacker who can change the code that a GitHub workflow runs may use what Azure gave to GitHub.",
   "after": "Workflows that meet the condition still reach Azure, so whoever can change them does too.",
   "evidence": [
     {

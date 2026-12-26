@@ -27,7 +27,7 @@
       ]
     }
   ],
-  "before": "If you connected them, an attacker who can change a workflow on GitHub may use the AWS role that trusts GitHub.",
+  "before": "If you connected them, an attacker who can change the code that a GitHub workflow runs may use the AWS role that trusts GitHub.",
   "after": "The named repository or branch can still use the role, so whoever can change it still reaches AWS.",
   "evidence": [
     {

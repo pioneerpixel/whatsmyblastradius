@@ -9,7 +9,7 @@
       }
     }
   ],
-  "default": "For GitHub and some other shared providers, AWS refuses a role without such a condition.",
+  "default": "For GitHub and some other shared providers, AWS refuses a new or edited role without such a condition. Older roles aren't checked.",
   "recommended": "In each role's trust policy, name the one repository, branch or system that may use it.",
   "advice_from": "vendor",
   "plan": {
@@ -18,7 +18,7 @@
   },
   "audience": "everyone",
   "who": "An administrator",
-  "existing": "Check roles that exist already, and edit trust policies that allow more than you mean.",
+  "existing": "AWS doesn't check roles made before this rule. Look at each one, and edit trust policies that allow more than you mean.",
   "could_break": "Systems or branches that the condition leaves out can't use the role any more.",
   "lockout": "A deploy from a branch or system you left out stops.",
   "way_back": "Before: list what uses the role. After: an administrator edits the trust policy again.",
@@ -49,6 +49,16 @@
         "default"
       ],
       "quote": "For recognized shared OpenID Connect (OIDC) identity providers (IdPs), IAM requires explicit evaluation of specific claims in role trust policies.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Identity-provider controls for shared OIDC providers",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_secure-by-default.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Identity-provider controls will not be evaluated by IAM for existing OIDC role trust policies.",
       "from": "vendor",
       "source_name": "AWS documentation, Identity-provider controls for shared OIDC providers",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_secure-by-default.html",
