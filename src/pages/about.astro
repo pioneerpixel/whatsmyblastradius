@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+import Words from "../components/Words.astro";
+import { outgoing } from "../../lib/links.ts";
+import { longDate, newestRead } from "../lib/build.ts";
+import { RANKING_RULE, REPO_URL } from "../lib/words.ts";
+
+const title = "How this works, its sources, privacy and limits";
+const description = "What counts as within reach, how changes are ranked, where the facts come from, what the server sees and what this site can't tell you.";
+const url = new URL("/about", Astro.site).href;
+const jsonLd = [{ "@context": "https://schema.org", "@type": "WebPage", name: "How this works", url, dateModified: newestRead }];
+const out = (u: string) => outgoing(u, "about");
+---
+<Base {title} {description} path="/about" kind="about" {jsonLd}>
+  <h1>How this works</h1>
+  <p class="lead">Plain rules work everything out from data files. No AI model runs on this site. Sources read up to {longDate(newestRead)}.</p>
+
+  <h2>What “within reach” means</h2>
+  <ul class="plain">
+    <li>There are four ways in: your everyday login, a stolen key or token (a long password made for programs), an app, automation or AI agent you let in, and a coworker's login. Each has its own list, because they are different attackers.</li>
+    <li>A line is <strong>still reached</strong>, <strong>smaller</strong> (a narrower right is still a right) or <strong>out of reach</strong>. Out of reach needs words from the source that say the access is gone.</li>
+    <li>“Before” is what the vendor sets up for you. “After” is with every setting listed here in place.</li>
+    <li>A connection between two products counts only if you connected them. A chain goes on only if what the attacker gets is enough to use the next connection.</li>
+    <li>A setting counts against your own login or a coworker's only if that person can't simply switch it back alone.</li>
+  </ul>
+
+  <h2>How changes are ranked</h2>
+  <p>{RANKING_RULE}</p>
+  <p>There are no scores and no percentages. A count of lines is not a measure of damage.</p>
+
+  <h2>Whose advice it is</h2>
+  <p>Each recommendation says where it comes from: the vendor, a US government baseline, a checking tool (named), or us. If it is ours, the source only describes the setting.</p>
+
+  <h2>Sources</h2>
+  <p>What a product reaches and what a setting does come from the vendor's own current documentation, or from files the vendor publishes under an open license. Each product page quotes the exact words, with the date they were read.</p>
+  <ul class="plain">
+    <li><strong>Class A:</strong> the vendor allows reuse with credit.</li>
+    <li><strong>Class B:</strong> we quote one or two sentences, with the vendor's name and a link.</li>
+    <li><strong>Class C:</strong> the terms forbid using the documentation. We don't quote it.</li>
+    <li><strong>Class U:</strong> it is unclear what the terms allow. We treat it like class C.</li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <ul class="plain">
+    <li>The products you pick and the words you search for never leave your browser. Nothing about them is stored in cookies or browser storage.</li>
+    <li>Your picks are written after the # in the address of the checker. Browsers don't send that part to a server. Your browser's history keeps it, and a printout may show the address.</li>
+    <li>Both data files load for every visitor, whatever is picked.</li>
+    <li>The server sees ordinary page requests, as with any website: for example that somebody opened the page of one product.</li>
+    <li>Cloudflare Web Analytics counts page views and referring sites on the other pages. It is never on the checker or the error page.</li>
+    <li>Links to other sites carry a tag that says the visit came from here. It never depends on what you picked.</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <ul class="plain">
+    <li>We don't know your settings, your plan or how old your accounts are.</li>
+    <li>Many products and connections aren't covered. A pair without a connection listed here may still be connected.</li>
+    <li>Vendors change their products. Check the date and the source.</li>
+    <li>This is not connected to any vendor, and it is not a review of your own setup.</li>
+  </ul>
+
+  <h2>Report a mistake</h2>
+  <p>
+    Open an issue on <a href={out(`${REPO_URL}/issues`)} rel="noopener">GitHub</a>. For a security problem with this site, follow{" "}
+    <a href={out(`${REPO_URL}/blob/main/SECURITY.md`)} rel="noopener">SECURITY.md</a> instead. The <a href={out(REPO_URL)} rel="noopener">code and data</a> are public.
+  </p>
+  <Words text="compromised token agent" />
+</Base>
+<script>
+  import "../scripts/site.ts";
+</script>

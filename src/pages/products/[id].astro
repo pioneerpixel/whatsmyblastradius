@@ -1,0 +1,196 @@
+---
+import Base from "../../layouts/Base.astro";
+import Evidence from "../../components/Evidence.astro";
+import Words from "../../components/Words.astro";
+import { analyze, type SmallerRef } from "../../../lib/engine.ts";
+import { outgoing } from "../../../lib/links.ts";
+import type { LoadedProduct } from "../../../lib/load.ts";
+import { WAYS } from "../../../lib/model.ts";
+import { shortName, WAY_LABEL } from "../../../lib/words.ts";
+import { built, data, entry, indexOf, longDate, nameOf, readDate } from "../../lib/build.ts";
+import { count, EFFECT_TEXT } from "../../lib/words.ts";
+
+export const getStaticPaths = () => data.products.map((product) => ({ params: { id: product.id }, props: { product } }));
+
+const { product } = Astro.props as { product: LoadedProduct };
+const { id, info, settings } = product;
+const listed = entry(id);
+const name = shortName(listed.name);
+const category = data.categories.find((c) => c.id === listed.category)!;
+const compromised = (info.compromised ?? category.compromised).replace(/\.?$/, ".");
+const open = info.open_files;
+
+const productData = (owner: string) => data.products.find((p) => p.id === owner);
+const thingText = (full: string) => {
+  const [owner, thing] = full.split("/") as [string, string];
+  return `${nameOf(owner)}: ${productData(owner)?.info.things.find((t) => t.id === thing)?.text ?? thing}`;
+};
+const settingName = (full: string) => {
+  const [owner, s] = full.split("/") as [string, string];
+  return productData(owner)!.settings.find((x) => x.id === s)!.name;
+};
+const settingHref = (full: string) => {
+  const [owner, s] = full.split("/");
+  return owner === id ? `#${s}` : `/products/${owner}#${s}`;
+};
+const links = data.products.flatMap((p) => p.links).filter((l) => l.to === id || [l.from].flat().includes(id));
+
+const index = indexOf(id);
+const result = analyze(built.model, [index]);
+const word = { full: "still reached", smaller: "smaller", gone: "out of reach" } as const;
+const ways = result.lists.map((l) => ({ ...l, lines: result.details(index, l.way).lines }));
+const staysOf = (ref: SmallerRef) => ("setting" in ref ? built.texts.settings[ref.setting]!.limits[ref.limit] : built.texts.links[ref.link]!.cuts[ref.cut]![ref.limit]);
+
+const title = `${name}: what an attacker could reach`;
+const description = `If ${name} is compromised: what is within reach, which settings shrink it, and the source's exact words.`;
+const path = `/products/${id}`;
+const url = new URL(path, Astro.site).href;
+const modified = readDate(id);
+const h1 = `If ${name} is compromised`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [["Home", "/"], ["All products", "/products"], [name, path]].map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: new URL(p!, Astro.site).href })),
+  },
+  { "@context": "https://schema.org", "@type": "TechArticle", headline: h1, url, dateModified: modified },
+];
+const otherNames = listed.other_names.join(", ");
+const allText = [
+  "compromised",
+  compromised,
+  info.names_note,
+  ...info.things.flatMap((t) => [t.text, t.when_note]),
+  ...settings.flatMap((s) => [s.name, s.recommended, s.default, s.could_break, s.existing]),
+  ...links.flatMap((l) => [l.before, l.after]),
+].join(" ");
+---
+<Base {title} {description} {path} kind="product" {jsonLd}>
+  <nav aria-label="Breadcrumb" class="crumbs">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/products">All products</a></li>
+      <li aria-current="page">{name}</li>
+    </ol>
+  </nav>
+  <h1>{h1}</h1>
+  <p class="lead">What is within reach, and what shrinks it. Sources read up to {longDate(modified)}.</p>
+  {open && (
+    <div class="notice">
+      <p><strong>This page is built from files the vendor publishes under an open license, not from its documentation.</strong></p>
+      <p>License: {open.license}. <a href={outgoing(open.repository, "product")} rel="noopener">The files</a>.</p>
+      <p>What the files leave open: {open.leaves_open}</p>
+    </div>
+  )}
+  <p><a class="button" href={`/check#1.${listed.code}`}>Open {name} in the checker</a></p>
+  <p><strong>Compromised here means</strong> that somebody else got in with this access. {compromised}</p>
+  {(info.names_note || otherNames) && <p>{info.names_note ?? `Also known as ${otherNames}.`}</p>}
+
+  <Words text={allText} />
+
+  <h2 id="before-after">Before and after, for {name} alone</h2>
+  <p>
+    “Before” is what the vendor sets up for you. “After” is with every setting on this page in place. We don't know your own settings. Connections to other products are
+    further down and count only if you connected them.
+  </p>
+  {ways.map((w) => (
+    <section>
+      <h3>If {WAY_LABEL[w.way]} is compromised</h3>
+      <p class="answer">
+        After every change, {WAY_LABEL[w.way]} still reaches {w.after} of {count(w.before, "line")}{w.smaller ? `, ${w.smaller} of them smaller` : ""}.
+      </p>
+      <ul class="lines">
+        {w.lines.map((l) => (
+          <li data-state={l.after}>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <p class="thing">{built.texts.things[l.thing]!.text} {built.model.things[l.thing]!.whole && <span class="tag">Whole account</span>}</p>
+              <p class="small state">Before: reached. After: <strong>{word[l.after]}</strong>.{l.paidOnly ? " Without paid changes, more of this stays." : ""}</p>
+              {[...new Set(l.smaller.map(staysOf))].map((s) => <p class="small">What stays: {s}</p>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <h2 id="found">What an attacker finds</h2>
+  <p class="small">A source link opens at the quoted words. Your browser may need to support text highlights for that.</p>
+  {WAYS.filter((way) => info.things.some((t) => t.way === way)).map((way) => (
+    <section>
+      <h3>With {WAY_LABEL[way]}</h3>
+      {info.things.filter((t) => t.way === way).map((t) => (
+        <article class="item">
+          <h4>{t.text} {t.whole && <span class="tag">Whole account</span>}</h4>
+          {t.when_note && <p>{t.when_note}</p>}
+          <Evidence list={t.evidence} />
+        </article>
+      ))}
+    </section>
+  ))}
+
+  <h2 id="settings">Settings that shrink it or keep people out</h2>
+  {info.settings_note && <p>{info.settings_note}</p>}
+  {settings.map((s) => (
+    <article class="item setting" id={s.id}>
+      <h3>{s.name}</h3>
+      <dl>
+        <dt>What it does</dt><dd>{EFFECT_TEXT[s.effect]}.</dd>
+        {s.limits.length > 0 && <dt>What it limits</dt>}
+        {s.limits.length > 0 && (
+          <dd>
+            <ul>
+              {s.limits.map((l) => (
+                <li>
+                  {info.things.find((t) => t.id === l.thing)!.text}: <strong>{l.to === "removed" ? "out of reach" : "smaller"}</strong>.
+                  {l.to !== "removed" && ` ${l.to.smaller}`}
+                  {l.with && ` Only together with: ${l.with.map((x) => settingName(`${id}/${x}`)).join(", ")}.`}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        )}
+        <dt>Vendor's default</dt><dd>{s.default}</dd>
+        <dt>{s.advice_from === "ours" ? "Our recommendation" : s.advice_from === "checker" ? s.advice_label : s.advice_from === "vendor" ? "The vendor's recommendation" : "US government recommendation"}</dt><dd>{s.recommended}</dd>
+        <dt>Plan</dt><dd>{s.plan.note}{s.plan.needs === "paid" ? " (needs a paid plan)" : s.plan.needs === "paid-for-private" ? " (needs a paid plan for private projects)" : ""}</dd>
+        <dt>For</dt><dd>{s.audience === "organizations" ? "Organizations only" : "Everyone"}</dd>
+        <dt>Who can change it</dt><dd>{s.who}</dd>
+        {s.undo && <dt>Why it can't just be switched back</dt>}
+        {s.undo && <dd>{s.undo}</dd>}
+        <dt>Does it affect what exists?</dt><dd>{s.existing}</dd>
+        <dt>What it could break</dt><dd>{s.could_break}</dd>
+        <dt>Can it lock people out?</dt><dd>{s.lockout ?? "We recorded no way it locks people out."}</dd>
+        <dt>Way back</dt><dd>{s.way_back}</dd>
+        <dt>How to check it</dt><dd>{s.check}</dd>
+      </dl>
+      <Evidence list={s.evidence} adviceLabel={s.advice_label} />
+    </article>
+  ))}
+
+  <h2 id="connections">Connections to other products</h2>
+  {info.links_note && <p>{info.links_note}</p>}
+  {links.length === 0 && <p>No connection to or from {name} is covered. That doesn't mean there is none.</p>}
+  {links.map((l) => (
+    <article class="item">
+      <h3>From {[l.from].flat().map(nameOf).join(" or ")} to {nameOf(l.to)}</h3>
+      <p><strong>Before:</strong> {l.before}</p>
+      <p><strong>After:</strong> {l.after}</p>
+      {l.needs.length > 0 && <p>Needs one of these: {l.needs.map(thingText).join("; ")}.</p>}
+      {l.gives.length > 0 && <p>Then within reach: {l.gives.map(thingText).join("; ")}.</p>}
+      {l.cuts.map((c) => (
+        <p>
+          Cut by {c.settings.map((s, i) => <Fragment>{i > 0 && " and "}<a href={settingHref(s)}>{settingName(s)}</a></Fragment>)}:{" "}
+          {c.limits.map((x) => (x.to === "removed" ? `${thingText(x.thing)} goes out of reach.` : x.to.smaller)).join(" ")}
+        </p>
+      ))}
+      <p class="small">
+        {[...[l.from].flat(), l.to].filter((e) => e !== id).map((e) => (entry(e).status === "covered" ? <a href={`/products/${e}`} class="other">{nameOf(e)}</a> : <span class="other">{nameOf(e)} isn't covered.</span>))}
+      </p>
+      <Evidence list={l.evidence} />
+    </article>
+  ))}
+  <p>Opening another product's page is an ordinary page request, so the server sees which page you open.</p>
+</Base>
+<script>
+  import "../../scripts/site.ts";
+</script>

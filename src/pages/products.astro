@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import { data, longDate, newestRead } from "../lib/build.ts";
+import { statusText } from "../lib/words.ts";
+
+const groups = [...new Set(data.categories.map((c) => c.group))].map((group) => ({
+  group,
+  categories: data.categories.filter((c) => c.group === group).map((c) => ({ ...c, products: data.list.filter((p) => p.category === c.id) })),
+}));
+const covered = data.list.filter((p) => p.status === "covered").length;
+const title = `All ${data.list.length} products and what is covered`;
+const description = `The list of ${data.list.length} business and software products, and for each one whether this site covers what an attacker could reach through it.`;
+const url = new URL("/products", Astro.site).href;
+const jsonLd = [{ "@context": "https://schema.org", "@type": "WebPage", name: "All products", url, dateModified: newestRead }];
+---
+<Base {title} {description} path="/products" kind="products" {jsonLd}>
+  <h1>All products</h1>
+  <p class="lead">
+    {data.list.length} products, {covered} of them covered so far. A covered product has its own page. Sources read up to {longDate(newestRead)}.
+  </p>
+  <p>
+    <strong>Not covered yet</strong> means it is waiting its turn. <strong>Can't be covered</strong> means the vendor's terms forbid using its documentation,
+    or it is unclear what they allow, and it publishes no openly licensed files that say enough.
+  </p>
+  <p hidden>
+    <label for="filter">Filter this list</label>
+    <input id="filter" type="search" autocomplete="off" spellcheck="false" />
+    <span id="filter-status" role="status" class="small"></span>
+  </p>
+  {groups.map(({ group, categories }) => (
+    <section data-part>
+      <h2>{group}</h2>
+      {categories.map((c) => (
+        <section data-part>
+          <h3>{c.name}</h3>
+          <ul class="all">
+            {c.products.map((p) => (
+              <li data-find={[p.name, ...p.other_names, p.vendor].join(" | ").toLowerCase()}>
+                {p.status === "covered" ? <a href={`/products/${p.id}`}>{p.name}</a> : <span>{p.name}</span>}
+                <span class="status" data-status={p.status}>{statusText({ status: p.status, reason: p.reason ?? null, origin: p.origin ?? null })}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+  ))}
+</Base>
+<script>
+  import "../scripts/site.ts";
+</script>

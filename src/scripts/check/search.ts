@@ -1,0 +1,35 @@
+/** Ranks products for a search: exact, prefix, word start, contains. Names first, then other names, then the vendor. Pure. */
+import type { ModelProduct } from "../../../lib/model.ts";
+
+export const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+const wordStart = (text: string, q: string) => {
+  for (let at = text.indexOf(q); at > 0; at = text.indexOf(q, at + 1)) if (!/[\p{L}\p{N}]/u.test(text[at - 1]!)) return true;
+  return false;
+};
+
+export function search(products: ModelProduct[], query: string): number[] {
+  const q = plain(query);
+  if (!q) return [];
+  const found: [rank: number, product: number][] = [];
+  products.forEach((p, i) => {
+    const name = plain(p.name);
+    const names = [name, ...p.otherNames.map(plain)];
+    const vendor = plain(p.vendor);
+    const rank =
+      name === q ? 0
+      : names.includes(q) ? 1
+      : name.startsWith(q) ? 2
+      : names.some((n) => n.startsWith(q)) ? 3
+      : names.some((n) => wordStart(n, q)) ? 4
+      : vendor.startsWith(q) || wordStart(vendor, q) ? 5
+      : names.some((n) => n.includes(q)) ? 6
+      : vendor.includes(q) ? 7
+      : -1;
+    if (rank >= 0) found.push([rank, i]);
+  });
+  const uncovered = (i: number) => Number(products[i]!.status !== "covered");
+  return found
+    .sort(([a, i], [b, j]) => a - b || uncovered(i) - uncovered(j) || products[i]!.name.localeCompare(products[j]!.name, "en"))
+    .map(([, i]) => i);
+}

@@ -1,0 +1,16 @@
+---
+import { wordsIn } from "../lib/glossary.ts";
+
+interface Props {
+  text: string;
+}
+const words = wordsIn(Astro.props.text);
+---
+{words.length > 0 && (
+  <details class="words">
+    <summary>What the technical words on this page mean</summary>
+    <dl>
+      {words.map(([term, meaning]) => <div><dt>{term}</dt><dd>{meaning}</dd></div>)}
+    </dl>
+  </details>
+)}

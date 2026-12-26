@@ -1,7 +1,7 @@
 /** The results as Markdown, for copying. Pure. */
 import type { Analysis } from "./engine.ts";
 import type { Model, Texts } from "./model.ts";
-import { WAY_LABEL } from "./words.ts";
+import { shortName, WAY_LABEL } from "./words.ts";
 
 const STATUS = { covered: "covered", "not-yet": "not covered yet", cannot: "can't be covered" } as const;
 const STATE = { full: "still reached", smaller: "smaller", gone: "out of reach" } as const;
@@ -11,7 +11,7 @@ export function resultsMarkdown(model: Model, texts: Texts, result: Analysis): s
   const out: string[] = [];
   const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
   const push = (...lines: string[]) => void out.push(...lines);
-  const name = (p: number) => products[p]!.name;
+  const name = (p: number) => shortName(products[p]!.name);
   const thing = (t: number) => `${name(things[t]!.product)}: ${oneLine(texts.things[t]!.text)}`;
   const paid = (s: number) => (settings[s]!.plan === "none" ? [] : [settings[s]!.plan === "paid" ? "needs a paid plan" : "needs a paid plan for private projects"]);
 

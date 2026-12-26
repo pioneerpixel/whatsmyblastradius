@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import Words from "../components/Words.astro";
+import { analyze } from "../../lib/engine.ts";
+import { shortName } from "../../lib/words.ts";
+import { built, indexOf, longDate, newestRead } from "../lib/build.ts";
+import { count } from "../lib/words.ts";
+
+const { model, texts } = built;
+const result = analyze(model, ["google-workspace", "github", "aws"].map(indexOf));
+const gw = indexOf("google-workspace");
+const list = result.lists.find((l) => l.product === gw && l.way === "login")!;
+const lines = result.details(gw, "login").lines;
+const names = (p: number) => shortName(model.products[p]!.name);
+const word = { full: "still reached", smaller: "smaller", gone: "out of reach" } as const;
+const covered = model.products.filter((p) => p.status === "covered").length;
+
+const title = "What's my blast radius: what one stolen login reaches";
+const description = "Pick the products your business uses and see what an attacker could reach if one is compromised, and which settings shrink that. Free, in your browser.";
+const url = new URL("/", Astro.site).href;
+const heading = "If one account is taken over, what goes with it?";
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "What's my blast radius", url, description },
+  { "@context": "https://schema.org", "@type": "WebPage", name: heading, url, dateModified: newestRead },
+];
+---
+<Base {title} {description} path="/" kind="home" {jsonLd}>
+  <section>
+    <h1>{heading}</h1>
+    <p class="lead">
+      Pick the products your shop or office uses, and see what an attacker could reach if one of them is compromised (somebody else got in),
+      also through the connections between them. Then see which settings shrink that.
+    </p>
+    <p><a class="button" href="/check">Check your products</a></p>
+  </section>
+
+  <section aria-labelledby="example">
+    <h2 id="example">An example: somebody gets your Google Workspace login</h2>
+    <p>
+      A small company uses Google Workspace for mail, GitHub to keep the code of its website, and AWS (Amazon's cloud) to run it. It connected them:
+      people sign in to GitHub with Google, the AWS account was opened with a company email address, and GitHub publishes the website to AWS.
+    </p>
+    <div class="card">
+      <dl class="tally">
+        <div>
+          <dt>With the vendors' defaults</dt>
+          <dd><span class="strip" aria-hidden="true">{lines.map(() => <i data-state="full"></i>)}</span>{count(list.before, "line")} within reach</dd>
+        </div>
+        <div>
+          <dt>After every change</dt>
+          <dd>
+            <span class="strip" aria-hidden="true">{lines.map((l) => <i data-state={l.after}></i>)}</span>
+            {count(list.after, "line")} within reach{list.smaller ? `, ${list.smaller} of them smaller` : ""}
+          </dd>
+        </div>
+      </dl>
+      <ul class="lines">
+        {lines.map((l) => (
+          <li data-state={l.after}>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <p class="thing">{l.path.length ? `${names(model.things[l.thing]!.product)}: ` : ""}{texts.things[l.thing]!.text}</p>
+              <p class="small state">
+                {l.path.length ? `Through ${l.path.map((s) => names(model.things[s.via]!.product)).join(", then ")}. ` : ""}
+                Before: reached. After every change: <strong>{word[l.after]}</strong>.
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="small">
+      Worked out from the vendors' own documents, read up to {longDate(newestRead)}. A line is one thing somebody could do. The count is a count of lines,
+      not a measure of damage.
+    </p>
+  </section>
+
+  <section aria-labelledby="steps">
+    <h2 id="steps">How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick what you use.</strong> Search {model.products.length} products or open a category. {covered} are covered so far.</li>
+      <li><strong>See what is within reach.</strong> One list for each way in: your login, a stolen key or token (a long password made for programs), an app you let in, a coworker's login.</li>
+      <li><strong>Change the settings that cut the most.</strong> Each one says who can change it, what it could break and how to check it.</li>
+    </ol>
+    <p><a class="button" href="/check">Pick your products</a></p>
+  </section>
+
+  <section aria-labelledby="not">
+    <h2 id="not">What it doesn't do</h2>
+    <ul class="plain">
+      <li>It doesn't look at your accounts. It never asks for a password, key or account name.</li>
+      <li>It doesn't know your settings. It starts from what the vendor sets up for you.</li>
+      <li>It doesn't say how to break in, only what would be within reach.</li>
+      <li>It doesn't cover every product or every connection, and it says where it doesn't.</li>
+    </ul>
+  </section>
+  <Words text={[...lines.map((l) => texts.things[l.thing]!.text), "compromised token"].join(" ")} />
+</Base>
+<script>
+  import "../scripts/site.ts";
+</script>

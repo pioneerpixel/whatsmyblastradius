@@ -10,3 +10,6 @@ export const WAY_LABEL: Record<Way, string> = {
 
 /** Words that are never used about a result. For tests of the texts the site writes about results. */
 export const bannedWords = (text: string): string[] => [...text.matchAll(/(?<![\p{L}\p{N}-])(secure|safe|complete)(?![\p{L}\p{N}-])/giu)].map((m) => m[1]!.toLowerCase());
+
+/** For headings and sentences: "GitHub (with Actions, Packages and Codespaces)" is GitHub. The picker and the lists show the whole name. */
+export const shortName = (name: string): string => name.replace(/ \(with [^)]*\)$/, "");

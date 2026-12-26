@@ -1,0 +1,25 @@
+---
+import { sourceLink } from "../../lib/links.ts";
+import type { Evidence } from "../../lib/schema.ts";
+import { longDate } from "../lib/build.ts";
+
+interface Props {
+  list: Evidence[];
+  adviceLabel?: string | undefined;
+}
+const { list, adviceLabel } = Astro.props;
+const whose = { vendor: "The vendor's words", "vendor-files": "The vendor's words, from its open files", "us-government": "A US government source", checker: adviceLabel ?? "A checking tool's words" };
+const about = { reach: "what it reaches", limit: "what it limits", default: "the default", recommendation: "the recommendation", plan: "the plan", lockout: "lockout", link: "the connection" };
+---
+<ul class="sources">
+  {list.map((e) => (
+    <li>
+      <blockquote cite={e.url}>{e.quote}</blockquote>
+      <p class="small">
+        {whose[e.from]}, about {e.supports.map((s) => about[s]).join(" and ")}.{" "}
+        <a href={sourceLink(e, "product")} rel="noopener">{e.source_name}</a>,
+        read {longDate(e.read)}.
+      </p>
+    </li>
+  ))}
+</ul>

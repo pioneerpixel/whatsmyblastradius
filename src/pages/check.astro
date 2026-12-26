@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import { data, dataNames, newestRead } from "../lib/build.ts";
+
+const groups = [...new Set(data.categories.map((c) => c.group))].map((group) => ({
+  group,
+  categories: data.categories
+    .map((c, index) => ({ ...c, index, total: data.list.filter((p) => p.category === c.id).length }))
+    .filter((c) => c.group === group),
+}));
+const title = "Check your products: what an attacker could reach";
+const description = "Pick the products you use and see what an attacker could reach if one is compromised, and which settings shrink that. Your picks stay in your browser.";
+const url = new URL("/check", Astro.site).href;
+const jsonLd = [{ "@context": "https://schema.org", "@type": "WebPage", name: "Check your products", url, dateModified: newestRead }];
+---
+<Base {title} {description} path="/check" kind="check" {jsonLd}>
+  <h1>Check your products</h1>
+  <p class="lead">
+    Pick what you use. You then see what an attacker could reach if one of them is compromised (somebody else got in), and which settings shrink that.
+  </p>
+  <p class="small">
+    What you pick and type stays in your browser. Your picks are written after the # in the address, so your browser's history keeps them.
+  </p>
+  <noscript>
+    <div class="notice"><p>The picker needs JavaScript. You can still read every covered product in the <a href="/products">list of all products</a>.</p></div>
+  </noscript>
+
+  <div id="app" hidden data-reach={`/data/${dataNames.reach}.json`} data-texts={`/data/${dataNames.texts}.json`}>
+    <div id="link-problem" class="notice" role="alert" hidden></div>
+    <div class="picker">
+      <section class="find" aria-labelledby="pick-title">
+        <h2 id="pick-title">Pick your products</h2>
+        <label for="search">Search by product, older name or company</label>
+        <input id="search" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" disabled />
+        <label class="switch"><input id="covered-only" type="checkbox" role="switch" /> <span>Show covered products only</span></label>
+        <p id="found" role="status" class="small"></p>
+        <div id="search-results"></div>
+        <h3>Or look through the categories</h3>
+        <div id="browse">
+          {groups.map(({ group, categories }) => (
+            <details class="group">
+              <summary>{group} <span class="num" data-group-count>{categories.reduce((n, c) => n + c.total, 0)}</span></summary>
+              {categories.map((c) => (
+                <details class="category" data-category={c.index}>
+                  <summary>{c.name} <span class="num">{c.total}</span></summary>
+                  <ul class="choices"></ul>
+                </details>
+              ))}
+            </details>
+          ))}
+        </div>
+      </section>
+      <aside class="chosen" aria-labelledby="chosen-title">
+        <div class="chosen-bar">
+          <h2 id="chosen-title">Chosen: <span id="chosen-count">0</span></h2>
+          <button type="button" id="chosen-toggle" class="quiet" aria-expanded="false" aria-controls="chosen-body">Show list</button>
+          <button type="button" id="to-results" class="button">See results</button>
+        </div>
+        <div id="chosen-body">
+          <p id="chosen-empty" class="small">Nothing chosen yet.</p>
+          <ul id="chosen-list"></ul>
+          <p class="actions">
+            <button type="button" id="copy-link" class="quiet" disabled>Copy link</button>
+            <button type="button" id="clear" class="quiet" disabled>Clear all</button>
+          </p>
+          <p id="chosen-status" role="status" class="small"></p>
+        </div>
+      </aside>
+    </div>
+
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title" tabindex="-1">What an attacker could reach</h2>
+      <p id="loading" role="status">Loading the list of products…</p>
+      <div id="output"></div>
+    </section>
+  </div>
+</Base>
+<script>
+  import "../scripts/check/main.ts";
+</script>
