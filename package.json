@@ -29,7 +29,7 @@
     "@playwright/test": "^1.50.0",
     "@types/node": "^22.0.0",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "css-select": "^7.0.0",
