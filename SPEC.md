@@ -39,7 +39,7 @@ commit if it is a repository, date read. The build fails with a clear message if
 - a thing, setting or link has no vendor evidence, an ID doesn't exist, or a field is empty. "The vendor doesn't say" is a valid text, and is shown
 - a setting breaks the undo rule, or can lock people out without a way back, or a removal has no quote for `limit`
 - a recommendation has no quote for it and isn't marked "ours", a checker's advice has no label, or a page from open files doesn't say so
-- a class B item quotes more than two sentences in total, or any source of a class C or U vendor is not one of its open files
+- a class B item quotes more than two of the vendor's sentences in total, or any source of a class C or U vendor is not one of its open files
 
 ## 3. The reach rule
 
@@ -70,7 +70,7 @@ GitHub's second sign-in step (removed). GitHub to AWS (deploy workflow) needs `l
 On the page: "We switch on one change at a time, starting from the vendor's defaults, and count the lines it removes or makes smaller in all lists above. Lines about a whole account come first."
 
 - A line counts for a change if every source of that line, in that list, is removed or made smaller by it. What follows further down a chain isn't counted, and the page says so.
-- Order: whole-account lines changed, then lines removed, then lines made smaller, then no paid plan, then no lockout risk, then ID. Changes that only work together stand as one entry.
+- Order: whole-account lines changed, then lines removed, then lines made smaller, then no paid plan, then no lockout risk, then ID. Changes that only work together stand as one entry, which counts what none of them does alone.
 - A change that counts no line isn't in the top ten, only in the checklist. In the example: separate administrator account (1 whole, removed), second sign-in step (the same, but it can lock people out),
   name the repository (4 smaller), main branch rule (1 smaller).
 - Products are ordered by the longest "before" list among their ways in, then by name. It counts lines, not damage. No scores or percentages.
@@ -84,8 +84,8 @@ On the page: "We switch on one change at a time, starting from the vendor's defa
 - **Results**: a notice if chosen products aren't covered ("3 of your 12"). One block per product, one list per way in, that says first what still remains: "After every change, your login still reaches 2 of 3 lines, 1 of them smaller".
   Then a line on second sign-in steps, which rarely shorten a list but keep people out. The top ten changes, with a way to see all. The checklist by product. The products that aren't covered, with status.
   Closed lists are built when opened. Print and copy (Markdown) build everything.
-- **Always said**: we don't know your settings. Links count only "if you connected them". Two chosen, covered products without a link file are "not covered", as a count. Paid plans, organization-only settings, and lines that only a paid
-  change affects are marked. No connection to any vendor. The words "secure", "safe" and "complete" are never used about a result.
+- **Always said**: we don't know your settings. Links count only "if you connected them". Two chosen, covered products without a link file are "not covered", as a count. Paid plans, organization-only settings, and lines of which
+  more would stay without a paid change are marked. No connection to any vendor. The words "secure", "safe" and "complete" are never used about a result.
 - **Privacy**: on `/check` no analytics, no form element, no referrer, scripts and connections from this site only, no cookies or storage, the same page title always. The address after `#` holds the stack and is replaced on each pick. The page
   says that the browser's history keeps it and that a printout may show it. Both data files load for everybody. No prefetch. The error page has no analytics. Any other page that opens with a stack after `#` moves to `/check` before analytics loads.
 - **Search engines**: own title, description, canonical address, preview image and structured data that matches the visible text on every page, a sitemap with dates, clean internal links in the HTML.
