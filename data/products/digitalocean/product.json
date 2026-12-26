@@ -1,0 +1,149 @@
+{
+  "id": "digitalocean",
+  "things": [
+    {
+      "id": "login-resources",
+      "way": "login",
+      "text": "Manage your servers, databases and stored files",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "All DigitalOcean resources, like Droplets, volumes, and managed databases",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, Teams Predefined Roles",
+          "url": "https://docs.digitalocean.com/platform/teams/roles/predefined/",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "DigitalOcean Teams allow members to manage resources through the control panel, including creating and managing buckets and access keys, as well as other resources such as Droplets and billing settings.",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, How to Manage Access to DigitalOcean Spaces",
+          "url": "https://docs.digitalocean.com/products/spaces/how-to/manage-access/",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-billing",
+      "way": "login",
+      "text": "See and manage billing, such as payment methods",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Billing information includes everything on the Billing page tabs, like payment methods and promos.",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, Teams Predefined Roles",
+          "url": "https://docs.digitalocean.com/platform/teams/roles/predefined/",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-team",
+      "way": "login",
+      "text": "Change the team's settings, such as members and roles",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Team settings includes the settings on the Team tab of the Settings page:",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, Teams Predefined Roles",
+          "url": "https://docs.digitalocean.com/platform/teams/roles/predefined/",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Owners can invite new people to a team, resend or revoke team invitations, change roles, and remove existing team members.",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, How to Manage Team Membership",
+          "url": "https://docs.digitalocean.com/platform/teams/how-to/manage-membership/",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-full-token",
+      "way": "key",
+      "text": "A full access token does all that its maker's role allows",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody made a full access token (a long password for programs).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Full Access grants the token the api:write alias scope, which provides full access to all resources available based on the permissions of your team role.",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, How to Create a Personal Access Token",
+          "url": "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-all-buckets",
+      "way": "key",
+      "text": "A full access storage key reaches every file bucket",
+      "when": "if-made",
+      "when_note": "Only if somebody made a full access Spaces key.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Full access allows all supported S3 APIs on all buckets, including bucket creation and configuration (lifecycle rules, bucket policies, versioning, CORS, and static website settings), as well as listing all buckets.",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, How to Manage Access to DigitalOcean Spaces",
+          "url": "https://docs.digitalocean.com/products/spaces/how-to/manage-access/",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-full",
+      "way": "staff",
+      "text": "A coworker on the team manages servers, databases and files",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "All DigitalOcean resources, like Droplets, volumes, and managed databases",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, Teams Predefined Roles",
+          "url": "https://docs.digitalocean.com/platform/teams/roles/predefined/",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "DigitalOcean Teams allow members to manage resources through the control panel, including creating and managing buckets and access keys, as well as other resources such as Droplets and billing settings.",
+          "from": "vendor",
+          "source_name": "DigitalOcean Docs, How to Manage Access to DigitalOcean Spaces",
+          "url": "https://docs.digitalocean.com/products/spaces/how-to/manage-access/",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

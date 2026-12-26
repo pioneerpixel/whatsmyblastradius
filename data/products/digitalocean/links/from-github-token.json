@@ -1,0 +1,55 @@
+{
+  "from": "github",
+  "to": "digitalocean",
+  "type": "token",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/staff-workflow-secrets"
+  ],
+  "gives": [
+    "digitalocean/key-full-token"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "digitalocean/custom-token-scopes"
+      ],
+      "limits": [
+        {
+          "thing": "digitalocean/key-full-token",
+          "to": {
+            "smaller": "What the token's scopes name stays within reach."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by storing a DigitalOcean token in GitHub, an attacker who can change a GitHub workflow may get what that token can do.",
+  "after": "They get what the token's scopes allow, such as changing your apps.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Have a DigitalOcean API token in your repository’s secrets collection with permissions to read and write to App Platform.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Deploy using GitHub Actions",
+      "url": "https://docs.digitalocean.com/products/app-platform/how-to/deploy-from-github-actions/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The API token authenticates your workflow’s deployment to App Platform.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Deploy using GitHub Actions",
+      "url": "https://docs.digitalocean.com/products/app-platform/how-to/deploy-from-github-actions/",
+      "read": "2026-12-26"
+    }
+  ]
+}

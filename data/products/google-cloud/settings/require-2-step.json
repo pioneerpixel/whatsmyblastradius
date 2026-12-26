@@ -1,0 +1,71 @@
+{
+  "name": "Turn on 2-Step Verification for everyone who uses Google Cloud",
+  "effect": "entry",
+  "limits": [],
+  "default": "Google is phasing in a requirement for the web console. It doesn't cover the gcloud tool.",
+  "recommended": "Have every person turn on 2-Step Verification, and don't opt out of Google's requirement.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each person, or an administrator who enforces it",
+  "existing": "It applies to sign-ins by people. Programs and service accounts aren't affected.",
+  "could_break": "People without it can't use the console until they set it up.",
+  "lockout": "Somebody who loses their second factor has to recover the account.",
+  "way_back": "Before: create backup codes. After: follow Google's steps for fixing 2-Step Verification problems to recover the account.",
+  "check": "Open the Security tab of the Google Account, or check enrollment in the Admin console.",
+  "evidence": [
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Google is phasing in the requirement that all Google Cloud customers enable 2-step verification (2SV) for accounts that are used interactively by humans.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Multifactor authentication requirement",
+      "url": "https://docs.cloud.google.com/docs/authentication/mfa-requirement",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We don't recommend opting out of the 2SV requirement.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Multifactor authentication requirement",
+      "url": "https://docs.cloud.google.com/docs/authentication/mfa-requirement",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Other Google Cloud interfaces like the gcloud CLI don't have a 2SV requirement.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Multifactor authentication requirement",
+      "url": "https://docs.cloud.google.com/docs/authentication/mfa-requirement",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "User accounts that don't have 2SV enabled are prompted to set it up before they can proceed to these interfaces.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Multifactor authentication requirement",
+      "url": "https://docs.cloud.google.com/docs/authentication/mfa-requirement",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "See Fix common issues with 2-Step verification for steps to recover your account.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Multifactor authentication requirement",
+      "url": "https://docs.cloud.google.com/docs/authentication/mfa-requirement",
+      "read": "2026-12-26"
+    }
+  ]
+}

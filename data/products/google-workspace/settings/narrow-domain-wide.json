@@ -1,0 +1,58 @@
+{
+  "name": "Narrow or remove domain-wide delegation",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-domain-wide",
+      "to": {
+        "smaller": "A program you keep still reaches every user's data of the types its scopes allow."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Delete clients you no longer need. Give the others only the scopes (kinds of access) they use.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A super administrator",
+  "existing": "You edit or delete the clients that exist. With Multi-party approval on, another super admin must approve.",
+  "could_break": "Apps that depend on a deleted client stop working at once.",
+  "lockout": "An app that syncs or migrates data stops if its client is deleted or lacks a scope it needs.",
+  "way_back": "Before: note each client's ID and scopes. After: add the client or the missing scope again in Manage Domain Wide Delegation.",
+  "check": "Open Security, API controls, Manage Domain Wide Delegation, and view each client's scopes.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "As a best practice, periodically check your app's scopes and remove scopes that aren't required or actively used. Also, delete clients you no longer need.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Control API access with domain-wide delegation",
+      "url": "https://knowledge.workspace.google.com/admin/apps/control-api-access-with-domain-wide-delegation",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Although OAuth scopes don't restrict which users the service account can impersonate, they restrict the types of user data that the service account can access.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Domain-wide delegation best practices",
+      "url": "https://knowledge.workspace.google.com/admin/apps/domain-wide-delegation-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Delete—Applications that depend on the client authorization will immediately stop working.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Control API access with domain-wide delegation",
+      "url": "https://knowledge.workspace.google.com/admin/apps/control-api-access-with-domain-wide-delegation",
+      "read": "2026-12-26"
+    }
+  ]
+}

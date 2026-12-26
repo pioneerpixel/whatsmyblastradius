@@ -1,0 +1,48 @@
+{
+  "name": "Limit each storage key to the buckets it needs",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-all-buckets",
+      "to": {
+        "smaller": "The buckets named for the key, with the rights you gave it, stay within reach."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Make Spaces keys with Limited access to the buckets each app needs, then delete the full access keys.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "DigitalOcean's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "A team member who manages Spaces keys",
+  "existing": "Old full access keys keep working until you delete them. Replace each one.",
+  "could_break": "A limited key can't be used on a bucket that has its own bucket policy.",
+  "lockout": "Apps that still use a deleted key lose access.",
+  "way_back": "Before: give apps the new key first. After: make another key. A deleted one stays revoked.",
+  "check": "Open Spaces Object Storage, Access Keys, and look at each key's access.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Limited access allows you to grant permissions for specific buckets.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Manage Access to DigitalOcean Spaces",
+      "url": "https://docs.digitalocean.com/products/spaces/how-to/manage-access/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Deleting this access key permanently revokes access for any applications using it and may cause service disruptions.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Manage Access to DigitalOcean Spaces",
+      "url": "https://docs.digitalocean.com/products/spaces/how-to/manage-access/",
+      "read": "2026-12-26"
+    }
+  ]
+}

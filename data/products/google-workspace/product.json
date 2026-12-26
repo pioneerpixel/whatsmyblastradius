@@ -1,0 +1,174 @@
+{
+  "id": "google-workspace",
+  "compromised": "The super administrator of your organization, with the account that is also used for everyday work.",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Read your email and files, and sign in to other apps with your Google account",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If a hacker gets into your administrator account, they can see your email, documents, spreadsheets, financial records, and more.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Protect your business with 2-Step Verification",
+          "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If your users sign in to apps through their Google accounts, you can control how these apps access your organization's data.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Control which apps access Google Workspace data",
+          "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-admin",
+      "way": "login",
+      "text": "Delete users, reset their passwords and manage every setting of the organization",
+      "whole": true,
+      "when": "default",
+      "restores": [
+        "login-everyones-data"
+      ],
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The administrator account is the most powerful account because it can delete users, reset passwords, and access all your data.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Protect your business with 2-Step Verification",
+          "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Has access to all features in the Google Admin console and Admin API and can manage every aspect of your organization's account.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Prebuilt administrator roles",
+          "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Create and assign administrator roles",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Prebuilt administrator roles",
+          "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-everyones-data",
+      "way": "login",
+      "text": "See everybody's calendars and reach all business and employee data",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Super admins also have full access to all users' calendars and event details.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Prebuilt administrator roles",
+          "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "It's especially important for super admins to use 2SV because their accounts control access to all business and employee data in the organization.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+          "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-user-data",
+      "way": "app",
+      "text": "Read Google data of a person who signed in to an app and allowed it",
+      "when": "if-made",
+      "when_note": "Only if somebody signed in to a third-party app with their Google account.",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "Allow users to access any third-party apps (default)—Users can sign in with Google to any third-party app. Accessed apps can request unrestricted Google data for that user.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Control which apps access Google Workspace data",
+          "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-domain-wide",
+      "way": "app",
+      "text": "A program with domain-wide delegation reaches every user's data without asking them",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if a super administrator gave a program domain-wide delegation (access for all users).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "With domain-wide delegation, the app has access to the data belonging to all of your users.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Control API access with domain-wide delegation",
+          "url": "https://knowledge.workspace.google.com/admin/apps/control-api-access-with-domain-wide-delegation",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Domain-wide delegation is a powerful feature that lets you grant client applications permission to access your Workspace users' data without requiring their consent.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Control API access with domain-wide delegation",
+          "url": "https://knowledge.workspace.google.com/admin/apps/control-api-access-with-domain-wide-delegation",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-shared-files",
+      "way": "staff",
+      "text": "Share Drive files and folders with people outside the organization",
+      "when": "if-made",
+      "when_note": "Only if sharing outside the organization is turned on in Google Drive.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "As an administrator, you can control if users can share files and folders from Google Docs, Sheets, Slides, Sites, My Maps, and shared drives with people outside of your organization.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Manage external sharing for your organization",
+          "url": "https://knowledge.workspace.google.com/admin/drive/manage-external-sharing-for-your-organization",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

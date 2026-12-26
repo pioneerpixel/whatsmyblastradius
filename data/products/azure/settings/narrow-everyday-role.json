@@ -1,0 +1,115 @@
+{
+  "name": "Take the Owner role off your everyday Azure login",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-resources",
+      "to": {
+        "smaller": "What your new role allows stays. A Contributor still changes and deletes everything it covers."
+      }
+    },
+    {
+      "thing": "login-grant",
+      "to": "removed"
+    }
+  ],
+  "default": "The account used to sign up for Azure gets Owner rights.",
+  "recommended": "Keep Owner on a separate account. Give your everyday login a narrower job role, only where you work.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An Owner or User Access Administrator",
+  "undo": "Only a login that can assign roles gives Owner back. This holds only if yours is not also a Global Administrator in Entra ID.",
+  "existing": "Remove Owner and User Access Administrator from the login at every level: management groups, subscriptions and resource groups.",
+  "could_break": "Work that needs a right you left out is refused, and you can no longer give others access.",
+  "lockout": "If no other account is Owner, nobody may be able to manage access.",
+  "way_back": "Before: check that another Owner can sign in. After: that Owner assigns the role again.",
+  "check": "Open Access control (IAM) on the subscription and see the roles of your login.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Avoid assigning a privileged administrator role when a job function role can be used instead.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When planning your access control strategy, it's a best practice to grant users the least privilege to get their work done.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "limits": [
+        "login-resources"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Grants full access to manage all resources, but does not allow you to assign roles in Azure RBAC, manage assignments in Azure Blueprints, or share image galleries.",
+      "from": "vendor",
+      "source_name": "Azure docs, Azure built-in roles for Privileged",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+      "read": "2026-12-26",
+      "limits": [
+        "login-grant"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/built-in-roles/privileged.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "The account that is used to sign up for Azure is automatically set as both the Account Administrator and Service Administrator.",
+      "from": "vendor",
+      "source_name": "Azure docs, Azure roles, Microsoft Entra roles, and classic subscription administrator roles",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/rbac-and-directory-admin-roles.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          101,
+          101
+        ]
+      }
+    }
+  ]
+}

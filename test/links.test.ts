@@ -26,6 +26,8 @@ test("a long quote, or one over several blocks, uses the first and last words", 
 test("repository files open at the lines of the saved commit", () => {
   const e = evidence(["reach"], { from: "vendor-files", url: "https://github.com/o/r", repo: { file: "docs/a b.md", commit: COMMIT, lines: [3, 5] } });
   assert.equal(sourceLink(e, "product"), `https://github.com/o/r/blob/${COMMIT}/docs/a%20b.md?plain=1&${tags}#L3-L5`);
+  const readable = evidence(["reach"], { url: "https://docs.example.com/page", repo: { repository: "o/r", file: "a.md", commit: COMMIT, lines: [3, 5] } });
+  assert.equal(sourceLink(readable, "product"), sourceLink(evidence(["reach"]), "product"), "the readable page, highlighted");
   assert.equal(sourceLink(evidence(["reach"]), "product"), `https://docs.example.com/page?${tags}#:~:text=A%20made%2Dup%20sentence%20for%20tests.`);
 });
 

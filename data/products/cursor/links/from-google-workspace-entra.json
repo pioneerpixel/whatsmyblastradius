@@ -1,0 +1,43 @@
+{
+  "from": [
+    "google-workspace",
+    "entra"
+  ],
+  "to": "cursor",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account",
+    "entra/login-directory"
+  ],
+  "gives": [
+    "cursor/login-cloud-secrets",
+    "cursor/login-repos"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker who controls the Google Workspace or Entra login you use for Cursor gets into your Cursor account.",
+  "after": "Company sign-in stays in place, so whoever controls that login still gets into your Cursor account.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Setup instructions for Okta, Azure AD, Google Workspace, and more.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, SSO",
+      "url": "https://docs.grok.com/build/agents-window/account/teams/sso",
+      "read": "2026-12-26",
+      "for": "google-workspace"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If Microsoft Entra ID returns AADSTS50105, or another identity provider returns User is not assigned to this application, Grok Build cannot grant access.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, SSO",
+      "url": "https://docs.grok.com/build/agents-window/account/teams/sso",
+      "read": "2026-12-26",
+      "for": "entra"
+    }
+  ]
+}

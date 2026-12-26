@@ -1,0 +1,57 @@
+{
+  "name": "Let only named people create projects and billing accounts",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-create-projects",
+      "to": "removed"
+    }
+  ],
+  "default": "All users in your domain may create projects and billing accounts.",
+  "recommended": "Grant Project Creator and Billing Account Creator to the people who need them, then remove both from the whole domain.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An Organization Administrator",
+  "undo": "Only somebody who can change access on the organization can give these roles back.",
+  "existing": "Projects and billing accounts that people made stay, and so do their rights on them.",
+  "could_break": "People and pipelines not named can no longer create projects.",
+  "lockout": "A pipeline that creates projects fails unless its account has the role.",
+  "way_back": "Before: grant the roles to the people and programs that need them. After: grant the missing role.",
+  "check": "View the organization's allow policy and look for these two roles.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "After you designate your own Billing Account Creator and Project Creator roles, you can remove these roles from the organization resource to restrict those permissions to specifically designated users.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "When an organization resource is created, Google Cloud grants all users in your domain the Billing Account Creator and Project Creator roles by default.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "These default roles let your users start using Google Cloud immediately, but they aren't intended for day-to-day operations.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-26"
+    }
+  ]
+}

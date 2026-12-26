@@ -1,0 +1,49 @@
+{
+  "name": "Give coworkers a narrower or custom team role",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-full",
+      "to": {
+        "smaller": "What the coworker's new role allows stays within reach."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give coworkers a read-only role, or a custom role with only what their work needs.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Custom roles are free on DigitalOcean"
+  },
+  "audience": "organizations",
+  "who": "A team owner",
+  "undo": "Team owners change roles. A coworker who isn't an owner can't give the old role back.",
+  "existing": "Change the role of people already on the team. Their tokens lose removed rights too.",
+  "could_break": "New products are not added to custom roles until you edit them.",
+  "lockout": "Work or deploys that need a right the role lacks are refused.",
+  "way_back": "Before: note each person's role. After: an owner changes the role again.",
+  "check": "The team's membership table lists everybody's role.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A custom role is a new role you can create on a team that includes only the permissions you choose.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, Teams Custom Roles",
+      "url": "https://docs.digitalocean.com/platform/teams/roles/custom/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Owners can invite new people to a team, resend or revoke team invitations, change roles, and remove existing team members.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Manage Team Membership",
+      "url": "https://docs.digitalocean.com/platform/teams/how-to/manage-membership/",
+      "read": "2026-12-26"
+    }
+  ]
+}

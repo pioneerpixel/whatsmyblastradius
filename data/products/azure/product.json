@@ -1,0 +1,246 @@
+{
+  "id": "azure",
+  "compromised": "An Owner of an Azure subscription, with the login that owner uses for everyday work.",
+  "things": [
+    {
+      "id": "login-resources",
+      "way": "login",
+      "text": "Create, change and delete everything in your Azure subscription",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Grants full access to manage all resources, including the ability to assign roles in Azure RBAC.",
+          "from": "vendor",
+          "source_name": "Azure docs, Azure built-in roles for Privileged",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/built-in-roles/privileged.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              84,
+              84
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "The account that is used to sign up for Azure is automatically set as both the Account Administrator and Service Administrator.",
+          "from": "vendor",
+          "source_name": "Azure docs, Azure roles, Microsoft Entra roles, and classic subscription administrator roles",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/rbac-and-directory-admin-roles.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              101,
+              101
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The Service Administrator and the Co-Administrators had the equivalent access of users who have been assigned the Owner role (an Azure role) at the subscription scope.",
+          "from": "vendor",
+          "source_name": "Azure docs, Azure roles, Microsoft Entra roles, and classic subscription administrator roles",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/rbac-and-directory-admin-roles.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              101,
+              101
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-grant",
+      "way": "login",
+      "text": "Give anyone access to everything in your Azure subscription",
+      "whole": true,
+      "when": "default",
+      "restores": [
+        "login-resources"
+      ],
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Grants full access to manage all resources, including the ability to assign roles in Azure RBAC.",
+          "from": "vendor",
+          "source_name": "Azure docs, Azure built-in roles for Privileged",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/built-in-roles/privileged.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              84,
+              84
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-contributor",
+      "way": "app",
+      "text": "A program that is Contributor changes and deletes everything in the Azure subscription",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody gave a program the Contributor role on the whole subscription.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Grants full access to manage all resources, but does not allow you to assign roles in Azure RBAC, manage assignments in Azure Blueprints, or share image galleries.",
+          "from": "vendor",
+          "source_name": "Azure docs, Azure built-in roles for Privileged",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/built-in-roles/privileged.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              21,
+              21
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Service principal - A security identity used by applications or services to access specific Azure resources.",
+          "from": "vendor",
+          "source_name": "Azure docs, Steps to assign an Azure role",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/role-assignments-steps.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              24,
+              24
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-outside",
+      "way": "app",
+      "text": "An outside system, such as a deploy pipeline, uses what it was given in Azure",
+      "when": "if-made",
+      "when_note": "Only if somebody set up workload identity federation (sign-in for outside systems).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The external workload can access Microsoft Entra protected resources without needing to manage secrets (in supported scenarios).",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Configure an app to trust an external identity provider",
+          "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/workload-id/workload-identity-federation-create-trust.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Grant your app access to the Azure resources targeted by your external software workload.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Configure an app to trust an external identity provider",
+          "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/workload-id/workload-identity-federation-create-trust.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              34,
+              34
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-owners",
+      "way": "staff",
+      "text": "A coworker who is Owner changes and deletes everything in Azure and gives access",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody else was made Owner of the subscription.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Grants full access to manage all resources, including the ability to assign roles in Azure RBAC.",
+          "from": "vendor",
+          "source_name": "Azure docs, Azure built-in roles for Privileged",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/built-in-roles/privileged.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              84,
+              84
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "You should have a maximum of 3 subscription owners to reduce the potential for breach by a compromised owner.",
+          "from": "vendor",
+          "source_name": "Azure docs, Best practices for Azure RBAC",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/best-practices.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              31,
+              31
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

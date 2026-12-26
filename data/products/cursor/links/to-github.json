@@ -1,0 +1,52 @@
+{
+  "from": "cursor",
+  "to": "github",
+  "type": "oauth-app",
+  "needs": [
+    "cursor/login-repos",
+    "cursor/app-send-out"
+  ],
+  "gives": [
+    "github/app-propose-code"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "github/selected-repositories"
+      ],
+      "limits": [
+        {
+          "thing": "github/app-propose-code",
+          "to": {
+            "smaller": "Only the repositories chosen for the Cursor app can be reached."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker using Cursor's cloud agents can read your GitHub code and propose changes to it.",
+  "after": "The attacker can still do that in the repositories you chose for the app.",
+  "evidence": [
+    {
+      "supports": [
+        "link",
+        "limit"
+      ],
+      "quote": "An admin installs the Cursor app on your Git organization and grants access only to the repositories you choose.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Cloud Agents security overview",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The agent pushes its branch and opens a pull request for a human to review before anything merges.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Cloud Agents security overview",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
+      "read": "2026-12-26"
+    }
+  ]
+}

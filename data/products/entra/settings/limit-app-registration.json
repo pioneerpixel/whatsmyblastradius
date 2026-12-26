@@ -1,0 +1,84 @@
+{
+  "name": "Stop ordinary users from registering apps",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-register-apps",
+      "to": "removed"
+    }
+  ],
+  "default": "All users can register applications.",
+  "recommended": "Set Users can register applications to No. Give the Application Developer role to the few who need it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An administrator",
+  "undo": "The switch and the Application Developer role are set by administrators, not by the person themselves.",
+  "existing": "Apps registered earlier stay. Review App registrations and remove the ones you don't need.",
+  "could_break": "People who register apps today get an error until an administrator gives them the role.",
+  "lockout": null,
+  "way_back": "Set the switch back to Yes, or give the person the Application Developer role.",
+  "check": "Open the user settings and read Users can register applications.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Setting this option to No prevents users from creating application registrations.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, What are the default user permissions in Microsoft Entra ID?",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/users-default-permissions.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          61,
+          61
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You can then grant the ability back to specific individuals, by adding them to the application developer role.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, What are the default user permissions in Microsoft Entra ID?",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/users-default-permissions.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          61,
+          61
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default in Microsoft Entra ID, all users can register applications and manage all aspects of applications they create.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Delegate application management administrator permissions",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/delegate-app-roles",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/delegate-app-roles.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          15,
+          15
+        ]
+      }
+    }
+  ]
+}

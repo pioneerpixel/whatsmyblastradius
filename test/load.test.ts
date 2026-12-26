@@ -163,7 +163,7 @@ test("a page from open files says so", () => {
 });
 
 test("repository evidence points to GitHub", () => {
-  fails((d) => (rules(d).evidence[0].repo = { file: "a.md", commit: COMMIT }), /must be a GitHub address/);
+  fails((d) => (rules(d).evidence[0].repo = { file: "a.md", commit: COMMIT }), /needs a GitHub url, or the name/);
 });
 
 test("codes, IDs and names are unique", () => {

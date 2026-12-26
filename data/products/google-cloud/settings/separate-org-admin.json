@@ -1,0 +1,67 @@
+{
+  "name": "Move organization administration to a separate account",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-grant",
+      "to": "removed"
+    }
+  ],
+  "default": "The super administrator who creates the organization gets the Organization Administrator role.",
+  "recommended": "Give Organization Administrator to a separate account. Remove it and super admin from your everyday login, and Owner on projects.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A super administrator",
+  "undo": "Only an Organization Administrator or a super administrator can give the role back, and your everyday login is neither.",
+  "existing": "Remove the role from the everyday login. Roles it has on projects and folders stay until you remove them.",
+  "could_break": "Organization changes then need a sign-in with the separate account.",
+  "lockout": "If no account can sign in with the role, nobody can manage access to the organization.",
+  "way_back": "Before: check that the new account signs in. After: a super administrator grants the role again.",
+  "check": "View the organization's allow policy and see who has Organization Administrator.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "However, to maintain separation of duties, we recommend that the super administrator delegates the Organization Administrator role to a different user or group.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Creating and managing organization resources",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "They'll be able to see the organization resource, but they'll only be able to modify it after the correct permissions are set.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Creating and managing organization resources",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Give super admins a separate account that requires a separate login.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Super administrator account best practices",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/super-admin-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, the Google Workspace or Cloud Identity super administrator account that creates the organization resource is automatically assigned the Organization Administrator role.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Creating and managing organization resources",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",
+      "read": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Require owner approval for apps to reach organization data",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-org-data",
+      "to": {
+        "smaller": "Apps an owner approved, and some privileged apps, can still reach the organization's data."
+      }
+    }
+  ],
+  "default": "On for new organizations. An owner can turn it off.",
+  "recommended": "Turn on OAuth app access restrictions, and approve only the apps you use.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "GitHub's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization owner",
+  "existing": "Apps that members already approved lose access at once until an owner approves them.",
+  "could_break": "Apps lose access, their webhooks stop, and some older SSH keys, deploy keys among them, stop working.",
+  "lockout": "Apps and some older deploy keys lose access to the organization.",
+  "way_back": "Before: list the apps and keys in use. After: an owner can approve an app, or turn the restrictions off.",
+  "check": "The organization's settings show whether OAuth app access restrictions are on.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About OAuth app access restrictions",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Even if you restrict OAuth apps access in your organization, users can still authorize privileged OAuth apps and use them to access data from the organization.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About OAuth app access restrictions",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "When you create a new organization, OAuth app access restrictions are enabled by default.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About OAuth app access restrictions",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "SSH keys created before February 2014 immediately lose access to the organization's resources (this includes user and deploy keys).",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About OAuth app access restrictions",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "OAuth apps immediately lose access to the organization's resources.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About OAuth app access restrictions",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "read": "2026-12-26"
+    }
+  ]
+}

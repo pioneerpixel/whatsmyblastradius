@@ -1,0 +1,65 @@
+{
+  "name": "Let only chosen administrators invite guests",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-invite",
+      "to": "removed"
+    }
+  ],
+  "default": "All users, guests included, can invite external users.",
+  "recommended": "Under Guest invite settings, choose Only users assigned to specific admin roles can invite guest users.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An administrator",
+  "undo": "The invite settings and the Guest Inviter role are set by administrators, not by the person themselves.",
+  "existing": "Guests invited earlier stay. Review them and remove the ones you don't need.",
+  "could_break": "People who invite outsiders today must ask somebody with one of the chosen roles.",
+  "lockout": null,
+  "way_back": "Choose the earlier invite setting again, or give the person the Guest Inviter role.",
+  "check": "Open External collaboration settings and read Guest invite settings.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "To allow only those users with User Administrator or Guest Inviter roles to invite guests, select this radio button.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure external collaboration settings",
+      "url": "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/external-id/external-collaboration-settings-configure.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          65,
+          65
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, all users in your organization, including B2B collaboration guest users, can invite external users to B2B collaboration.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure external collaboration settings",
+      "url": "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/external-id/external-collaboration-settings-configure.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          20,
+          20
+        ]
+      }
+    }
+  ]
+}

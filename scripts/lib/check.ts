@@ -148,7 +148,7 @@ export async function checkQuotes(data: Loaded, productIds: string[], deps: Deps
   }
 
   async function inRepository(e: Evidence, repo: NonNullable<Evidence["repo"]>): Promise<Checked> {
-    const project = /^https:\/\/(?:github\.com|raw\.githubusercontent\.com)\/([^/?#]+\/[^/?#]+)/.exec(e.url)![1]!.replace(/\.git$/, "");
+    const project = repo.repository ?? /^https:\/\/(?:github\.com|raw\.githubusercontent\.com)\/([^/?#]+\/[^/?#]+)/.exec(e.url)![1]!.replace(/\.git$/, "");
     const file = repo.file.split("/").map(encodeURIComponent).join("/");
     const raw = (ref: string) => `https://raw.githubusercontent.com/${project}/${ref}/${file}`;
     const saved = await web.page(raw(repo.commit));

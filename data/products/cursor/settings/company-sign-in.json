@@ -1,0 +1,41 @@
+{
+  "name": "Make your team sign in with your company account (SSO)",
+  "effect": "entry",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Set up single sign-on (one company login) and verify your domain. Users on that domain must then use it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "Needs a Teams or Enterprise plan."
+  },
+  "audience": "organizations",
+  "who": "A team admin who also administers your sign-in service",
+  "existing": "The vendor doesn't say",
+  "could_break": "People who are only in a nested group may be refused.",
+  "lockout": "Users on your domain who aren't assigned to the app in your sign-in service can't sign in.",
+  "way_back": "Before: assign every user to the app in your sign-in service. After: its administrator assigns the user.",
+  "check": "Open the Single Sign-On settings in the dashboard and view the connection and domains.",
+  "evidence": [
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "SAML 2.0 SSO is available at no additional cost on Teams and Enterprise plans.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, SSO",
+      "url": "https://docs.grok.com/build/agents-window/account/teams/sso",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Once domain verification and the SSO provider connection are active, users on that domain are required to sign in with SSO.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, SSO",
+      "url": "https://docs.grok.com/build/agents-window/account/teams/sso",
+      "read": "2026-12-26"
+    }
+  ]
+}

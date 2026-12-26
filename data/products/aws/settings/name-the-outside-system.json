@@ -1,0 +1,58 @@
+{
+  "name": "Name the one outside system each AWS role trusts",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-role",
+      "to": {
+        "smaller": "The system, repository or branch named in the trust policy can still use the role."
+      }
+    }
+  ],
+  "default": "For GitHub and some other shared providers, AWS refuses a role without such a condition.",
+  "recommended": "In each role's trust policy, name the one repository, branch or system that may use it.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "AWS's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An administrator",
+  "existing": "Check roles that exist already, and edit trust policies that allow more than you mean.",
+  "could_break": "Systems or branches that the condition leaves out can't use the role any more.",
+  "lockout": "A deploy from a branch or system you left out stops.",
+  "way_back": "Before: list what uses the role. After: an administrator edits the trust policy again.",
+  "check": "Read the condition in each role's trust policy.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We recommend that you limit the condition to a specific set of repositories or branches within your GitHub organization.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Create a role for OpenID Connect federation",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When you include a condition statement in the trust policy, you can limit the role to a specific GitHub organization, repository, or branch.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Create a role for OpenID Connect federation",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "For recognized shared OpenID Connect (OIDC) identity providers (IdPs), IAM requires explicit evaluation of specific claims in role trust policies.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Identity-provider controls for shared OIDC providers",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_secure-by-default.html",
+      "read": "2026-12-26"
+    }
+  ]
+}

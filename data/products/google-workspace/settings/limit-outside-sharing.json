@@ -1,0 +1,70 @@
+{
+  "name": "Turn off or limit sharing Drive files outside the organization",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-shared-files",
+      "to": {
+        "smaller": "Trusted domains, if you keep any, still get files. Gemini Notebook has its own sharing settings."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Turn external sharing off, or allow it only with domains you trust or for the few teams that need it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Supported for all Google Workspace and Cloud Identity editions"
+  },
+  "audience": "organizations",
+  "who": "An administrator with the Drive and Docs privilege",
+  "undo": "Only an administrator with the Drive and Docs privilege can change this setting back.",
+  "existing": "Turning it off also ends access for outside users to items shared with them before.",
+  "could_break": "Partners and customers can no longer open files you shared with them.",
+  "lockout": "Outside people lose access to files shared with them earlier.",
+  "way_back": "Before: list the outside domains you work with. After: turn external sharing on again for them.",
+  "check": "Open Apps, Google Workspace, Drive and Docs, Sharing settings.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you turn off external sharing, users can't share the following items with external users:",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Manage external sharing for your organization",
+      "url": "https://knowledge.workspace.google.com/admin/drive/manage-external-sharing-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "External users also lose access to any items previously shared with them.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Manage external sharing for your organization",
+      "url": "https://knowledge.workspace.google.com/admin/drive/manage-external-sharing-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Drive sharing settings don't apply to Gemini Notebook.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Manage external sharing for your organization",
+      "url": "https://knowledge.workspace.google.com/admin/drive/manage-external-sharing-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "Supported for all Google Workspace, Cloud Identity, and G Suite editions",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Manage external sharing for your organization",
+      "url": "https://knowledge.workspace.google.com/admin/drive/manage-external-sharing-for-your-organization",
+      "read": "2026-12-26"
+    }
+  ]
+}

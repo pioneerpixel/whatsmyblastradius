@@ -223,7 +223,7 @@ export function validateData(raw: RawData): Loaded {
         if (!limited.includes(id)) fail(where, `evidence names "${id}", which this item doesn't limit`);
       }
       if (e.for && !byId.has(e.for)) fail(where, `product "${e.for}" isn't on the list`);
-      if (e.repo && !repositoryOf(e.url)) fail(where, "a repository file's url must be a GitHub address of its repository");
+      if (e.repo && !repositoryOfEvidence(e)) fail(where, "a repository file needs a GitHub url, or the name of its repository");
       if ((owner.class === "C" || owner.class === "U") && e.from !== "us-government" && e.from !== "checker") {
         const same = !openFiles || repositoryOf(openFiles) === repositoryOf(e.url);
         if (e.from !== "vendor-files" || !e.repo || !same) fail(where, `a source of the class ${owner.class} vendor of "${owner.id}" is not one of its open files`);
@@ -269,6 +269,8 @@ export function validateData(raw: RawData): Loaded {
   if (problems.length) throw new DataError(problems);
   return { list, categories, products };
 }
+
+const repositoryOfEvidence = (e: Evidence) => e.repo?.repository?.toLowerCase() ?? repositoryOf(e.url);
 
 /** "owner/repo" in lower case, or null if the address isn't a GitHub repository. */
 function repositoryOf(url: string): string | null {

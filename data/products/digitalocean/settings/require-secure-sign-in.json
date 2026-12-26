@@ -1,0 +1,42 @@
+{
+  "name": "Require secure sign-in for the whole team",
+  "effect": "entry",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Turn on secure sign-in for each team, and turn on two-step sign-in at Google or GitHub for people who use those.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "DigitalOcean's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A team owner",
+  "existing": "People already on the team must switch to an accepted sign-in. The vendor doesn't say what happens to API tokens.",
+  "could_break": "Members who sign in with only a password can't open the team until they switch.",
+  "lockout": "Members without an accepted sign-in can't open the team.",
+  "way_back": "Before: ask everybody to switch. After: an owner can disable the requirement on the Team tab.",
+  "check": "Owners can see each person's sign-in method on the team.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "This prevents team members from accessing the team until they switch to Google or GitHub or enable 2FA on their DigitalOcean account.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Require Secure Sign In for Teams",
+      "url": "https://docs.digitalocean.com/platform/teams/how-to/require-secure-sign-in/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Owners can stop requiring secure sign-in for a team on the team page.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Require Secure Sign In for Teams",
+      "url": "https://docs.digitalocean.com/platform/teams/how-to/require-secure-sign-in/",
+      "read": "2026-12-26"
+    }
+  ]
+}

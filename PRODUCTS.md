@@ -81,7 +81,7 @@ and downloads (D, with the package name). K is thousand, M is million, B after a
 
 | Product | Why it counts | When |
 | --- | --- | --- |
-| Google Workspace | **S 3,755** · T · **D npm `googleapis` 58M, PyPI `google-api-python-client` 128M, Terraform `hashicorp/googleworkspace` 23M** · B `google-drive` 54K · **C 19,680** · **A 10B** | Batch 1 |
+| Google Workspace | **S 3,755** · T · **D npm `googleapis` 58M, PyPI `google-api-python-client` 128M, Terraform `hashicorp/googleworkspace` 23M** · B `google-drive` 54K · **C 19,680** · **A 10B** | Batch 1, covered |
 | Microsoft 365 (with Teams, SharePoint and OneDrive) | **S 2,927** · T · **D npm `@microsoft/microsoft-graph-client` 16M, PyPI `msgraph-sdk` 7.7M** · B `microsoft-teams` 53K · **W 67** · **C 38,123** · **A 500M** | Batch 2 |
 | Dropbox | T · D npm `dropbox` 1.9M, PyPI `dropbox` 2.4M · B `dropbox` 27K · **W 95** · **C 1,113** · G · **A 1.0B** | Batch 4 |
 | Box | D npm `box-node-sdk` 1.0M, PyPI `boxsdk` 3.0M · **W 560** · **C 1,022** · G · **A 10M** | Batch 9 |
@@ -552,7 +552,7 @@ and downloads (D, with the package name). K is thousand, M is million, B after a
 
 | Product | Why it counts | When |
 | --- | --- | --- |
-| Microsoft Entra ID | T · **D npm `@azure/msal-node` 146M, PyPI `msal` 185M, Terraform `hashicorp/azuread` 916M** | Batch 1 |
+| Microsoft Entra ID | T · **D npm `@azure/msal-node` 146M, PyPI `msal` 185M, Terraform `hashicorp/azuread` 916M** | Batch 1, covered |
 | Okta | **S 1,162** · **D npm `@okta/okta-sdk-nodejs` 3.7M, PyPI `okta` 1.1M, Terraform `okta/okta` 120M** · **W 2,041** · **N Cloudflare, GitHub, Bitwarden** | Batch 11, open files |
 | Auth0 | **S 1,203** · **D npm `auth0` 14M, PyPI `auth0-python` 7.7M, Terraform `auth0/auth0` 70M** · **W 2,484** | Batch 14, open files |
 | Keycloak | **S 753** · **D npm `keycloak-js` 6.8M, PyPI `python-keycloak` 4.1M, Terraform `keycloak/keycloak` 98M** · W 10,467 · **N Cloudflare, Bitwarden, Grafana** | Batch 17 |
@@ -650,10 +650,10 @@ and downloads (D, with the package name). K is thousand, M is million, B after a
 
 | Product | Why it counts | When |
 | --- | --- | --- |
-| Amazon Web Services (AWS) | **S 4,549** · T · **D npm `@aws-sdk/client-s3` 353M, PyPI `boto3` 2.4B, Terraform `hashicorp/aws` 9.2B** · **B `awscli` 2.4M** · **W 65** · **C 9,756** · G | Batch 1 |
-| DigitalOcean | **S 1,040** · T · D Terraform `digitalocean/digitalocean` 20M · B `doctl` 57K · **W 660** | Batch 1 |
-| Google Cloud | **S 2,663** · T · **D npm `@google-cloud/storage` 132M, PyPI `google-cloud-storage` 173M, Terraform `hashicorp/google` 3.1B** · **B `gcloud-cli` 628K** | Batch 1 |
-| Microsoft Azure | **S 2,737** · T · **D npm `@azure/identity` 116M, PyPI `azure-identity` 149M, Terraform `hashicorp/azurerm` 2.3B** · **B `azure-cli` 133K** · **W 1,820** | Batch 1 |
+| Amazon Web Services (AWS) | **S 4,549** · T · **D npm `@aws-sdk/client-s3` 353M, PyPI `boto3` 2.4B, Terraform `hashicorp/aws` 9.2B** · **B `awscli` 2.4M** · **W 65** · **C 9,756** · G | Batch 1, covered |
+| DigitalOcean | **S 1,040** · T · D Terraform `digitalocean/digitalocean` 20M · B `doctl` 57K · **W 660** | Batch 1, covered |
+| Google Cloud | **S 2,663** · T · **D npm `@google-cloud/storage` 132M, PyPI `google-cloud-storage` 173M, Terraform `hashicorp/google` 3.1B** · **B `gcloud-cli` 628K** | Batch 1, covered |
+| Microsoft Azure | **S 2,737** · T · **D npm `@azure/identity` 116M, PyPI `azure-identity` 149M, Terraform `hashicorp/azurerm` 2.3B** · **B `azure-cli` 133K** · **W 1,820** | Batch 1, covered |
 | Oracle Cloud | S 308 · T · **D npm `oci-common` 1.9M, PyPI `oci` 6.0M, Terraform `oracle/oci` 151M** · B `oci-cli` 49K · C 561 | Batch 11, open files |
 | OVHcloud | S 361 · **D Terraform `ovh/ovh` 65M** · **W 236** · R · C 306 | Batch 13 |
 | Hetzner Cloud | **S 849** · D Terraform `hetznercloud/hcloud` 25M · B `hcloud` 24K · **W 567** | Batch 15 |
@@ -687,7 +687,7 @@ and downloads (D, with the package name). K is thousand, M is million, B after a
 
 | Product | Why it counts | When |
 | --- | --- | --- |
-| GitHub (with Actions, Packages and Codespaces) | **S 7,460** · T · **D npm `@octokit/rest` 123M, PyPI `PyGithub` 42M, Terraform `integrations/github` 451M** · **B `gh` 3.5M** · **W 10** | Batch 1 |
+| GitHub (with Actions, Packages and Codespaces) | **S 7,460** · T · **D npm `@octokit/rest` 123M, PyPI `PyGithub` 42M, Terraform `integrations/github` 451M** · **B `gh` 3.5M** · **W 10** | Batch 1, covered |
 | Terraform and HCP Terraform | **S 1,998** · T · **D npm `cdktf` 1.6M, Terraform `hashicorp/tfe` 238M** · **B `hashicorp/tap/terraform` 323K** · **W 1,816** · C 411 | Batch 4 |
 | GitLab | T · **D npm `@gitbeaker/rest` 9.7M, PyPI `python-gitlab` 16M, Terraform `gitlabhq/gitlab` 218M** · **B `glab` 484K** · **W 158** | Batch 6 |
 | Ansible and Ansible Automation Platform | **S 1,302** · D PyPI `ansible` 9.0M · **B `ansible` 237K** · W 3,595 | Batch 8 |
@@ -898,7 +898,7 @@ and downloads (D, with the package name). K is thousand, M is million, B after a
 
 | Product | Why it counts | When |
 | --- | --- | --- |
-| Cursor (now Grok Build) | **S 3,127** · **B `grok-build-app` 193K** · **W 1,314** · **C 2,183** | Batch 1 |
+| Cursor (now Grok Build) | **S 3,127** · **B `grok-build-app` 193K** · **W 1,314** · **C 2,183** | Batch 1, covered |
 | OpenAI Codex | **S 3,620** · T · **D npm `@openai/codex` 128M** · **B `codex` 2.0M** | Batch 2 |
 | Claude Code | **S 8,030** · T · **D npm `@anthropic-ai/claude-code` 59M** · **B `claude-code` 1.4M** | Batch 3 |
 | GitHub Copilot | **S 7,196** · T · **D npm `@github/copilot` 10M** · **B `copilot-cli` 288K** | Batch 3 |

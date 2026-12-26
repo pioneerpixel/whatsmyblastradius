@@ -1,0 +1,68 @@
+{
+  "name": "Keep at most three Owners on each Azure subscription",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-owners",
+      "to": {
+        "smaller": "The Owners you keep can still change and delete everything and give access."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Keep no more than three Owners. Give the others a narrower role for their job.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An Owner or User Access Administrator",
+  "undo": "Only somebody who can assign roles gives Owner back, and a removed person can't unless they hold another such role.",
+  "existing": "Also remove Owner grants at management group level, and other roles that can assign roles.",
+  "could_break": "A person or program that relied on Owner is refused.",
+  "lockout": "If you remove every Owner, nobody may be able to manage access.",
+  "way_back": "Before: check that a remaining Owner signs in. After: that Owner assigns the role again.",
+  "check": "Open Access control (IAM) on the subscription and count the Owners.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "You should have a maximum of 3 subscription owners to reduce the potential for breach by a compromised owner.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          31,
+          31
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Remove unnecessary privileged role assignments.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          37,
+          37
+        ]
+      }
+    }
+  ]
+}

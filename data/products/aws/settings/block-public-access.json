@@ -1,0 +1,79 @@
+{
+  "name": "Block public access to S3 files for the whole organization",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-public-files",
+      "to": {
+        "smaller": "Someone who may change the block can still turn it off and open files to everybody."
+      }
+    }
+  ],
+  "default": "New buckets don't allow public access. Somebody with the right can change that.",
+  "recommended": "Turn on all four settings as an organization policy. Without an organization, turn them on for the account and don't let coworkers change them.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "AWS's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An administrator of the organization or account",
+  "undo": "An organization policy overrides account settings. This holds for a coworker who has no right to change the block.",
+  "existing": "Account and organization settings apply to the buckets already there.",
+  "could_break": "Anything that needs public access, such as a website served from a bucket, stops working for visitors.",
+  "lockout": "Visitors and other accounts lose access to buckets that were public.",
+  "way_back": "Before: check what must stay public. After: turning the setting off makes public buckets public again.",
+  "check": "Open the Block Public Access settings of the account or organization.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "To help ensure that all of your Amazon S3 access points, buckets, and objects have their public access blocked, we recommend that you turn on all four settings for block public access for your account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Blocking public access to your Amazon S3 storage",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When you apply organization-level block public access policies, they automatically propagate to selected member accounts and override account-level settings.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Blocking public access to your Amazon S3 storage",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, new buckets, access points, and objects don't allow public access.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Blocking public access to your Amazon S3 storage",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Before applying these settings, verify that your applications will work correctly without public access.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Blocking public access to your Amazon S3 storage",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Therefore, removing a block public access setting causes a bucket or object with a public policy or ACL to again be publicly accessible.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Blocking public access to your Amazon S3 storage",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "read": "2026-12-26"
+    }
+  ]
+}

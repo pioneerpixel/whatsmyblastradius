@@ -17,6 +17,8 @@ export const evidenceSchema = z.strictObject({
   read: z.iso.date(),
   repo: z
     .strictObject({
+      /** "owner/name" on GitHub, if url is the readable page made from the file. */
+      repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'must be "owner/name"').optional(),
       file: text,
       commit: z.string().regex(/^[0-9a-f]{40}$/, "must be the full commit hash"),
       lines: z.tuple([z.int().positive(), z.int().positive()]).optional(),

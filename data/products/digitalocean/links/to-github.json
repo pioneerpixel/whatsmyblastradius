@@ -1,0 +1,36 @@
+{
+  "from": "digitalocean",
+  "to": "github",
+  "type": "oauth-app",
+  "needs": [
+    "digitalocean/login-resources"
+  ],
+  "gives": [
+    "github/app-read-code"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker in your DigitalOcean team may reach the code App Platform can read on GitHub.",
+  "after": "They can still reach whatever App Platform was allowed to read on GitHub.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If you have not previously created an app on App Platform, the repository service may prompt you to provide DigitalOcean with read permissions to your account.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Create Apps in App Platform",
+      "url": "https://docs.digitalocean.com/products/app-platform/how-to/create-apps/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Deploying an app grants App Platform permissions to access your GitHub account.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Deploy using GitHub Actions",
+      "url": "https://docs.digitalocean.com/products/app-platform/how-to/deploy-from-github-actions/",
+      "read": "2026-12-26"
+    }
+  ]
+}

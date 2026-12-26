@@ -1,0 +1,79 @@
+{
+  "name": "Cap a coworker's rights with a permissions boundary",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-admin",
+      "to": {
+        "smaller": "What the boundary allows, and what resource policies grant directly, stays within reach."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Set a boundary on each such user or role. In it, deny changing or removing the boundary, and creating users or roles without it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "AWS's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An administrator",
+  "undo": "The boundary itself can forbid the coworker to change or remove it.",
+  "existing": "Set it on each user or role that exists. Check other users and keys the coworker made before.",
+  "could_break": "Actions outside the boundary are refused, even if another policy allows them.",
+  "lockout": "A coworker's work or deploys can be refused if the boundary is too narrow.",
+  "way_back": "Before: keep an administrator without the boundary. After: that administrator changes or removes it.",
+  "check": "Open the user or role in IAM and look at its permissions boundary.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "An entity's permissions boundary allows it to perform only the actions that are allowed by both its identity-based policies and its permissions boundaries.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Permissions boundaries for IAM entities",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The CreateOrChangeOnlyWithBoundary statement allows Zhang to create IAM users but only if he uses the XCompanyBoundaries policy to set the permissions boundary.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Permissions boundaries for IAM entities",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "He is not allowed to change any policy that is used to set the permissions boundary for himself or other users.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Permissions boundaries for IAM entities",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The NoBoundaryUserDelete statement denies Zhang access to delete the permissions boundary for himself or other users.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Permissions boundaries for IAM entities",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Within the same account, resource-based policies that grant permissions to an IAM user ARN (that is not an AWS STS federated user principal session) are not limited by an implicit deny in an identity-based policy or permissions boundary.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Permissions boundaries for IAM entities",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "read": "2026-12-26"
+    }
+  ]
+}

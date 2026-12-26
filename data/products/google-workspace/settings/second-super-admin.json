@@ -1,0 +1,41 @@
+{
+  "name": "Keep a second super administrator for Google Workspace",
+  "effect": "recovery",
+  "limits": [],
+  "default": "At least one user in your account needs to be a super administrator.",
+  "recommended": "Have at least two super administrator accounts, each held by a different person. Don't share them.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A super administrator",
+  "existing": "It adds an account. It changes nothing about access that exists.",
+  "could_break": "The vendor doesn't say",
+  "lockout": null,
+  "way_back": "A super administrator can remove the role again.",
+  "check": "Look at who holds the Super Admin role.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Your organization should have more than one super administrator account, each managed by a separate individual (avoid sharing an admin account).",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+      "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "At least one user in your account needs to be a super administrator, but we recommend having at least two.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Prebuilt administrator roles",
+      "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
+      "read": "2026-12-26"
+    }
+  ]
+}

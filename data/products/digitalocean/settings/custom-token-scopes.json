@@ -1,0 +1,48 @@
+{
+  "name": "Give each API token only the scopes it needs",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-full-token",
+      "to": {
+        "smaller": "What the token's scopes name stays within reach."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Make tokens with Custom Scopes, only the ones each job needs. Delete the old full access tokens.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "DigitalOcean's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Whoever makes the token",
+  "existing": "A token's scopes can't be edited. Make new tokens and delete the old ones, which keep full access until then.",
+  "could_break": "A call that needs a scope the token doesn't have is refused.",
+  "lockout": "A deploy whose token misses a scope fails.",
+  "way_back": "Before: list what each script does. After: make a new token with the missing scope.",
+  "check": "The Scopes column in the list of personal access tokens shows what each one may do.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Custom scopes grant more specific permissions, like only creating Droplets or updating cloud firewalls, which lets you secure your workflows by granting only the permissions the token needs and restricting access to other resources and actions.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Create a Personal Access Token",
+      "url": "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You cannot edit the scope of a token after creation.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Create a Personal Access Token",
+      "url": "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+      "read": "2026-12-26"
+    }
+  ]
+}

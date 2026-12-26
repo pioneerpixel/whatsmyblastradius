@@ -1,0 +1,56 @@
+{
+  "name": "Delete the root user's access keys",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-root",
+      "to": "removed"
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Delete every root access key and don't make new ones. For command-line work, sign in with temporary credentials instead.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "AWS's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The root user",
+  "existing": "Delete the keys that exist now. Deactivate one first to see whether something still uses it.",
+  "could_break": "Scripts that use the root key stop working.",
+  "lockout": "A deploy that uses the root key stops.",
+  "way_back": "Before: move scripts to a role or another sign-in. After: a deactivated key can be activated again, a deleted one can't.",
+  "check": "In the root user's Security Credentials page, look under Access keys.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We strongly recommend that you do not create access keys for your root user because the root user has full access to all AWS services and resources in the account, including billing information.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Root user best practices for your AWS account",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "While the key is inactive, any attempts to use it in requests to the AWS API fail with the error access denied.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Delete access keys for the root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user_manage_delete-key.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "This way you can resume using it in the future without having to change either the key ID or secret key.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Delete access keys for the root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user_manage_delete-key.html",
+      "read": "2026-12-26"
+    }
+  ]
+}

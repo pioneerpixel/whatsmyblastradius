@@ -1,0 +1,71 @@
+{
+  "from": "google-cloud",
+  "to": "google-workspace",
+  "type": "oauth-app",
+  "needs": [
+    "google-cloud/login-projects",
+    "google-cloud/app-default-editor"
+  ],
+  "gives": [
+    "google-workspace/app-domain-wide"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "google-workspace/narrow-domain-wide"
+      ],
+      "limits": [
+        {
+          "thing": "google-workspace/app-domain-wide",
+          "to": {
+            "smaller": "Only the kinds of data in the client's scopes, for any user."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who controls the Google Cloud project of a delegated service account may reach all users' data.",
+  "after": "With narrow scopes the service account still reaches every user, but only for those kinds of data.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "To do this, you create a service account in the Google Cloud console and delegate domain-wide authority to the account in your Google Admin console.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Domain-wide delegation best practices",
+      "url": "https://knowledge.workspace.google.com/admin/apps/domain-wide-delegation-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Minimize the number of people that have edit access to Google Cloud projects with domain-wide delegation set up.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Domain-wide delegation best practices",
+      "url": "https://knowledge.workspace.google.com/admin/apps/domain-wide-delegation-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Service accounts that are created by default are granted the Editor role, which allows the account to read and modify all resources in the Google Cloud project.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Domain-wide delegation best practices",
+      "url": "https://knowledge.workspace.google.com/admin/apps/domain-wide-delegation-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Although OAuth scopes don't restrict which users the service account can impersonate, they restrict the types of user data that the service account can access.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Domain-wide delegation best practices",
+      "url": "https://knowledge.workspace.google.com/admin/apps/domain-wide-delegation-best-practices",
+      "read": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Restrict every API key, and delete the ones you don't use",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-api",
+      "to": {
+        "smaller": "The key still works for the APIs and from the places you allow."
+      }
+    }
+  ],
+  "default": "Keys made in the console need an API restriction. Keys made with the REST API have none unless set.",
+  "recommended": "Give each key both an API restriction and an application restriction (which sites, servers or apps may use it).",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Somebody who can manage API keys in the project",
+  "existing": "Restrictions are set key by key. Restrict the keys you have and delete the ones you don't use.",
+  "could_break": "An app that calls an API or comes from a place you didn't allow is refused.",
+  "lockout": "If the restrictions are too narrow, your own app's calls can be refused.",
+  "way_back": "Before: list the APIs and callers your app uses. After: edit the key's restrictions.",
+  "check": "Open the Credentials page and look at the restrictions of each key.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We recommend setting both API restrictions and application restrictions.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Manage API keys",
+      "url": "https://docs.cloud.google.com/docs/authentication/api-keys",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "API restrictions specify which APIs can be called using the API key.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Manage API keys",
+      "url": "https://docs.cloud.google.com/docs/authentication/api-keys",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Retain only the API keys you are actively using to keep your attack surface as small as possible.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Best practices for managing API keys",
+      "url": "https://docs.cloud.google.com/docs/authentication/api-keys-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "In the Google Cloud console and the gcloud CLI, you must add at least one API restriction to create an API key.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Manage API keys",
+      "url": "https://docs.cloud.google.com/docs/authentication/api-keys",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "When you create API keys using the REST API, the keys are unrestricted unless you specify a restriction.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Manage API keys",
+      "url": "https://docs.cloud.google.com/docs/authentication/api-keys",
+      "read": "2026-12-26"
+    }
+  ]
+}

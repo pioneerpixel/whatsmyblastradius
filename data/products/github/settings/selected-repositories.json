@@ -1,0 +1,80 @@
+{
+  "name": "Give installed GitHub Apps only the repositories they need",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-installed-repos",
+      "to": {
+        "smaller": "The repositories you selected, and any the app creates later."
+      }
+    },
+    {
+      "thing": "app-propose-code",
+      "to": {
+        "smaller": "The repositories you selected, and any the app creates later."
+      }
+    },
+    {
+      "thing": "app-read-code",
+      "to": {
+        "smaller": "The repositories you selected, and any the app creates later."
+      }
+    }
+  ],
+  "default": "Whoever installs an app chooses its repositories.",
+  "recommended": "For each installed app, choose Only select repositories and tick the ones it needs. Uninstall apps you no longer use.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "GitHub's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An organization owner. Repository administrators can add their own repositories to an app.",
+  "existing": "Change every app that is installed already, one by one.",
+  "could_break": "An app stops working in repositories you leave out.",
+  "lockout": "A deploy or tool that works through the app stops for repositories you leave out.",
+  "way_back": "Before: note where each app is used. After: add the repository again under the app's Configure button.",
+  "check": "Open Settings, GitHub Apps, Configure, and look at Repository access.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you selected Only select repositories in the previous step, under the Select repositories dropdown, select the repositories that you want the GitHub App to access.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Reviewing and modifying installed GitHub Apps",
+      "url": "https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If the GitHub App creates any repositories later, the app will automatically be granted access to those repositories as well.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Reviewing and modifying installed GitHub Apps",
+      "url": "https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Repository administrators can also add their repositories to an existing installation regardless of the app's permissions.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Reviewing and modifying installed GitHub Apps",
+      "url": "https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "You should periodically review the GitHub Apps that you have installed.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Reviewing and modifying installed GitHub Apps",
+      "url": "https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps",
+      "read": "2026-12-26"
+    }
+  ]
+}

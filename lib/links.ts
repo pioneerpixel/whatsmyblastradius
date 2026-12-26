@@ -42,7 +42,7 @@ export function outgoing(url: string, campaign: string, highlight?: string): str
   return join(base, [...query, ...tags(campaign).split("&")], fragment);
 }
 
-/** The link to the source of a piece of evidence: its quoted words, or its lines in a repository. */
+/** The link to the source of a piece of evidence: its quoted words on the readable page, or its lines in a repository. */
 export function sourceLink(evidence: Pick<Evidence, "url" | "quote" | "repo">, campaign: string): string {
   const repo = evidence.repo;
   const project = /^https:\/\/(?:github\.com|raw\.githubusercontent\.com)\/([^/?#]+\/[^/?#]+)/.exec(evidence.url)?.[1];

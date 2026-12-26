@@ -1,0 +1,274 @@
+{
+  "id": "github",
+  "compromised": "An owner of a GitHub organization, with the login that owner also uses for everyday work.",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Sign in to other sites and apps with your GitHub account",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When an OAuth app wants to identify you by your account on GitHub, you'll see a page with the app's developer contact information and a list of the specific data that's being requested.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Authorizing OAuth apps",
+          "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-code",
+      "way": "login",
+      "text": "Read and change every repository of the organization",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "In addition to managing organization-level settings, organization owners have admin access to every repository owned by the organization.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Repository roles for an organization",
+          "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-people",
+      "way": "login",
+      "text": "Manage the organization: its members, their rights and its rules",
+      "whole": true,
+      "when": "default",
+      "restores": [
+        "key-classic-token",
+        "app-org-data",
+        "app-installed-repos",
+        "app-propose-code",
+        "app-read-code",
+        "app-workflow-write",
+        "staff-main-branch",
+        "staff-workflow-secrets"
+      ],
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Organization owners have complete administrative access to your organization.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Roles in an organization",
+          "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-classic-token",
+      "way": "key",
+      "text": "A classic token opens every repository its owner can open",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody made a classic personal access token (a long password for programs).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If you choose to use a personal access token (classic), keep in mind that it will grant access to all repositories within the organizations that you have access to, as well as all personal repositories in your personal account.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Managing your personal access tokens",
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-org-data",
+      "way": "app",
+      "text": "Read private organization data through an app a member approved",
+      "when": "older",
+      "when_note": "Only if the organization has no app restrictions. New organizations have them turned on.",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "When an organization has not set up OAuth app access restrictions, any OAuth app authorized by an organization member can also access the organization's private resources.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, About OAuth app access restrictions",
+          "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-installed-repos",
+      "way": "app",
+      "text": "Act in every repository through a GitHub App installed for all of them",
+      "when": "if-made",
+      "when_note": "Only if somebody installed an app for all repositories.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Under \"Repository access,\" select All repositories or Only select repositories.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Reviewing and modifying installed GitHub Apps",
+          "url": "https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you install the app, you grant the app permission to read or modify your account's data.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, About using GitHub Apps",
+          "url": "https://docs.github.com/en/apps/using-github-apps/about-using-github-apps",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-propose-code",
+      "way": "app",
+      "text": "Read and change code through an installed app that may write it",
+      "when": "if-made",
+      "when_note": "Only if somebody installed an app that may change code.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you install the app, you grant the app permission to read or modify your account's data.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, About using GitHub Apps",
+          "url": "https://docs.github.com/en/apps/using-github-apps/about-using-github-apps",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If you want your app to use an installation or user access token to authenticate for HTTP-based Git access, you should request the \"Contents\" repository permission.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Choosing permissions for a GitHub App",
+          "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-read-code",
+      "way": "app",
+      "text": "Read the code of the repositories an installed app was given",
+      "when": "if-made",
+      "when_note": "Only if somebody installed an app that may read code.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you install the app on your organization or user account, you will also specify what repositories the app can access.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, About using GitHub Apps",
+          "url": "https://docs.github.com/en/apps/using-github-apps/about-using-github-apps",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If you want your app to use an installation or user access token to authenticate for HTTP-based Git access, you should request the \"Contents\" repository permission.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Choosing permissions for a GitHub App",
+          "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-workflow-write",
+      "way": "app",
+      "text": "A hijacked automated workflow changes the code of its repository",
+      "when": "older",
+      "when_note": "Only if workflows are given write access. New organizations start them with read access.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "This means that a compromise of a single action within a workflow can be very significant, as that compromised action would have access to all secrets configured on your repository, and may be able to use the GITHUB_TOKEN to write to the repository.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Secure use reference",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, when you create a new organization, GITHUB_TOKEN only has read access for the contents and packages scopes.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Disabling or limiting GitHub Actions for your organization",
+          "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-main-branch",
+      "way": "staff",
+      "text": "Put code straight into the live branch",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Write: Recommended for contributors who actively push to your project",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Repository roles for an organization",
+          "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If you enable required reviews, collaborators can only push changes to a branch via a pull request that is approved by the required number of reviewers with write permissions.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Available rules for rulesets",
+          "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-workflow-secrets",
+      "way": "staff",
+      "text": "Use the passwords and keys stored for automated workflows",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Any user with write access to your repository has read access to all secrets configured in your repository.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Secure use reference",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

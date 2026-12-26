@@ -1,0 +1,51 @@
+{
+  "name": "Require 2-Step Verification for every user",
+  "effect": "entry",
+  "limits": [],
+  "default": "Google is enforcing it for administrator accounts. Other users need it if you enforce it.",
+  "recommended": "Enforce 2-Step Verification, above all for administrators and people with sensitive data. Security keys are the strongest method.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A super administrator",
+  "existing": "It applies to sign-ins. The vendor doesn't say that it ends apps or tokens that already have access.",
+  "could_break": "Users who haven't enrolled by the date can't sign in.",
+  "lockout": "Users who don't meet the policy are locked out of their accounts.",
+  "way_back": "Before: have users enroll and save backup codes. After: put a locked-out user in a group where 2-Step Verification isn't enforced.",
+  "check": "Open Reporting, User Reports, Security to see who has enrolled and where it is enforced.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We recommend enforcing 2SV for your administrator account and users who work with your most important business information.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Protect your business with 2-Step Verification",
+      "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Important: Google is enforcing 2SV for administrator accounts.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Protect your business with 2-Step Verification",
+      "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Users who don't comply with the new policy will be locked out of their accounts.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Avoid account lockouts when 2-Step Verification is enforced by your organization",
+      "url": "https://knowledge.workspace.google.com/admin/security/avoid-account-lockouts-when-2-step-verification-is-enforced-by-your-organization",
+      "read": "2026-12-26"
+    }
+  ]
+}

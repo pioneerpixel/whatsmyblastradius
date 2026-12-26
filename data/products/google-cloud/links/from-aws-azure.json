@@ -1,0 +1,80 @@
+{
+  "from": [
+    "aws",
+    "azure"
+  ],
+  "to": "google-cloud",
+  "type": "workload-identity",
+  "needs": [
+    "aws/login-everything",
+    "aws/staff-admin",
+    "azure/login-resources",
+    "azure/app-contributor"
+  ],
+  "gives": [
+    "google-cloud/app-outside"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "google-cloud/name-the-outside-system"
+      ],
+      "limits": [
+        {
+          "thing": "google-cloud/app-outside",
+          "to": {
+            "smaller": "Only the AWS roles or Azure accounts that meet the condition can use it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who controls the AWS account or Azure subscription may use what Google Cloud gave to it.",
+  "after": "The named role or account still reaches Google Cloud, so whoever can use it does too.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "After you configure a workload identity pool to trust your AWS account, you can let AWS users and AWS roles use permanent or temporary AWS security credentials to obtain short-lived Google Cloud credentials.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with AWS or Azure VMs",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds",
+      "read": "2026-12-26",
+      "for": "aws"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "After you configure a workload identity pool to trust the application, Azure users and service principals can request access tokens for this application and exchange these access tokens against short-lived Google Cloud credentials.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with AWS or Azure VMs",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds",
+      "read": "2026-12-26",
+      "for": "azure"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You can use an attribute condition to restrict which IAM users and roles can use Workload Identity Federation to obtain short-lived Google Cloud tokens.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with AWS or Azure VMs",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds",
+      "read": "2026-12-26",
+      "for": "aws"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You can use an attribute condition to restrict which users and service principals can use Workload Identity Federation to obtain short-lived Google Cloud tokens.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with AWS or Azure VMs",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds",
+      "read": "2026-12-26",
+      "for": "azure"
+    }
+  ]
+}

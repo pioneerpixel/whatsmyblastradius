@@ -1,0 +1,202 @@
+{
+  "id": "cursor",
+  "compromised": "The person using Cursor, with their own account. For the way in of an app, the AI agent itself, misled by something it reads.",
+  "names_note": "In November 2026, Cursor became Grok Build: the Cursor desktop app became the Grok Build desktop app. Its GitHub app is still listed as Cursor.",
+  "things": [
+    {
+      "id": "login-cloud-secrets",
+      "way": "login",
+      "text": "Use the passwords and keys saved for your cloud agents",
+      "when": "if-made",
+      "when_note": "Only if somebody saved passwords or keys for cloud agents.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "To run and test code like a developer, Cloud Agents often need environment variables and secrets such as API keys and database credentials.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Cloud Agents secrets and network",
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Because Runtime Secrets still function internally as environment variables, while they are not shown to the agent, they are still visible to users interacting with the agent's environment via the Terminal.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Cloud Agents secrets and network",
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-repos",
+      "way": "login",
+      "text": "Run cloud agents that open your connected code repositories",
+      "when": "if-made",
+      "when_note": "Only if your code host is connected for cloud agents.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Once the app is installed, each user who wants to start an agent connects their own Git account.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Cloud Agents security overview",
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "A Cloud Agent can only reach repositories the triggering user could already reach.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Cloud Agents security overview",
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-commands",
+      "way": "app",
+      "text": "A misled AI agent runs any command on your computer without asking",
+      "when": "if-made",
+      "when_note": "Only if you chose the mode Run Everything.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Every tool call runs automatically.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Run modes",
+          "url": "https://docs.grok.com/build/agents-window/agent/security/run-modes",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "AI can behave unexpectedly due to prompt injection, hallucinations, and other issues.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Agent security",
+          "url": "https://docs.grok.com/build/agents-window/agent/security",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-project-files",
+      "way": "app",
+      "text": "A misled AI agent reads and changes the files in your project without asking",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "Reading files and searching code don't require approval.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Agent security",
+          "url": "https://docs.grok.com/build/agents-window/agent/security",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "Agents can modify workspace files without approval, except for configuration files.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Agent security",
+          "url": "https://docs.grok.com/build/agents-window/agent/security",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-tools",
+      "way": "app",
+      "text": "A misled AI agent acts through outside tools you connected, such as an issue tracker",
+      "when": "if-made",
+      "when_note": "Only if you connected an outside tool (MCP server).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Remember that MCP servers can access external services and execute code on your behalf.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Model context protocol (MCP)",
+          "url": "https://docs.grok.com/build/agents-window/mcp",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-cloud-secrets",
+      "way": "app",
+      "text": "A misled cloud agent uses the passwords and keys you saved for it",
+      "when": "if-made",
+      "when_note": "Only if you use cloud agents and saved passwords or keys for them.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The VM holds a full development environment: the cloned repository, installed dependencies, configured secrets, and network access.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Cloud Agents security overview",
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The agent auto-runs all terminal commands, letting it iterate on tests.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Cloud Agents secrets and network",
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-send-out",
+      "way": "app",
+      "text": "A misled cloud agent sends your code or data to outside servers",
+      "when": "if-made",
+      "when_note": "Only if you use cloud agents (agents that run on the vendor's computers).",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "The agent has internet access by default.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Cloud Agents secrets and network",
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Auto-running introduces data exfiltration risk: attackers could execute prompt injection attacks, tricking the agent to upload code to malicious websites.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Cloud Agents secrets and network",
+          "url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

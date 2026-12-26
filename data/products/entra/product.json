@@ -1,0 +1,278 @@
+{
+  "id": "entra",
+  "compromised": "A Global Administrator of your Microsoft Entra organization, with the login that person also uses for everyday work.",
+  "things": [
+    {
+      "id": "login-directory",
+      "way": "login",
+      "text": "Change almost every administrative setting of your Microsoft Entra organization",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Users who are assigned the Global Administrator role can read and modify almost every administrative setting in your Microsoft Entra organization.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Best practices for Microsoft Entra roles",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/role-based-access-control/best-practices.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              65,
+              65
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, when a user signs up for a Microsoft cloud service, a Microsoft Entra tenant is created and the user is assigned the Global Administrators role.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Best practices for Microsoft Entra roles",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/role-based-access-control/best-practices.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              65,
+              65
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-azure",
+      "way": "login",
+      "text": "Take over access to every Azure subscription of your organization",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you elevate your access, you are assigned the User Access Administrator role in Azure at root scope (/).",
+          "from": "vendor",
+          "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              35,
+              35
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "This allows you to view all resources and assign access in any subscription or management group in the tenant.",
+          "from": "vendor",
+          "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              35,
+              35
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "The person who signs up for the Microsoft Entra organization becomes a Global Administrator.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Global Administrator",
+          "url": "https://github.com/MicrosoftDocs/entra-docs/blob/5b3ca46fb2802487785c9b34b25b6c37a13bcaba/docs/identity/role-based-access-control/includes/global-administrator.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/role-based-access-control/includes/global-administrator.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              11,
+              11
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-consent",
+      "way": "app",
+      "text": "An app that a person allows can reach that person's data, such as their mailbox",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, all users are allowed to consent to applications for permissions that don't require administrator consent.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/enterprise-apps/configure-user-consent.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "For example, by default, a user can consent to allow an app to access their mailbox but can't consent to allow an app unfettered access to read and write to all files in your organization.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/enterprise-apps/configure-user-consent.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              16,
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-directory",
+      "way": "staff",
+      "text": "Read the organization's directory, such as the lists of its people and groups",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "These users can also read all directory information (with a few exceptions).",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, What are the default user permissions in Microsoft Entra ID?",
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/fundamentals/users-default-permissions.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              24,
+              24
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-register-apps",
+      "way": "staff",
+      "text": "Register new apps in your Microsoft Entra organization",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "By default in Microsoft Entra ID, all users can register applications and manage all aspects of applications they create.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Delegate application management administrator permissions",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/delegate-app-roles",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/role-based-access-control/delegate-app-roles.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              15,
+              15
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-invite",
+      "way": "staff",
+      "text": "Invite outsiders into your Microsoft Entra organization as guests",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "By default, all users in your organization, including B2B collaboration guest users, can invite external users to B2B collaboration.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Configure external collaboration settings",
+          "url": "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/external-id/external-collaboration-settings-configure.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              20,
+              20
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-global-admins",
+      "way": "staff",
+      "text": "A coworker who is Global Administrator changes almost every setting of the organization",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody gave a coworker the Global Administrator role.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Users who are assigned the Global Administrator role can read and modify almost every administrative setting in your Microsoft Entra organization.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Best practices for Microsoft Entra roles",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/role-based-access-control/best-practices.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              65,
+              65
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Stop using the root user for everyday work",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-root-only",
+      "to": "removed"
+    }
+  ],
+  "default": "A new account starts with the root user, which has access to everything.",
+  "recommended": "Make a separate administrator for everyday work. Keep the root login apart and use it only for tasks that need it.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "AWS's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The root user",
+  "undo": "The root user is a separate login with its own email address and password. The everyday administrator can't do the root-only tasks.",
+  "existing": "Keys and sessions made for the root user stay valid until removed. Delete any root access keys.",
+  "could_break": "Tasks such as closing a standalone account then need the root login.",
+  "lockout": null,
+  "way_back": "You can still sign in as the root user.",
+  "check": "Watch for root user sign-ins, for example with alerts.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We strongly recommend that you don't use the root user for your everyday tasks and that you follow the root user best practices for your AWS account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "However, you can perform the tasks listed below only when you sign in as the root user of an account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "When you first create an Amazon Web Services (AWS) account, you begin with a single sign-in identity that has complete access to all AWS services and resources in the account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-26"
+    }
+  ]
+}

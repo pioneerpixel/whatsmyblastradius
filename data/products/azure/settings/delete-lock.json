@@ -1,0 +1,104 @@
+{
+  "name": "Put a delete lock on Azure resources you can't lose",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-contributor",
+      "to": {
+        "smaller": "It can still change resources and delete data, for example inside storage accounts."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Put a Delete lock on each resource group or resource that you can't lose.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An Owner or User Access Administrator",
+  "existing": "A lock on a parent also covers the resources inside it, including ones added later.",
+  "could_break": "Backups and the clean-up of old deployment records can fail under a Delete lock.",
+  "lockout": "A deploy that deletes a locked resource fails.",
+  "way_back": "Before: check who can remove the lock. After: an Owner or User Access Administrator removes it.",
+  "check": "Open Locks on the resource group, or Resource locks on the subscription.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "CanNotDelete means authorized users can read and modify a resource, but they can't delete it.",
+      "from": "vendor",
+      "source_name": "Azure docs, Lock your Azure resources to protect your infrastructure",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/azure-resource-manager/management/lock-resources.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A read-only lock or cannot-delete lock on a storage account doesn't protect its data from being deleted or modified.",
+      "from": "vendor",
+      "source_name": "Azure docs, Lock your Azure resources to protect your infrastructure",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/azure-resource-manager/management/lock-resources.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          67,
+          67
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Users assigned to the Owner and the User Access Administrator roles have the required access.",
+      "from": "vendor",
+      "source_name": "Azure docs, Lock your Azure resources to protect your infrastructure",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/azure-resource-manager/management/lock-resources.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          109,
+          109
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "A cannot-delete lock on a resource group prevents Resource Manager from automatically deleting deployments in the history.",
+      "from": "vendor",
+      "source_name": "Azure docs, Lock your Azure resources to protect your infrastructure",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/azure-resource-manager/management/lock-resources.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          87,
+          87
+        ]
+      }
+    }
+  ]
+}
