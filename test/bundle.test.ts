@@ -6,7 +6,7 @@ import { analyze } from "../lib/engine.ts";
 import { validateData } from "../lib/load.ts";
 import { resultsMarkdown } from "../lib/markdown.ts";
 import { buildModel } from "../lib/model.ts";
-import { bannedWords } from "../lib/words.ts";
+import { bannedWords, promises } from "../lib/words.ts";
 import { exampleData } from "./helpers/example.ts";
 import { syntheticData } from "./helpers/synthetic.ts";
 
@@ -38,11 +38,14 @@ test("the results as Markdown", () => {
   assert.match(md, /- Slack: not covered yet/);
   assert.match(md, /if you connected them/);
   assert.deepEqual(bannedWords(md), []);
+  assert.deepEqual(promises(md), []);
 });
 
 test("the banned words", () => {
   assert.deepEqual(bannedWords("This is Safe, secure and complete."), ["safe", "secure", "complete"]);
   assert.deepEqual(bannedWords("An incomplete security list, unsafe"), []);
+  assert.deepEqual(promises("We guarantee it. You are always 100% covered, and this ensures it."), ["guarantee", "always", "100%", "ensures"]);
+  assert.deepEqual(promises("Without any guarantee. That isn't a guarantee."), []);
 });
 
 test("all 649 products stay within the size limits", () => {

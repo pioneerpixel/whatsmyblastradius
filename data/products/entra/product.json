@@ -3,9 +3,36 @@
   "compromised": "A Global Administrator of your Microsoft Entra organization, with the login that person also uses for everyday work.",
   "things": [
     {
+      "id": "login-account",
+      "way": "login",
+      "text": "Sign in to other products with your work account",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "With SSO, users sign in with one set of credentials. They can then open every assigned application without signing in again.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, What is single sign-on in Microsoft Entra ID?",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/enterprise-apps/what-is-single-sign-on.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              18,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "login-directory",
       "way": "login",
-      "text": "Change almost every administrative setting of your Microsoft Entra organization",
+      "text": "Change almost every administrative setting of your Microsoft Entra organization, and reset anybody's password",
       "whole": true,
       "when": "default",
       "evidence": [
@@ -44,6 +71,25 @@
             "lines": [
               65,
               65
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Reset the password for any user and all other administrators",
+          "from": "vendor",
+          "source_name": "Azure docs, Azure roles, Microsoft Entra roles, and classic subscription administrator roles",
+          "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/azure-docs",
+            "file": "articles/role-based-access-control/rbac-and-directory-admin-roles.md",
+            "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+            "lines": [
+              66,
+              66
             ]
           }
         }
@@ -119,7 +165,8 @@
       "id": "app-consent",
       "way": "app",
       "text": "An app that a person allows can reach that person's data, such as their mailbox",
-      "when": "default",
+      "when": "if-made",
+      "when_note": "Only if somebody allowed an app to use their data.",
       "evidence": [
         {
           "supports": [
@@ -156,6 +203,33 @@
             "lines": [
               16,
               16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-account",
+      "way": "staff",
+      "text": "Sign in to other products with that coworker's work account",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "With SSO, users sign in with one set of credentials. They can then open every assigned application without signing in again.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, What is single sign-on in Microsoft Entra ID?",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/enterprise-apps/what-is-single-sign-on.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              18,
+              18
             ]
           }
         }

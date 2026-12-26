@@ -10,7 +10,7 @@
     }
   ],
   "default": "Blocked at creation for organizations created on or after May 3, 2024. Older ones may grant Editor.",
-  "recommended": "Enforce the constraint that blocks Editor and Owner for default service accounts. Then remove Editor from those that have it.",
+  "recommended": "Enforce the constraint iam.managed.preventPrivilegedBasicRolesForDefaultServiceAccounts, which blocks Editor and Owner. Then remove Editor from the default service accounts that have it.",
   "advice_from": "vendor",
   "plan": {
     "needs": "none",

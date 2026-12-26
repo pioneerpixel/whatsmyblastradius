@@ -16,7 +16,7 @@
     }
   ],
   "default": "The vendor doesn't say",
-  "recommended": "In Privileged Identity Management, make your login eligible for Owner, not active, and require approval by another person.",
+  "recommended": "In Privileged Identity Management, make the account that holds Owner eligible, not active, and require another person's approval. If you use a separate administrator account, do this there.",
   "advice_from": "ours",
   "plan": {
     "needs": "paid",

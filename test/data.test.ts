@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url";
 import { decodeBundle, makeBundle } from "../lib/bundle.ts";
 import { analyze } from "../lib/engine.ts";
 import { loadData } from "../lib/load.ts";
+import { licenseOf } from "../lib/licenses.ts";
 import { resultsMarkdown } from "../lib/markdown.ts";
+import { promises } from "../lib/words.ts";
 import { refusalRules } from "../scripts/lib/refuse.ts";
 import { writeTables } from "../scripts/lib/tables.ts";
 
@@ -35,6 +37,27 @@ test("no evidence address belongs to a class C or U product", () => {
   for (const product of data.products) {
     const items = [...product.info.things, ...product.settings, ...product.links];
     for (const e of items.flatMap((i) => i.evidence)) assert.equal(refused(e.url), null, `${product.id}: ${e.url}`);
+  }
+});
+
+test("our own words make no promises", () => {
+  const own = (value: unknown, key = ""): string[] =>
+    typeof value === "string" ? [value]
+    : Array.isArray(value) ? value.flatMap((v) => own(v))
+    : value && typeof value === "object" ? Object.entries(value).flatMap(([k, v]) => (k === "evidence" ? [] : own(v, k)))
+    : [];
+  for (const product of data.products) for (const text of own(product)) assert.deepEqual(promises(text), [], `${product.id}: ${text}`);
+});
+
+test("every source has its license, or is quoted briefly as class B", () => {
+  const classOf = new Map(data.list.map((p) => [p.id, p.class]));
+  for (const product of data.products) {
+    const items = [...product.info.things, ...product.settings, ...product.links];
+    for (const e of items.flatMap((i) => i.evidence)) {
+      const license = licenseOf(e.url);
+      assert.notEqual(license, undefined, `add the license of ${e.url} to lib/licenses.ts`);
+      if (license === null) assert.equal(classOf.get(product.id), "B", `${product.id} quotes ${e.url}, which has no open license`);
+    }
   }
 });
 

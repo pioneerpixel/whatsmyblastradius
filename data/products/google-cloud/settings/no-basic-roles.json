@@ -13,7 +13,7 @@
     }
   ],
   "default": "A person who creates a project gets the Owner role on it.",
-  "recommended": "Grant predefined or custom roles that cover your work, without the right to change access. Remove Owner and Editor.",
+  "recommended": "Grant predefined or custom roles that cover your work, without the right to change access. Remove Owner, Editor, Admin and Writer.",
   "advice_from": "vendor",
   "plan": {
     "needs": "none",

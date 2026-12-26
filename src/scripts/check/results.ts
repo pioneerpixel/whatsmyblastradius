@@ -1,9 +1,10 @@
 /** The results, in the order of SPEC.md section 5. Closed parts are built when opened. */
 import type { Analysis, Change, Line, SmallerRef, Step } from "../../../lib/engine.ts";
 import type { Model, Texts, Way } from "../../../lib/model.ts";
-import { shortName, WAY_LABEL } from "../../../lib/words.ts";
+import { ifWay, OUT_OF_REACH, shortName, WAY_LABEL } from "../../../lib/words.ts";
 import { wordsIn } from "../../lib/glossary.ts";
 import { count, EFFECT_TEXT, RANKING_RULE, statusText } from "../../lib/words.ts";
+import { goTo } from "../common.ts";
 import { h } from "./dom.ts";
 
 export interface Context {
@@ -67,7 +68,10 @@ export function render({ model, texts, settingIds }: Context, result: Analysis, 
     const all = result.chosen.length;
     out.append(h("div", { class: "notice" }, h("p", {}, h("strong", {}, `${uncovered} of your ${count(all, "product")} ${uncovered === 1 ? "isn't" : "aren't"} covered, so this list is incomplete.`), " They are named at the end.")));
   }
-  out.append(h("p", {}, "We don't know your settings. “Before” is what the vendor sets up for you, “after” is with every change below in place. Connections between products count only if you connected them."));
+  out.append(h("p", {}, "We don't know your settings. “Before” is what the vendor sets up for you, “after” is with every change below in place. Connections between products count only if you connected them. A line is one thing somebody could do. ", OUT_OF_REACH));
+  if (result.covered.length) {
+    out.append(h("p", {}, h("button", { type: "button", class: "quiet", click: () => goTo("entry") }, "Go to what to do first")));
+  }
   if (result.unlinkedPairs) {
     out.append(h("p", { class: "small" }, `${count(result.unlinkedPairs, "pair")} of your products: connections not covered. That doesn't mean there are none.`));
   }
@@ -192,7 +196,7 @@ export function render({ model, texts, settingIds }: Context, result: Analysis, 
     return h(
       "section",
       { class: "way" },
-      h("h4", {}, `If ${label} is compromised`),
+      h("h4", {}, ifWay(way)),
       h("p", { class: "answer" }, `After every change, ${label} still reaches ${after} of ${count(before, "line")}${smaller ? `, ${smaller} of them smaller` : ""}.`),
       // The same count as squares. Too many to read beyond a few rows.
       found.lines.length <= 200 ? h("p", { class: "strip", "aria-hidden": "true" }, found.lines.map((l) => h("i", { "data-state": l.after }))) : null,
@@ -263,19 +267,49 @@ export function render({ model, texts, settingIds }: Context, result: Analysis, 
     );
   }
 
+  /** The names of settings, and a button that shows their cards. */
+  function withDetails(which: number[], under: Node | null = null): Node[] {
+    const names = which.map((s) => `${name(settings[s]!.product)}: ${texts.settings[s]!.name}`).join(" and ");
+    const more = h("div", { hidden: true, id: `part-${++ids}` });
+    const button = h("button", { type: "button", class: "quiet", "aria-expanded": "false", "aria-controls": more.id }, "Show details", h("span", { class: "sr-only" }, ` of: ${names}`));
+    button.addEventListener("click", () => {
+      if (!more.firstChild) more.append(...which.map(card));
+      more.hidden = !more.hidden;
+      button.setAttribute("aria-expanded", String(!more.hidden));
+    });
+    return [h("p", { class: "thing" }, names), ...(under ? [under] : []), button, more];
+  }
+
   const entry = chosenSettings.filter((s) => settings[s]!.effect === "entry");
+  const entryList = h("ul", { class: "entries" });
   if (covered.length) {
     out.append(
-      h("h3", { class: "section" }, "Keeping people out"),
+      h("h3", { class: "section", id: "entry" }, "Making it harder to get in"),
       h(
         "p",
         {},
-        "A second sign-in step (a code or key besides the password) rarely shortens these lists, but it keeps people out. ",
+        "A second sign-in step (a code or key besides the password) rarely shortens these lists, but it makes getting in harder. ",
         entry.length
-          ? `Your products have ${count(entry.length, "setting")} that ${entry.length === 1 ? "makes" : "make"} getting in harder. The checklist below says so for each.`
+          ? `Your products have ${count(entry.length, "setting")} for this:`
           : "None is listed for these products.",
       ),
+      entryList,
     );
+    const items = (from: number, to?: number) => entry.slice(from, to).map((s) => h("li", {}, ...withDetails([s])));
+    todo.push(() => entryList.append(...items(0, 10)));
+    if (entry.length > 10) {
+      let done = false;
+      const more = h("p", {});
+      const showAll = () => {
+        if (done) return;
+        done = true;
+        entryList.append(...items(10));
+        more.remove();
+      };
+      more.append(h("button", { type: "button", class: "quiet", click: () => { showAll(); entryList.children[10]?.querySelector("button")?.focus(); } }, `Show all ${entry.length} settings`));
+      out.append(more);
+      parts.push({ isOpen: () => done, set: (open) => open && showAll() });
+    }
   }
 
   function change(c: Change) {
@@ -285,15 +319,7 @@ export function render({ model, texts, settingIds }: Context, result: Analysis, 
       c.smaller ? `${count(c.smaller, "line")} smaller` : "",
     ].filter(Boolean);
     const flags = [...new Set(c.settings.map(planMark)), c.organizations ? "Organizations only" : null, c.lockout ? "Can lock people out" : null].filter((f): f is string => !!f);
-    const names = c.settings.map((s) => `${name(settings[s]!.product)}: ${texts.settings[s]!.name}`).join(" and ");
-    const more = h("div", { hidden: true, id: `part-${++ids}` });
-    const button = h("button", { type: "button", class: "quiet", "aria-expanded": "false", "aria-controls": more.id }, "Show details", h("span", { class: "sr-only" }, ` of: ${names}`));
-    button.addEventListener("click", () => {
-      if (!more.firstChild) more.append(...c.settings.map(card));
-      more.hidden = !more.hidden;
-      button.setAttribute("aria-expanded", String(!more.hidden));
-    });
-    return h("li", {}, h("p", { class: "thing" }, names), h("p", { class: "small" }, `${marks.join(", ")}.`, flags.map((f) => [" ", h("span", { class: "tag" }, f)])), button, more);
+    return h("li", {}, ...withDetails(c.settings, h("p", { class: "small" }, `${marks.join(", ")}.`, flags.map((f) => [" ", h("span", { class: "tag" }, f)]))));
   }
 
   /** The slowest part, so it comes after the first paint. */

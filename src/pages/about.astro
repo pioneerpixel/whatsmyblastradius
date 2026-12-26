@@ -18,7 +18,7 @@ const out = (u: string) => outgoing(u, "about");
   <h2>What “within reach” means</h2>
   <ul class="plain">
     <li>There are four ways in: your everyday login, a stolen key or token (a long password made for programs), an app, automation or AI agent you let in, and a coworker's login. Each has its own list, because they are different attackers.</li>
-    <li>A line is <strong>still reached</strong>, <strong>smaller</strong> (a narrower right is still a right) or <strong>out of reach</strong>. Out of reach needs words from the source that say the access is gone.</li>
+    <li>A line is one thing somebody could do. It is <strong>still reached</strong>, <strong>smaller</strong> (a narrower right is still a right) or <strong>out of reach</strong>. Out of reach needs words from the source that say the access is gone. That isn't a guarantee.</li>
     <li>“Before” is what the vendor sets up for you. “After” is with every setting listed here in place.</li>
     <li>A connection between two products counts only if you connected them. A chain goes on only if what the attacker gets is enough to use the next connection.</li>
     <li>A setting counts against your own login or a coworker's only if that person can't simply switch it back alone.</li>
@@ -39,16 +39,26 @@ const out = (u: string) => outgoing(u, "about");
     <li><strong>Class C:</strong> the terms forbid using the documentation. We don't quote it.</li>
     <li><strong>Class U:</strong> it is unclear what the terms allow. We treat it like class C.</li>
   </ul>
+  <p>
+    Quotes are word for word, without bold type and links. Licenses and credits are in{" "}
+    <a href={out(`${REPO_URL}/blob/main/data/NOTICE.md`)} rel="noopener">NOTICE.md</a>.
+  </p>
 
   <h2>Privacy</h2>
   <ul class="plain">
-    <li>The products you pick and the words you search for never leave your browser. Nothing about them is stored in cookies or browser storage.</li>
+    <li>The products you pick and the words you search for are handled in your browser. The site doesn't send them anywhere, and it doesn't put them in cookies or browser storage.</li>
     <li>Your picks are written after the # in the address of the checker. Browsers don't send that part to a server. Your browser's history keeps it, and a printout may show the address.</li>
     <li>Both data files load for every visitor, whatever is picked.</li>
     <li>The server sees ordinary page requests, as with any website: for example that somebody opened the page of one product.</li>
-    <li>Cloudflare Web Analytics counts page views and referring sites on the other pages. It is never on the checker or the error page.</li>
-    <li>Links to other sites carry a tag that says the visit came from here. It never depends on what you picked.</li>
+    <li>Cloudflare Web Analytics counts page views and referring sites on the other pages. It isn't on the checker or the error page.</li>
+    <li>Links to other sites carry a tag that says the visit came from here. It doesn't depend on what you picked.</li>
   </ul>
+
+  <h2>No promises</h2>
+  <p>
+    We make no promises and give no guarantees. The site collects information and links to its sources, so that you can judge for yourself. Doing everything listed here
+    may not keep an attacker out, and things we don't know about may be within reach.
+  </p>
 
   <h2>Limits</h2>
   <ul class="plain">

@@ -7,15 +7,17 @@
   "type": "sso",
   "needs": [
     "google-workspace/login-account",
-    "entra/login-directory"
+    "google-workspace/staff-account",
+    "entra/login-account",
+    "entra/staff-account"
   ],
   "gives": [
     "cursor/login-cloud-secrets",
     "cursor/login-repos"
   ],
   "cuts": [],
-  "before": "If you connected them, an attacker who controls the Google Workspace or Entra login you use for Cursor gets into your Cursor account.",
-  "after": "Company sign-in stays in place, so whoever controls that login still gets into your Cursor account.",
+  "before": "If you connected them, an attacker with a Google Workspace or Entra login used for Cursor gets into that person's Cursor account.",
+  "after": "Company sign-in stays in place, so whoever controls that login still gets in.",
   "evidence": [
     {
       "supports": [

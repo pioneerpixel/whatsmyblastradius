@@ -13,7 +13,7 @@
   "who": "At least a Conditional Access Administrator",
   "existing": "People already signed in are not asked at once. Revoke existing sessions so that everyone registers the second step.",
   "could_break": "Programs that use old sign-in methods are blocked, and so are devices and tools that sign in with a typed code (device code flow).",
-  "lockout": "Somebody who can't complete the second step can't sign in.",
+  "lockout": "Somebody who can't complete the second step can't sign in. If you also switch off sign-in methods in the old settings page, you may lock everybody out.",
   "way_back": "Before: check administrators don't use old sign-in methods. After: an administrator can disable security defaults.",
   "check": "Open Entra ID > Overview > Properties > Manage security defaults.",
   "evidence": [
@@ -128,6 +128,25 @@
         "lines": [
           122,
           122
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Disabling methods might lead to locking yourself out of your tenant.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          185,
+          185
         ]
       }
     }

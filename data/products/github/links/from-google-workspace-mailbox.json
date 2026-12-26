@@ -38,7 +38,7 @@
     }
   ],
   "before": "If you connected them by using this mailbox for your GitHub account, an attacker who reads it can set a new GitHub password and sign in.",
-  "after": "With two-factor authentication on, GitHub asks for its second step during a reset too. The mailbox alone is no longer enough.",
+  "after": "With two-factor authentication on, GitHub asks for its second step during a reset too. The mailbox alone then isn't enough, going by GitHub's page.",
   "evidence": [
     {
       "supports": [

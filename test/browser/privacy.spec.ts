@@ -52,7 +52,8 @@ test("the requests don't depend on what is picked, and stay on this site", async
   expect(second.sort()).toEqual(first.sort());
   for (const request of first) {
     expect(request).toContain(`GET ${baseURL}/`);
-    expect(request).not.toContain("1.");
+    // A stack is "1." and codes of four characters. File names may end in "1.js".
+    expect(request).not.toMatch(/(?:^|[^\w]|%23)1\.[0-9a-z]{4}|#/i);
   }
 });
 

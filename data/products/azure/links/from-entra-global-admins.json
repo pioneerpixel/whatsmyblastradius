@@ -1,0 +1,75 @@
+{
+  "from": "entra",
+  "to": "azure",
+  "type": "same-account",
+  "needs": [
+    "entra/staff-global-admins"
+  ],
+  "gives": [
+    "azure/login-resources",
+    "azure/login-grant"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "entra/fewer-global-admins"
+      ],
+      "limits": [
+        {
+          "thing": "azure/login-resources",
+          "to": {
+            "smaller": "The Global Administrators you keep can still do this."
+          }
+        },
+        {
+          "thing": "azure/login-grant",
+          "to": {
+            "smaller": "The Global Administrators you keep can still do this."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with the login of a coworker who is Global Administrator can take over every Azure subscription.",
+  "after": "The Global Administrators you keep can still do this. The fewer there are, the fewer logins open Azure.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "However, if you are a Global Administrator in Microsoft Entra ID, you can assign yourself access to all Azure subscriptions and management groups in your tenant.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          33,
+          33
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "As a best practice, Microsoft recommends that you assign the Global Administrator role to fewer than five people in your organization.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Best practices for Microsoft Entra roles",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/best-practices.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          59,
+          59
+        ]
+      }
+    }
+  ]
+}

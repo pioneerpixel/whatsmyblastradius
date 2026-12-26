@@ -152,6 +152,34 @@
       ]
     },
     {
+      "id": "staff-account",
+      "way": "staff",
+      "text": "Read that coworker's email and files, and sign in to other apps with their Google account",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "You can use 2-Step Verification (2SV) to put an extra barrier between your business and cybercriminals who try to steal usernames and passwords to access business data.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Protect your business with 2-Step Verification",
+          "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If your users sign in to apps through their Google accounts, you can control how these apps access your organization's data.",
+          "from": "vendor",
+          "source_name": "Google Workspace Help, Control which apps access Google Workspace data",
+          "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "staff-shared-files",
       "way": "staff",
       "text": "Share Drive files and folders with people outside the organization",

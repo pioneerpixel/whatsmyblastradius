@@ -3,6 +3,7 @@ import "@fontsource/barlow/latin-400.css";
 import "@fontsource/barlow/latin-600.css";
 import "@fontsource/barlow-semi-condensed/latin-700.css";
 import "../styles/global.css";
+import { NO_GUARANTEE } from "../../lib/words.ts";
 import { outgoing } from "../../lib/links.ts";
 import { REPO_URL } from "../lib/words.ts";
 
@@ -71,7 +72,7 @@ const nav = [["/check", "Check your products"], ["/products", "All products"], [
     </main>
     <footer class="foot">
       <div class="wrap">
-        <p>Not connected to any vendor. Product names belong to their owners.</p>
+        <p>{NO_GUARANTEE} Not connected to any vendor. Product names belong to their owners.</p>
         <p>
           We don't know your settings, and not every product or connection is covered. <a href="/about">How this works and where its limits are</a>.{" "}
           <a href={outgoing(REPO_URL, kind)} rel="noopener">The code and data on GitHub</a>.

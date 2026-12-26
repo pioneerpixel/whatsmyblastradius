@@ -17,7 +17,7 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | | staff | `staff-main-branch` code straight into the live branch, `staff-workflow-secrets` passwords and keys stored for workflows |
 | google-workspace | login | `login-account` own mail and files, and "sign in with Google". `login-admin` W users, passwords and settings. `login-everyones-data` W everybody's calendars and data |
 | | app | `app-user-data` the data of a person who allowed an app. `app-domain-wide` W, if-made: everybody's data through one program |
-| | staff | `staff-shared-files` files shared outside |
+| | staff | `staff-account` a coworker's mail, files and sign-in elsewhere. `staff-shared-files` files shared outside |
 | aws | login | `login-everything` W every service and file. `login-root-only` W closing the account, changing its root login. `login-assigned` if-made: what the company sign-in opens |
 | | key | `key-root` W, if-made. `key-long-lived` if-made: everything that user may do |
 | | app | `app-role` if-made: what a role given to another system may do |
@@ -25,15 +25,15 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | azure | login | `login-resources` W everything in the subscription. `login-grant` W giving others access (restores `login-resources`) |
 | | app | `app-contributor` W, if-made: a program that changes and deletes everything. `app-outside` if-made: what an outside system was given |
 | | staff | `staff-owners` W, if-made: further owners |
-| entra | login | `login-directory` W almost every setting. `login-azure` W taking over every Azure subscription |
+| entra | login | `login-account` signing in to other products. `login-directory` W almost every setting. `login-azure` W taking over every Azure subscription |
 | | app | `app-consent` the data of a person who allowed an app |
-| | staff | `staff-directory` reading people and groups. `staff-register-apps`. `staff-invite` outsiders. `staff-global-admins` W, if-made |
+| | staff | `staff-account` signing in elsewhere as a coworker. `staff-directory` reading people and groups. `staff-register-apps`. `staff-invite` outsiders. `staff-global-admins` W, if-made |
 | google-cloud | login | `login-projects` W everything in the projects. `login-grant` W giving others access (restores `login-projects`) |
 | | key | `key-service-account` if-made. `key-api` if-made: an API key without limits |
 | | app | `app-default-editor` W, older: a program that changes its whole project. `app-outside` if-made |
 | | staff | `staff-create-projects` new projects and billing accounts |
 | cursor | login | `login-cloud-secrets` if-made. `login-repos` if-made: code that cloud agents may open |
-| | app | `app-commands` if-made (Run Everything): any command on your computer. `app-project-files` files in the project, also with passwords. `app-tools` if-made: outside tools. `app-cloud-secrets` if-made. `app-send-out` sending data anywhere from a cloud agent |
+| | app | `app-commands` if-made (Run Everything): any command on your computer. `app-project-files` files in the project, also with passwords. `app-files-anywhere` files anywhere on the computer. `app-tools` if-made: outside tools. `app-cloud-secrets` if-made. `app-send-out` sending data anywhere from a cloud agent |
 | digitalocean | login | `login-resources` W servers, databases and files. `login-billing`. `login-team` W |
 | | key | `key-full-token` W, if-made. `key-all-buckets` if-made |
 | | staff | `staff-full` W a member can change and delete everything |
@@ -55,7 +55,7 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
   `security-defaults` (entry). `emergency-accounts` (recovery). `just-in-time` (`login-directory`, `login-azure` → smaller, with approval, paid)
 - **google-cloud**: `no-basic-roles` (`login-projects` → smaller, only with `separate-org-admin`). `separate-org-admin` (`login-grant` → removed). `no-service-account-keys` (`key-service-account` → removed, existing). `no-automatic-editor` (`app-default-editor` → smaller, existing).
   `restrict-api-keys` (`key-api` → smaller). `remove-project-creator` (`staff-create-projects` → removed). `name-the-outside-system` (`app-outside` → smaller). `require-2-step` (entry)
-- **cursor**: `ask-before-running` (`app-commands` → smaller: the vendor calls it no security boundary). `ignore-file` (`app-project-files` → smaller: commands and outside tools still read them). `limit-outside-tools` (`app-tools` → smaller, Enterprise). `runtime-secrets`, `http-secrets` (`app-cloud-secrets` → smaller).
+- **cursor**: `ask-before-running` (`app-commands` → smaller: the vendor calls it no security boundary). `ignore-file` (`app-project-files` → smaller: commands and outside tools still read them). `stay-in-project` (`app-files-anywhere` → smaller). `limit-outside-tools` (`app-tools` → smaller, Enterprise). `runtime-secrets`, `http-secrets` (`app-cloud-secrets` → smaller).
   `cloud-network-allowlist` (`app-send-out` → smaller). `company-sign-in` (entry, paid)
 - **digitalocean**: `custom-token-scopes` (`key-full-token` → smaller, existing). `limited-storage-keys` (`key-all-buckets` → smaller, existing). `narrower-roles` (`staff-full` → smaller). `require-secure-sign-in` (entry). `token-expiry` (time)
 
@@ -84,8 +84,14 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | google-workspace to github, password reset by email | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → smaller, for the same reason |
 | google-workspace to aws, password reset by email | `google-workspace/login-account` | `aws/login-everything`, `aws/login-root-only` | `aws/root-mfa` → smaller: the mailbox and the phone together still open it |
 | google-workspace to digitalocean, sign in with Google | `google-workspace/login-account` | all `digitalocean/login-` things | none: secure sign-in accepts Google |
-| google-workspace to aws, company sign-in | `google-workspace/login-account` | `aws/login-assigned` | `aws/narrow-everyday-rights` → smaller |
-| google-workspace and entra to cursor, company sign-in | `google-workspace/login-account`, `entra/login-directory` | all `cursor/login-` things | none |
+| google-workspace to github, a coworker's login | `google-workspace/staff-account` | both `github/staff-` things | `github/require-2fa` → smaller. `github/main-branch-rules` and `github/environment-reviewers` → smaller, one thing each |
+| google-workspace to digitalocean, a coworker's login | `google-workspace/staff-account` | `digitalocean/staff-full` | `digitalocean/narrower-roles` → smaller |
+| google-workspace to google-cloud, a coworker's login | `google-workspace/staff-account` | `google-cloud/staff-create-projects` | `google-cloud/remove-project-creator` → removed |
+| google-workspace to aws, company sign-in | `google-workspace/login-account`, `google-workspace/staff-account` | `aws/login-assigned` | `aws/narrow-everyday-rights` → smaller |
+| google-workspace and entra to cursor, company sign-in | the `login-account` and `staff-account` things of both | all `cursor/login-` things | none |
+| entra to azure, the everyday login | `entra/login-account` | all `azure/login-` things | `azure/narrow-everyday-role` → grant removed, resources smaller. `azure/just-in-time` → smaller |
+| entra to azure, a coworker who is Global Administrator | `entra/staff-global-admins` | all `azure/login-` things | `entra/fewer-global-admins` → smaller |
+| entra to azure, a coworker's login | `entra/staff-account` | `azure/staff-owners` | `azure/fewer-owners` → smaller |
 | entra to azure, elevated access | `entra/login-azure` | all `azure/login-` things | `entra/separate-admin-account` → removed. `entra/just-in-time` → smaller |
 | aws and azure to google-cloud, workload identity | every AWS thing except `login-root-only` and `staff-public-files`, `azure/login-resources`, `azure/app-contributor`, `azure/app-outside`, `azure/staff-owners` | `google-cloud/app-outside` | `google-cloud/name-the-outside-system` → smaller |
 

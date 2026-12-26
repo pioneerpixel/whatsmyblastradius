@@ -3,6 +3,7 @@
 Pick the products you use. [The site](https://whatsmyblastradius.pages.dev) shows what an attacker could reach if one of them is compromised, and which settings shrink that.
 
 Most guides cover one product. This one covers the links between products, too: an app that was let into the company mailbox, a workflow on GitHub that can deploy to a cloud, a login that opens three other accounts.
+It gives information and links to its sources. It makes no promises, and there is no guarantee that it is right, up to date or enough for you.
 It is written for anyone with accounts worth protecting, not only for developers.
 
 - **Free, without an account.** The site is static. What you pick stays in your browser: it stands after the `#` in the address, which browsers don't send to a server.
@@ -25,7 +26,7 @@ It isn't connected with any vendor.
 | [DECISIONS.md](DECISIONS.md), [REVIEW.md](REVIEW.md) | What was decided and why, and what the reviews found |
 
 No AI model runs on the site. The data files and the code were written with AI models, and each batch is checked by a script that looks for every quote on its page and by a separate review.
-Vendors change their products and pages. The vendor's page always counts.
+Vendors change their products and pages. The vendor's page counts.
 
 ## Run it locally
 

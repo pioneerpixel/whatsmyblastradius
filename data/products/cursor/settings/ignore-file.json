@@ -18,7 +18,7 @@
   },
   "audience": "everyone",
   "who": "Anybody who can edit the project's files",
-  "existing": "It applies to the files it lists. Keys that may have been read before should be changed.",
+  "existing": "It applies to the files it lists, and not in the terminal version, which doesn't read this file. Keys that may have been read before should be changed.",
   "could_break": "The agent can't use a listed file, so some tasks may need you to do a step yourself.",
   "lockout": null,
   "way_back": "Remove the line from .cursorignore.",

@@ -19,7 +19,7 @@
   "audience": "organizations",
   "who": "A Privileged Role Administrator or Global Administrator",
   "existing": "Earlier grants stay as they are. Review them under Enterprise apps and revoke what you don't need. Some need a script.",
-  "could_break": "People can't allow some apps themselves. You can turn on a request step, so they can ask an administrator.",
+  "could_break": "People can't allow some apps themselves. You can turn on a request step, so they can ask an administrator. A revoked app stops working until the person or an administrator allows it again.",
   "lockout": null,
   "way_back": "Change the user consent setting back.",
   "check": "Open Enterprise apps > Consent and permissions > User consent settings.",

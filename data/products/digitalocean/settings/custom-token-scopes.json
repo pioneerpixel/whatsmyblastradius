@@ -5,7 +5,7 @@
     {
       "thing": "key-full-token",
       "to": {
-        "smaller": "What the token's scopes name stays within reach."
+        "smaller": "What the token may still do stays within reach."
       }
     }
   ],

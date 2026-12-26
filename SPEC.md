@@ -80,16 +80,18 @@ On the page: "We switch on one change at a time, starting from the vendor's defa
 `/` (what this is, an example, the way to the picker), `/check` (picker and results), `/products` (all 649 with status), `/products/<id>` (one covered product, complete without JavaScript), `/about` (rules, sources, privacy, limits), error page.
 
 - **Picker**: search first (names, other names, vendors), then the seven groups and 38 categories in the order of PRODUCTS.md, closed, with counts. Status next to every product. A switch for covered products only, off at first.
-  The chosen products stay in view with a count, a way to remove each and to clear all. A search without a result says that the product isn't on the list and links to PRODUCTS.md. Without JavaScript the page says so and links to `/products`.
+  The chosen products stay in view with a count, a way to remove each and to clear all. A search ignores spaces and hyphens. Without a result it suggests another spelling and links to PRODUCTS.md. Without JavaScript the page says so and links to `/products`.
 - **Results**: a notice if chosen products aren't covered ("3 of your 12"). One block per product, one list per way in, that says first what still remains: "After every change, your login still reaches 2 of 3 lines, 1 of them smaller".
-  Then a line on second sign-in steps, which rarely shorten a list but keep people out. The top ten changes, with a way to see all. The checklist by product. The products that aren't covered, with status.
+  Then the settings that make getting in harder, by name, because they rarely shorten a list. The top ten changes, with a way to see all. The checklist by product. The products that aren't covered, with status.
   Closed lists are built when opened. Print and copy (Markdown) build everything.
+- **No promises**: the site gives information and its sources, and guarantees nothing. Every page, the printout and the copy say so. A test looks for promising words in our own texts.
 - **Always said**: we don't know your settings. Links count only "if you connected them". Two chosen, covered products without a link file are "not covered", as a count. Paid plans, organization-only settings, and lines of which
   more would stay without a paid change are marked. No connection to any vendor. The words "secure", "safe" and "complete" are never used about a result.
 - **Privacy**: on `/check` no analytics, no form element, no referrer, scripts and connections from this site only, no cookies or storage, the same page title always. The address after `#` holds the stack and is replaced on each pick. The page
   says that the browser's history keeps it and that a printout may show it. Both data files load for everybody. No prefetch. The error page has no analytics. Any other page that opens with a stack after `#` moves to `/check` before analytics loads.
 - **Search engines**: own title, description, canonical address, preview image and structured data that matches the visible text on every page, a sitemap with dates, clean internal links in the HTML.
 - **Links**: links to other sites carry `utm_source=whatsmyblastradius`, `utm_medium=referral`, `utm_campaign=<kind of page>`. Our own get tags on click and drop them on arrival. The tags never depend on what is picked.
+- **Licenses**: every quote from an open source names its license and links to it.
 - **Highlight**: a source link opens at the quoted words (`#:~:text=`), or at the lines of a repository file at the saved commit.
 
 ## 6. Shared links

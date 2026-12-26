@@ -6,7 +6,7 @@ import { analyze, type SmallerRef } from "../../../lib/engine.ts";
 import { outgoing } from "../../../lib/links.ts";
 import type { LoadedProduct } from "../../../lib/load.ts";
 import { WAYS } from "../../../lib/model.ts";
-import { shortName, WAY_LABEL } from "../../../lib/words.ts";
+import { ifWay, shortName, WAY_LABEL } from "../../../lib/words.ts";
 import { built, data, entry, indexOf, longDate, nameOf, readDate } from "../../lib/build.ts";
 import { count, EFFECT_TEXT } from "../../lib/words.ts";
 
@@ -95,7 +95,7 @@ const allText = [
   </p>
   {ways.map((w) => (
     <section>
-      <h3>If {WAY_LABEL[w.way]} is compromised</h3>
+      <h3>{ifWay(w.way)}</h3>
       <p class="answer">
         After every change, {WAY_LABEL[w.way]} still reaches {w.after} of {count(w.before, "line")}{w.smaller ? `, ${w.smaller} of them smaller` : ""}.
       </p>

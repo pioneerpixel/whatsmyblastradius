@@ -3,7 +3,8 @@
   "to": "aws",
   "type": "sso",
   "needs": [
-    "google-workspace/login-account"
+    "google-workspace/login-account",
+    "google-workspace/staff-account"
   ],
   "gives": [
     "aws/login-assigned"
@@ -23,8 +24,8 @@
       ]
     }
   ],
-  "before": "If you connected them, an attacker with your Google login may get into AWS with the rights assigned to you.",
-  "after": "They still get the rights assigned to you. Narrower rights make what they reach smaller.",
+  "before": "If you connected them, an attacker with your Google login, or a coworker's, may get into AWS with the rights assigned to that person.",
+  "after": "They still get the rights assigned to that person. Narrower rights make what they reach smaller.",
   "evidence": [
     {
       "supports": [

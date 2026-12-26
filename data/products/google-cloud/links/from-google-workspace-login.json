@@ -43,6 +43,16 @@
       "supports": [
         "link"
       ],
+      "quote": "When an organization resource is created, Google Cloud grants all users in your domain the Billing Account Creator and Project Creator roles by default.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
       "quote": "For example, you might require users with elevated privileges, such as project owners or billing administrators, to sign in more often than regular users.",
       "from": "vendor",
       "source_name": "Google Workspace Help, Set session length for Google Cloud services",

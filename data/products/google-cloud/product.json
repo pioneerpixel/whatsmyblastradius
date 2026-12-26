@@ -5,7 +5,7 @@
     {
       "id": "login-projects",
       "way": "login",
-      "text": "Change and delete resources in the Google Cloud projects your login owns",
+      "text": "Read, change and delete everything in the Google Cloud projects your login owns",
       "whole": true,
       "when": "default",
       "evidence": [

@@ -10,7 +10,7 @@
     }
   ],
   "default": "The vendor doesn't say",
-  "recommended": "Set an attribute condition that names your GitHub organization and branch, or the exact AWS role or Azure account.",
+  "recommended": "Set an attribute condition that names your GitHub organization, repository and branch, by their ID numbers where you can. For other clouds, name the exact AWS role or Azure account.",
   "advice_from": "vendor",
   "plan": {
     "needs": "none",
@@ -53,6 +53,16 @@
       "from": "vendor",
       "source_name": "Google Cloud documentation, Workload Identity Federation with AWS or Azure VMs",
       "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "If you delete your GitHub repository or GitHub organization, someone may be able to claim that same name and establish an identity.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with deployment pipelines",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
       "read": "2026-12-26"
     }
   ]

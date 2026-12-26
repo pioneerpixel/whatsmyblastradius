@@ -17,7 +17,7 @@
   "audience": "organizations",
   "who": "An administrator",
   "undo": "The switch and the Application Developer role are set by administrators, not by the person themselves.",
-  "existing": "Apps registered earlier stay. Review App registrations and remove the ones you don't need.",
+  "existing": "Apps registered earlier stay. Review App registrations and remove the ones you don't need. Agent blueprints (logins for AI agents) have their own switch.",
   "could_break": "People who register apps today get an error until an administrator gives them the role.",
   "lockout": null,
   "way_back": "Set the switch back to Yes, or give the person the Application Developer role.",

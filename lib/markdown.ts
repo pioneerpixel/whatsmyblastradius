@@ -1,7 +1,7 @@
 /** The results as Markdown, for copying. Pure. */
 import type { Analysis } from "./engine.ts";
 import type { Model, Texts } from "./model.ts";
-import { shortName, WAY_LABEL } from "./words.ts";
+import { ifWay, NO_GUARANTEE, OUT_OF_REACH, shortName, WAY_LABEL } from "./words.ts";
 
 const STATUS = { covered: "covered", "not-yet": "not covered yet", cannot: "can't be covered" } as const;
 const STATE = { full: "still reached", smaller: "smaller", gone: "out of reach" } as const;
@@ -16,7 +16,7 @@ export function resultsMarkdown(model: Model, texts: Texts, result: Analysis): s
   const paid = (s: number) => (settings[s]!.plan === "none" ? [] : [settings[s]!.plan === "paid" ? "needs a paid plan" : "needs a paid plan for private projects"]);
 
   push("# What an attacker could reach", "");
-  push("We don't know your settings. Links between products count only if you connected them.");
+  push(`We don't know your settings. Links between products count only if you connected them. A line is one thing somebody could do. ${OUT_OF_REACH} ${NO_GUARANTEE}`);
   if (result.uncovered.length) {
     const n = result.uncovered.length;
     const all = result.chosen.length;
@@ -31,12 +31,18 @@ export function resultsMarkdown(model: Model, texts: Texts, result: Analysis): s
     if (open) push("", `Built from files the vendor publishes under an open license, not from its documentation. Left open: ${oneLine(open)}`);
     for (const list of result.lists.filter((l) => l.product === product)) {
       const smaller = list.smaller ? `, ${list.smaller} of them smaller` : "";
-      push("", `### If ${WAY_LABEL[list.way]} is compromised`, "");
+      push("", `### ${ifWay(list.way)}`, "");
       push(`After every change, ${WAY_LABEL[list.way]} still reaches ${list.after} of ${list.before} line${list.before === 1 ? "" : "s"}${smaller}.`, "");
       const { lines, notes } = result.details(list.product, list.way);
       for (const line of lines) {
         const marks = [STATE[line.after], ...(things[line.thing]!.whole ? ["whole account"] : []), ...(line.paidOnly ? ["only a paid change affects this line"] : [])];
         push(`- ${thing(line.thing)} (${marks.join(", ")})`);
+        const note = texts.things[line.thing]!.whenNote;
+        if (note) push(`  - ${oneLine(note)}`);
+        if (line.path.length) {
+          const via = line.path.map((s, i) => `${i ? "then through" : "Only if you connected them: through"} ${name(things[s.via]!.product)}, with “${oneLine(texts.things[s.via]!.text)}”`);
+          push(`  - ${via.join(", ")}`);
+        }
         for (const ref of line.smaller) {
           const stays = "setting" in ref ? texts.settings[ref.setting]!.limits[ref.limit] : texts.links[ref.link]!.cuts[ref.cut]![ref.limit];
           if (stays) push(`  - What stays: ${oneLine(stays)}`);
@@ -52,6 +58,12 @@ export function resultsMarkdown(model: Model, texts: Texts, result: Analysis): s
   if (result.standalone.length) {
     push("", "## Links from products that aren't covered", "");
     for (const link of result.standalone) push(`- ${name(links[link]!.to)}: ${oneLine(texts.links[link]!.before)} After the changes: ${oneLine(texts.links[link]!.after)}`);
+  }
+
+  const entry = settings.flatMap((s, i) => (s.effect === "entry" && result.covered.includes(s.product) ? [i] : []));
+  if (entry.length) {
+    push("", "## Making it harder to get in", "", "These don't shorten the lists above, but they make getting in harder. The checklist has the details.", "");
+    for (const s of entry) push(`- ${name(settings[s]!.product)}: ${oneLine(texts.settings[s]!.name)}`);
   }
 
   if (result.ranking.length) {

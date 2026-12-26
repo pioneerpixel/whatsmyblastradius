@@ -149,7 +149,7 @@ function drawSearch() {
     holder.append(
       hidden
         ? h("p", {}, "No covered product matches. Switch off “Show covered products only” to see the others.")
-        : h("p", {}, "That product isn't on the list. ", h("a", { href: outgoing(PRODUCTS_URL, "check"), rel: "noopener" }, "See the whole list on GitHub"), "."),
+        : h("p", {}, "Nothing found. Try another spelling, or ", h("a", { href: outgoing(PRODUCTS_URL, "check"), rel: "noopener" }, "look through all products on GitHub"), "."),
     );
   }
   clearTimeout(announce);

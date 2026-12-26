@@ -46,31 +46,31 @@ test("2. GitHub and AWS: whoever changes a workflow reaches the role", () => {
 
 test("3. Google Workspace and GitHub: the second sign-in step makes the link smaller", () => {
   const { counts, ranking } = run(["google-workspace", "github"]);
-  assert.deepEqual(counts, { "google-workspace login": [6, 4, 3], "google-workspace app": [2, 2, 2], "google-workspace staff": [1, 1, 1], ...GITHUB_ALONE });
+  assert.deepEqual(counts, { "google-workspace login": [6, 4, 3], "google-workspace app": [2, 2, 2], "google-workspace staff": [4, 4, 3], ...GITHUB_ALONE });
   assert.deepEqual(ranking, [
     ["google-workspace/separate-admin-account", 2, 2, 0],
-    ["github/require-2fa", 2, 0, 3],
+    ["github/require-2fa", 2, 0, 5],
     ["github/restrict-classic-tokens", 1, 0, 1],
     ["google-workspace/narrow-domain-wide", 1, 0, 1],
     ["github/selected-repositories", 0, 0, 3],
+    ["github/environment-reviewers", 0, 0, 2],
+    ["github/main-branch-rules", 0, 0, 2],
     ["github/approve-oauth-apps", 0, 0, 1],
     ["github/read-only-workflow-token", 0, 0, 1],
     ["google-workspace/limit-outside-sharing", 0, 0, 1],
     ["google-workspace/review-apps", 0, 0, 1],
-    ["github/environment-reviewers", 0, 0, 1],
-    ["github/main-branch-rules", 0, 0, 1],
   ]);
 });
 
 test("4. Google Workspace, GitHub and AWS: a chain, and a direct link", () => {
-  has(run(["google-workspace", "github", "aws"]).counts, { "google-workspace login": [11, 8, 7], "github login": [5, 4, 1], "aws login": [3, 2, 2] });
+  has(run(["google-workspace", "github", "aws"]).counts, { "google-workspace login": [11, 8, 7], "google-workspace staff": [7, 6, 5], "github login": [5, 4, 1], "aws login": [3, 2, 2] });
 });
 
 test("5. Google Workspace and Google Cloud: links in both directions", () => {
   assert.deepEqual(run(["google-workspace", "google-cloud"]).counts, {
     "google-workspace login": [6, 3, 2],
     "google-workspace app": [2, 2, 2],
-    "google-workspace staff": [1, 1, 1],
+    "google-workspace staff": [3, 2, 1],
     "google-cloud login": [3, 2, 2],
     "google-cloud key": [3, 1, 1],
     "google-cloud app": [3, 3, 3],
@@ -78,11 +78,11 @@ test("5. Google Workspace and Google Cloud: links in both directions", () => {
   });
 });
 
-test("6. Entra ID and Azure: a separate administrator account ends both lists", () => {
+test("6. Entra ID and Azure: the everyday login keeps its own role in Azure", () => {
   assert.deepEqual(run(["entra", "azure"]).counts, {
-    "entra login": [4, 0, 0],
+    "entra login": [5, 2, 1],
     "entra app": [1, 1, 1],
-    "entra staff": [4, 2, 1],
+    "entra staff": [8, 6, 4],
     "azure login": [2, 1, 1],
     "azure app": [2, 2, 2],
     "azure staff": [1, 1, 1],
@@ -91,7 +91,8 @@ test("6. Entra ID and Azure: a separate administrator account ends both lists", 
 
 test("7. Entra ID, Azure and Google Cloud: a chain over two clouds", () => {
   has(run(["entra", "azure", "google-cloud"]).counts, {
-    "entra login": [5, 0, 0],
+    "entra login": [6, 3, 2],
+    "entra staff": [9, 7, 5],
     "azure login": [3, 2, 2],
     "azure app": [3, 3, 3],
     "azure staff": [2, 2, 2],
@@ -103,7 +104,7 @@ test("7. Entra ID, Azure and Google Cloud: a chain over two clouds", () => {
 test("8. Cursor, GitHub and DigitalOcean: sign-in with GitHub stays open", () => {
   assert.deepEqual(run(["cursor", "github", "digitalocean"]).counts, {
     "cursor login": [5, 5, 2],
-    "cursor app": [8, 8, 7],
+    "cursor app": [9, 9, 8],
     "github login": [8, 8, 1],
     "github key": [3, 3, 2],
     "github app": [6, 6, 5],
@@ -115,15 +116,17 @@ test("8. Cursor, GitHub and DigitalOcean: sign-in with GitHub stays open", () =>
 });
 
 test("9. Google Workspace, GitHub, DigitalOcean and Cursor: what no setting cuts", () => {
-  has(run(["google-workspace", "github", "digitalocean", "cursor"]).counts, { "google-workspace login": [14, 12, 5], "cursor login": [5, 5, 2] });
+  has(run(["google-workspace", "github", "digitalocean", "cursor"]).counts, { "google-workspace login": [14, 12, 5], "google-workspace staff": [10, 10, 6], "cursor login": [5, 5, 2] });
 });
 
 test("10. All of batch 1", () => {
   const batch = ["google-workspace", "entra", "aws", "digitalocean", "google-cloud", "azure", "github", "cursor"];
   has(run(batch).counts, {
     "google-workspace login": [25, 20, 13],
-    "entra login": [15, 0, 0],
-    "cursor app": [14, 11, 10],
+    "google-workspace staff": [18, 14, 10],
+    "entra login": [16, 10, 6],
+    "entra staff": [19, 14, 9],
+    "cursor app": [15, 12, 11],
     "github login": [14, 11, 4],
     "aws login": [4, 3, 3],
     "aws key": [3, 0, 0],

@@ -5,7 +5,7 @@
     {
       "thing": "app-contributor",
       "to": {
-        "smaller": "It can still change resources and delete data, for example inside storage accounts."
+        "smaller": "It can still change everything, delete data in storage, and delete what has no lock."
       }
     }
   ],
@@ -18,9 +18,9 @@
   },
   "audience": "everyone",
   "who": "An Owner or User Access Administrator",
-  "existing": "A lock on a parent also covers the resources inside it, including ones added later.",
+  "existing": "A lock on a parent also covers the resources inside it, including ones added later. It also blocks removing old roles, so do that first.",
   "could_break": "Backups and the clean-up of old deployment records can fail under a Delete lock.",
-  "lockout": "A deploy that deletes a locked resource fails.",
+  "lockout": "A deploy that deletes a locked resource fails. With a lock on a resource group, all its deploys fail once 800 are in the history.",
   "way_back": "Before: check who can remove the lock. After: an Owner or User Access Administrator removes it.",
   "check": "Open Locks on the resource group, or Resource locks on the subscription.",
   "evidence": [
@@ -86,6 +86,25 @@
         "lockout"
       ],
       "quote": "A cannot-delete lock on a resource group prevents Resource Manager from automatically deleting deployments in the history.",
+      "from": "vendor",
+      "source_name": "Azure docs, Lock your Azure resources to protect your infrastructure",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/azure-resource-manager/management/lock-resources.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          87,
+          87
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "If you reach 800 deployments in the history, your deployments fail.",
       "from": "vendor",
       "source_name": "Azure docs, Lock your Azure resources to protect your infrastructure",
       "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",

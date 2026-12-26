@@ -13,8 +13,8 @@
   "who": "A team admin who also administers your sign-in service",
   "existing": "The vendor doesn't say",
   "could_break": "People who are only in a nested group may be refused.",
-  "lockout": "Users on your domain who aren't assigned to the app in your sign-in service can't sign in.",
-  "way_back": "Before: assign every user to the app in your sign-in service. After: its administrator assigns the user.",
+  "lockout": "If the connection is wrong or your sign-in service is down, nobody on your domain can sign in, administrators included. People who aren't assigned to the app can't either.",
+  "way_back": "Before: test the connection before you verify the domain, and keep a team admin whose address is on another domain. After: the sign-in service's administrator assigns the person. The vendor names no other way back.",
   "check": "Open the Single Sign-On settings in the dashboard and view the connection and domains.",
   "evidence": [
     {

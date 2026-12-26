@@ -1,0 +1,113 @@
+{
+  "from": "google-workspace",
+  "to": "github",
+  "type": "sso",
+  "needs": [
+    "google-workspace/staff-account"
+  ],
+  "gives": [
+    "github/staff-main-branch",
+    "github/staff-workflow-secrets"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "github/require-2fa"
+      ],
+      "limits": [
+        {
+          "thing": "github/staff-main-branch",
+          "to": {
+            "smaller": "Whoever also has that coworker's second step still gets in."
+          }
+        },
+        {
+          "thing": "github/staff-workflow-secrets",
+          "to": {
+            "smaller": "Whoever also has that coworker's second step still gets in."
+          }
+        }
+      ]
+    },
+    {
+      "settings": [
+        "github/main-branch-rules"
+      ],
+      "limits": [
+        {
+          "thing": "github/staff-main-branch",
+          "to": {
+            "smaller": "Changes reach the main branch through a pull request that another person approves."
+          }
+        }
+      ]
+    },
+    {
+      "settings": [
+        "github/environment-reviewers"
+      ],
+      "limits": [
+        {
+          "thing": "github/staff-workflow-secrets",
+          "to": {
+            "smaller": "Secrets stored outside the protected environment stay within reach."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with a coworker's Google login may sign in to GitHub as that coworker.",
+  "after": "With two-factor authentication on, GitHub asks for that coworker's second step too. The Google login alone then isn't enough, going by GitHub's page.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "You'll authenticate with Google or Apple, which are the supported social login providers when you create your account on GitHub.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About authentication to GitHub",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If you have an existing account created with a password, you can add your social login email to the account.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About authentication to GitHub",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you enable two-factor authentication (2FA), after you sign in with social login or your username and password, you'll be prompted to enter a code from a time-based one-time password (TOTP) application on your mobile device or sent as a text message (SMS).",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About authentication to GitHub",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you enable required reviews, collaborators can only push changes to a branch via a pull request that is approved by the required number of reviewers with write permissions.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Available rules for rulesets",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A workflow job cannot access environment secrets until approval is granted by a reviewer.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "read": "2026-12-26"
+    }
+  ]
+}

@@ -18,8 +18,10 @@ test("highlights a short quote, encoded", () => {
 });
 
 test("a long quote, or one over several blocks, uses the first and last words", () => {
-  const long = "one two three four five six seven eight nine ten eleven twelve";
-  assert.ok(outgoing("https://x.example/a", "product", long).endsWith("#:~:text=one%20two%20three%20four,nine%20ten%20eleven%20twelve"));
+  const words = Array.from({ length: 25 }, (_, i) => `w${i + 1}`);
+  const long = outgoing("https://x.example/a", "product", words.join(" "));
+  assert.ok(long.endsWith(`#:~:text=${words.slice(0, 10).join("%20")},${words.slice(-10).join("%20")}`));
+  assert.ok(outgoing("https://x.example/a", "product", words.slice(1).join(" ")).endsWith(`#:~:text=${words.slice(1).join("%20")}`));
   assert.ok(outgoing("https://x.example/a", "product", "First block\nSecond block").endsWith("#:~:text=First%20block,Second%20block"));
 });
 

@@ -5,6 +5,9 @@ const byName = new Intl.Collator("en");
 
 export const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 
+/** "digital ocean" and "git-hub" find DigitalOcean and GitHub. */
+const joined = (text: string) => text.replace(/[^\p{L}\p{N}]/gu, "");
+
 const wordStart = (text: string, q: string) => {
   for (let at = text.indexOf(q); at > 0; at = text.indexOf(q, at + 1)) if (!/[\p{L}\p{N}]/u.test(text[at - 1]!)) return true;
   return false;
@@ -13,6 +16,7 @@ const wordStart = (text: string, q: string) => {
 export function search(products: ModelProduct[], query: string): number[] {
   const q = plain(query);
   if (!q) return [];
+  const j = joined(q);
   const found: [rank: number, product: number][] = [];
   products.forEach((p, i) => {
     const name = plain(p.name);
@@ -27,6 +31,8 @@ export function search(products: ModelProduct[], query: string): number[] {
       : vendor.startsWith(q) || wordStart(vendor, q) ? 5
       : names.some((n) => n.includes(q)) ? 6
       : vendor.includes(q) ? 7
+      : j.length > 2 && names.some((n) => joined(n).startsWith(j)) ? 8
+      : j.length > 2 && names.some((n) => joined(n).includes(j)) ? 9
       : -1;
     if (rank >= 0) found.push([rank, i]);
   });

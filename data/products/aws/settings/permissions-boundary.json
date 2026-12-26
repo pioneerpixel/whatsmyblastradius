@@ -20,7 +20,7 @@
   "who": "An administrator",
   "undo": "The boundary itself can forbid the coworker to change or remove it.",
   "existing": "Set it on each user or role that exists. Check other users and keys the coworker made before.",
-  "could_break": "Actions outside the boundary are refused, even if another policy allows them. A resource policy that denies with NotPrincipal then always refuses this user.",
+  "could_break": "Actions outside the boundary are refused, even if another policy allows them. A resource policy that denies with NotPrincipal then refuses this user too.",
   "lockout": "A coworker's work or deploys can be refused if the boundary is too narrow.",
   "way_back": "Before: keep an administrator without the boundary. After: that administrator changes or removes it.",
   "check": "Open the user or role in IAM and look at its permissions boundary.",

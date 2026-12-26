@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { data, dataNames, newestRead } from "../lib/build.ts";
+import { NO_GUARANTEE } from "../../lib/words.ts";
+import { data, dataNames, longDate, newestRead } from "../lib/build.ts";
 
 const groups = [...new Set(data.categories.map((c) => c.group))].map((group) => ({
   group,
@@ -69,6 +70,7 @@ const jsonLd = [{ "@context": "https://schema.org", "@type": "WebPage", name: "C
     </div>
 
     <section id="results" aria-labelledby="results-title">
+      <p class="print-only">What's my blast radius, {Astro.site!.host}. Sources read up to {longDate(newestRead)}. {NO_GUARANTEE} Not connected to any vendor.</p>
       <h2 id="results-title" tabindex="-1">What an attacker could reach</h2>
       <p id="loading" role="status">Loading the list of products…</p>
       <div id="output"></div>

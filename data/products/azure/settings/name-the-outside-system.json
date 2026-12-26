@@ -10,7 +10,7 @@
     }
   ],
   "default": "Each federated credential names an issuer and a subject (who may sign in). Wildcards aren't supported.",
-  "recommended": "Check every federated credential. Name one repository with a branch or environment, or one account, and delete the ones you don't use.",
+  "recommended": "Azure already asks for an exact name in each federated credential. So check every one, make sure it names one repository with a branch or environment, or one account, and delete those you don't use.",
   "advice_from": "ours",
   "plan": {
     "needs": "none",

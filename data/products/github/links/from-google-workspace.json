@@ -38,7 +38,7 @@
     }
   ],
   "before": "If you connected them, an attacker with your Google login may sign in to GitHub as you: repositories, members and settings.",
-  "after": "With two-factor authentication on, GitHub asks for its own second step. The Google login alone is no longer enough.",
+  "after": "With two-factor authentication on, GitHub asks for its own second step too. The Google login alone then isn't enough, going by GitHub's page.",
   "evidence": [
     {
       "supports": [

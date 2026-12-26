@@ -16,7 +16,7 @@
     }
   ],
   "default": "The vendor doesn't say",
-  "recommended": "In Privileged Identity Management, make your login eligible for Global Administrator, not active, and require another person's approval.",
+  "recommended": "In Privileged Identity Management, make the account that holds Global Administrator eligible, not active, and require another person's approval. If you use a separate administrator account, do this there.",
   "advice_from": "vendor",
   "plan": {
     "needs": "paid",

@@ -121,17 +121,46 @@
       ]
     },
     {
+      "id": "app-files-anywhere",
+      "way": "app",
+      "text": "A misled AI agent reads files anywhere on your computer without asking",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "The agent can read files outside the workspace without approval. This is the default.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Run modes",
+          "url": "https://docs.grok.com/build/agents-window/agent/security/run-modes",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
       "id": "app-tools",
       "way": "app",
       "text": "A misled AI agent acts through outside tools you connected, such as an issue tracker",
       "when": "if-made",
-      "when_note": "Only if you connected an outside tool (MCP server).",
+      "when_note": "Only if you connected an outside tool (MCP server) and let it run without asking. By default, you approve each call.",
       "evidence": [
         {
           "supports": [
             "reach"
           ],
           "quote": "Remember that MCP servers can access external services and execute code on your behalf.",
+          "from": "vendor",
+          "source_name": "Grok Build docs, Model context protocol (MCP)",
+          "url": "https://docs.grok.com/build/agents-window/mcp",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Grok Build asks for approval before using MCP tools by default.",
           "from": "vendor",
           "source_name": "Grok Build docs, Model context protocol (MCP)",
           "url": "https://docs.grok.com/build/agents-window/mcp",

@@ -9,7 +9,7 @@
       }
     }
   ],
-  "default": "Terminal commands need your approval by default.",
+  "default": "The vendor's pages disagree. One says that terminal commands need your approval, another that Auto-review, which asks less often, is the default.",
   "recommended": "Turn off Run Everything. Pick Allowlist with a very short list and without sandboxing. The vendor calls Auto-review the best start for most people: it asks less often.",
   "advice_from": "ours",
   "plan": {

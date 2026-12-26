@@ -13,7 +13,7 @@ No second person or model has reviewed the list yet.
 [SOURCES.md](SOURCES.md) gives the terms of every product (section 8) and the open files (section 9).
 
 A product that isn't built yet is shown on the site as "not covered yet", and one that can't be built as "can't be covered", with the reason.
-It is never left out silently.
+The list says so instead of leaving it out.
 
 ## 1. The rule
 

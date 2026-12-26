@@ -14,7 +14,7 @@
   "existing": "It applies to sign-ins by people. Programs and service accounts aren't affected.",
   "could_break": "People without it can't use the console until they set it up.",
   "lockout": "Somebody who loses their second factor has to recover the account.",
-  "way_back": "Before: create backup codes. After: follow Google's steps for fixing 2-Step Verification problems to recover the account.",
+  "way_back": "Before: create backup codes. After: with a company account, an administrator helps. Otherwise, follow Google's steps for account recovery.",
   "check": "Open the Security tab of the Google Account, or check enrollment in the Admin console.",
   "evidence": [
     {

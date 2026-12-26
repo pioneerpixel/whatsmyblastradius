@@ -19,8 +19,9 @@ const join = (base: string, query: string[], hash: string | null) => `${base}${q
 const encodeText = (text: string) =>
   encodeURIComponent(text).replace(/[-!'()*~_]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`);
 
-const WORDS = 4;
-const LONG = 10;
+// Fewer words marked the wrong sentence on some pages.
+const WORDS = 10;
+const LONG = 24;
 
 /** The text directive: the whole quote if short and in one block, else its first and last words. */
 function directive(quote: string): string {

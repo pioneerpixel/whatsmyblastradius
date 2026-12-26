@@ -1,6 +1,6 @@
 import { brotliCompressSync, constants } from "node:zlib";
 import { expect, test } from "@playwright/test";
-import { bannedWords } from "../../lib/words.ts";
+import { bannedWords, promises } from "../../lib/words.ts";
 import codes from "../fixtures/codes.json" with { type: "json" };
 import { PORTS } from "../helpers/serve.ts";
 import { code, data, openEverything, pick, ready, stack } from "./helpers.ts";
@@ -10,14 +10,14 @@ test("search ranks and finds other names, and says when a product isn't listed",
   await ready(page);
   await expect(page.locator("#output")).toContainText("Pick at least one product");
   const first = page.locator("#search-results label").first();
-  for (const [query, name] of [["gcp", "Google Cloud"], ["github", "GitHub"], ["windsurf", ""], ["gmail", "Google Workspace"]] as const) {
+  for (const [query, name] of [["gcp", "Google Cloud"], ["github", "GitHub"], ["windsurf", ""], ["gmail", "Google Workspace"], ["git hub", "GitHub"], ["digital-ocean", "DigitalOcean"]] as const) {
     await page.locator("#search").fill(query);
     if (name) await expect(first).toContainText(name);
     await expect(page.locator("#found")).toContainText("found");
   }
   await page.locator("#search").fill("zzzz no such thing");
-  await expect(page.locator("#search-results")).toContainText("isn't on the list");
-  await expect(page.getByRole("link", { name: "See the whole list on GitHub" })).toHaveAttribute("href", /PRODUCTS\.md\?utm_source=whatsmyblastradius/);
+  await expect(page.locator("#search-results")).toContainText("Nothing found. Try another spelling");
+  await expect(page.getByRole("link", { name: "look through all products on GitHub" })).toHaveAttribute("href", /PRODUCTS\.md\?utm_source=whatsmyblastradius/);
   await page.locator("#covered-only").check();
   await page.locator("#search").fill("slack");
   await expect(page.locator("#search-results")).toContainText("No covered product matches");
@@ -49,7 +49,12 @@ test("the results come in the order of the specification", async ({ page }) => {
   await expect(page.locator("#output")).toContainText("After every change, your login still reaches 8 of 11 lines, 7 of them smaller.");
   await expect(page.locator("#output")).toContainText("If you connected them");
   await expect(page.locator("#output")).toContainText("Through Google Workspace, with");
-  await expect(page.locator("#output h3")).toHaveText([/^Google Workspace/, /^GitHub/, /AWS/, "Keeping people out", "The ten changes that cut the most", "Checklist, by product", "Products that aren't covered"]);
+  await expect(page.locator("#output h3")).toHaveText([/^Google Workspace/, /^GitHub/, /AWS/, "Making it harder to get in", "The ten changes that cut the most", "Checklist, by product", "Products that aren't covered"]);
+  await expect(page.locator(".entries .thing")).toHaveText([/\(AWS\): Add multi-factor/, /^GitHub: Require two-factor/, /^Google Workspace: Require 2-Step/]);
+  const address = page.url();
+  await page.getByRole("button", { name: "Go to what to do first" }).click();
+  await expect(page.locator("#entry")).toBeInViewport();
+  expect(page.url(), "the picks stay in the address").toBe(address);
   await expect(page.locator(".ranking > li")).toHaveCount(10);
   await page.getByRole("button", { name: /^Show all \d+ changes/ }).click();
   expect(await page.locator(".ranking > li").count()).toBeGreaterThan(10);
@@ -157,6 +162,7 @@ test("the words that are never used", async ({ page }) => {
   const theirs = data.products.flatMap((p) => [...p.settings.flatMap((s) => [s.name, s.recommended]), ...p.links.flatMap((l) => [l.before, l.after])]);
   for (const sentence of theirs) text = text.replaceAll(sentence, "");
   expect(bannedWords(text)).toEqual([]);
+  expect(promises(text)).toEqual([]);
 });
 
 test("own links are tagged on click, and the tags are gone on arrival", async ({ page }) => {

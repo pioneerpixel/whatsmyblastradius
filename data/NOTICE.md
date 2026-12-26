@@ -12,8 +12,8 @@ Quoted word for word. Changed only by leaving out formatting such as bold type a
 
 | Source | License | Used for |
 | --- | --- | --- |
-| [GitHub Docs](https://docs.github.com/en), GitHub, Inc. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | GitHub |
-| [Google Workspace help](https://knowledge.workspace.google.com/), Google LLC | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Google Workspace |
+| [GitHub Docs](https://docs.github.com/en), GitHub, Inc. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | GitHub, AWS, Google Cloud |
+| [Google Workspace help](https://knowledge.workspace.google.com/), Google LLC | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Google Workspace, Google Cloud |
 | [Google Cloud docs](https://docs.cloud.google.com/), Google LLC | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Google Cloud |
 | [AWS documentation](https://docs.aws.amazon.com/), Amazon Web Services, Inc. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | AWS |
 | [Microsoft Entra docs](https://github.com/MicrosoftDocs/entra-docs), Microsoft | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Microsoft Entra ID, Azure |
