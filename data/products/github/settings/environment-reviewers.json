@@ -21,7 +21,7 @@
   "undo": "Only a repository administrator can configure an environment. This holds for a coworker who isn't one, with Prevent self-review on.",
   "existing": "Secrets stored for the whole repository stay as they are. Move them into the environment and delete the old copies.",
   "could_break": "Deploys wait until a reviewer approves them.",
-  "lockout": "A deploy can't run until a reviewer approves it.",
+  "lockout": "A deploy can't run until a reviewer approves it. With Prevent self-review on, somebody who works alone can't approve their own deploy.",
   "way_back": "Before: name more than one reviewer. After: a repository administrator can change or remove the rule.",
   "check": "Open the repository's Settings, Environments, and look at Required reviewers.",
   "evidence": [

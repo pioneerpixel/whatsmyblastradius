@@ -46,7 +46,7 @@
     }
   ],
   "before": "If you connected them, an attacker with your Global Administrator login can give themselves access to every Azure subscription.",
-  "after": "A Global Administrator can still turn on this access. It stays out of reach only for logins without that role.",
+  "after": "A Global Administrator can still turn on this access. An everyday login without that role can't turn it on, but keeps the Azure role it was given.",
   "evidence": [
     {
       "supports": [

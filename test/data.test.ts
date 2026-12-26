@@ -41,10 +41,10 @@ test("no evidence address belongs to a class C or U product", () => {
 });
 
 test("our own words make no promises", () => {
-  const own = (value: unknown, key = ""): string[] =>
+  const own = (value: unknown): string[] =>
     typeof value === "string" ? [value]
     : Array.isArray(value) ? value.flatMap((v) => own(v))
-    : value && typeof value === "object" ? Object.entries(value).flatMap(([k, v]) => (k === "evidence" ? [] : own(v, k)))
+    : value && typeof value === "object" ? Object.entries(value).flatMap(([k, v]) => (k === "evidence" ? [] : own(v)))
     : [];
   for (const product of data.products) for (const text of own(product)) assert.deepEqual(promises(text), [], `${product.id}: ${text}`);
 });

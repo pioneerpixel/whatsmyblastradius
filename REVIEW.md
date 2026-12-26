@@ -46,3 +46,11 @@ The reviewers are AI models that didn't write the data, the code or the spec. Th
 - Data: warnings about deploys that fail (Azure delete locks), about what a removed key or app stops, and advice that contradicted other advice. What we couldn't support is in [GAPS.md](GAPS.md).
 
 **Notes**: wording, credits in [data/NOTICE.md](data/NOTICE.md), and one constraint at Google Cloud that is now named exactly. Only the checker has a content security policy, because the other pages hold nothing private.
+
+### Recheck
+
+A third reviewer checked all 13 blockers again. They are fixed. It found one new blocker, and we fixed that too:
+
+1. Three coworker lines (creating projects at Google Cloud, registering apps and inviting guests at Entra ID) were called out of reach, although the people you name keep the right. They are "smaller" now.
+
+It also found quotes that were missing next to a claim, a setting whose name said more than its source, sentences that sounded like a promise, a ranking that put a weaker change first, and gaps that weren't listed. All of that is corrected or listed in [GAPS.md](GAPS.md).

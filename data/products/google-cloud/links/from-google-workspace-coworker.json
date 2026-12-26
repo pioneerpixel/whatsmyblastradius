@@ -16,7 +16,9 @@
       "limits": [
         {
           "thing": "google-cloud/staff-create-projects",
-          "to": "removed"
+          "to": {
+            "smaller": "The people you name can still create projects and billing accounts."
+          }
         }
       ]
     }

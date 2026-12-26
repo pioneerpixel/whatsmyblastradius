@@ -4,7 +4,9 @@
   "limits": [
     {
       "thing": "staff-create-projects",
-      "to": "removed"
+      "to": {
+        "smaller": "The people you name can still create projects and billing accounts."
+      }
     }
   ],
   "default": "All users in your domain may create projects and billing accounts.",

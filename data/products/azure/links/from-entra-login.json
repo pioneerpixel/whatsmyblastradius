@@ -125,6 +125,25 @@
           141
         ]
       }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Grants full access to manage all resources, but does not allow you to assign roles in Azure RBAC, manage assignments in Azure Blueprints, or share image galleries.",
+      "from": "vendor",
+      "source_name": "Azure docs, Azure built-in roles for Privileged",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/built-in-roles/privileged.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          21,
+          21
+        ]
+      }
     }
   ]
 }

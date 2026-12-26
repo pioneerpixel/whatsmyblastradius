@@ -22,5 +22,8 @@ export const OUT_OF_REACH = "“Out of reach” means that a source says this ac
 export const promises = (text: string): string[] =>
   [...text.matchAll(/(?<!\b(?:no|isn't a|not a|without any) )\bguarantee\w*|\b(?:promis(?:e|es|ed|ing)|ensur(?:e|es|ed|ing)|always|never|completely|fully|impossible|unhackable|foolproof|bulletproof|risk-free)\b|\b100 ?%/giu)].map((m) => m[0].toLowerCase());
 
+/** Rights that everybody has stand only in the coworker list. */
+export const STAFF_NOTE = "What every coworker's login reaches, your own login usually reaches too. Your list doesn't repeat it.";
+
 /** For headings and sentences: "GitHub (with Actions, Packages and Codespaces)" is GitHub. The picker and the lists show the whole name. */
 export const shortName = (name: string): string => name.replace(/ \(with [^)]*\)$/, "");

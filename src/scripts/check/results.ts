@@ -1,7 +1,7 @@
 /** The results, in the order of SPEC.md section 5. Closed parts are built when opened. */
 import type { Analysis, Change, Line, SmallerRef, Step } from "../../../lib/engine.ts";
 import type { Model, Texts, Way } from "../../../lib/model.ts";
-import { ifWay, OUT_OF_REACH, shortName, WAY_LABEL } from "../../../lib/words.ts";
+import { ifWay, OUT_OF_REACH, shortName, STAFF_NOTE, WAY_LABEL } from "../../../lib/words.ts";
 import { wordsIn } from "../../lib/glossary.ts";
 import { count, EFFECT_TEXT, RANKING_RULE, statusText } from "../../lib/words.ts";
 import { goTo } from "../common.ts";
@@ -198,6 +198,7 @@ export function render({ model, texts, settingIds }: Context, result: Analysis, 
       { class: "way" },
       h("h4", {}, ifWay(way)),
       h("p", { class: "answer" }, `After every change, ${label} still reaches ${after} of ${count(before, "line")}${smaller ? `, ${smaller} of them smaller` : ""}.`),
+      way === "staff" ? h("p", { class: "small" }, STAFF_NOTE) : null,
       // The same count as squares. Too many to read beyond a few rows.
       found.lines.length <= 200 ? h("p", { class: "strip", "aria-hidden": "true" }, found.lines.map((l) => h("i", { "data-state": l.after }))) : null,
       body,
@@ -288,7 +289,7 @@ export function render({ model, texts, settingIds }: Context, result: Analysis, 
       h(
         "p",
         {},
-        "A second sign-in step (a code or key besides the password) rarely shortens these lists, but it makes getting in harder. ",
+        "A second sign-in step (a code or key besides the password) or one company login rarely shortens these lists, but it makes getting in harder. ",
         entry.length
           ? `Your products have ${count(entry.length, "setting")} for this:`
           : "None is listed for these products.",

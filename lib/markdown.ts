@@ -1,7 +1,7 @@
 /** The results as Markdown, for copying. Pure. */
 import type { Analysis } from "./engine.ts";
 import type { Model, Texts } from "./model.ts";
-import { ifWay, NO_GUARANTEE, OUT_OF_REACH, shortName, WAY_LABEL } from "./words.ts";
+import { ifWay, NO_GUARANTEE, OUT_OF_REACH, shortName, STAFF_NOTE, WAY_LABEL } from "./words.ts";
 
 const STATUS = { covered: "covered", "not-yet": "not covered yet", cannot: "can't be covered" } as const;
 const STATE = { full: "still reached", smaller: "smaller", gone: "out of reach" } as const;
@@ -33,6 +33,7 @@ export function resultsMarkdown(model: Model, texts: Texts, result: Analysis): s
       const smaller = list.smaller ? `, ${list.smaller} of them smaller` : "";
       push("", `### ${ifWay(list.way)}`, "");
       push(`After every change, ${WAY_LABEL[list.way]} still reaches ${list.after} of ${list.before} line${list.before === 1 ? "" : "s"}${smaller}.`, "");
+      if (list.way === "staff") push(STAFF_NOTE, "");
       const { lines, notes } = result.details(list.product, list.way);
       for (const line of lines) {
         const marks = [STATE[line.after], ...(things[line.thing]!.whole ? ["whole account"] : []), ...(line.paidOnly ? ["only a paid change affects this line"] : [])];

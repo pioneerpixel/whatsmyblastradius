@@ -1,5 +1,5 @@
 {
-  "name": "Keep the AI agent inside your project folder",
+  "name": "Make the AI agent ask before it reads outside the project",
   "effect": "reach",
   "limits": [
     {
@@ -22,7 +22,7 @@
   "could_break": "The agent asks before it reads a file outside the project. It needs version 3.23 or later.",
   "lockout": null,
   "way_back": "Set Read Access back to System in the same place.",
-  "check": "Open Settings > Agents > Approvals & Execution and look at Read Access.",
+  "check": "Open Settings > Agents > Approvals & Execution and look at Read Access. It also shows if a sandbox.json file, for example in the project, sets it.",
   "evidence": [
     {
       "supports": [

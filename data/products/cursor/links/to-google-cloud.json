@@ -4,6 +4,7 @@
   "type": "workload-identity",
   "needs": [
     "cursor/login-cloud-secrets",
+    "cursor/login-repos",
     "cursor/app-send-out"
   ],
   "gives": [

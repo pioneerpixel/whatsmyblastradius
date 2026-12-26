@@ -7,7 +7,7 @@ It gives information and links to its sources. It makes no promises, and there i
 It is written for anyone with accounts worth protecting, not only for developers.
 
 - **Free, without an account.** The site is static. What you pick stays in your browser: it stands after the `#` in the address, which browsers don't send to a server.
-- **With sources.** Every line and every setting has a quote from the vendor's own documentation, word for word, with a link that highlights it. If the advice is ours and not the vendor's, the page says so.
+- **With sources.** Every line and every setting has a quote from the vendor's own documentation, word for word, with a link to it that highlights the words in browsers that can do that. If the advice is ours and not the vendor's, the page says so.
 - **Honest about what's missing.** [PRODUCTS.md](PRODUCTS.md) lists 649 products and says for each whether it is covered, waiting, or can't be covered because of the vendor's terms. [GAPS.md](GAPS.md) lists what we couldn't confirm.
 
 It doesn't look at your accounts and doesn't know your settings. It compares the vendors' defaults with every listed change in place.

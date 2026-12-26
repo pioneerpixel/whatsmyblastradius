@@ -154,7 +154,7 @@
     {
       "id": "staff-account",
       "way": "staff",
-      "text": "Read that coworker's email and files, and sign in to other apps with their Google account",
+      "text": "Sign in to other apps with that coworker's Google account, and reach business data that the coworker can open",
       "when": "default",
       "evidence": [
         {

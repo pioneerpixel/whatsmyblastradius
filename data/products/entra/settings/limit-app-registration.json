@@ -4,7 +4,9 @@
   "limits": [
     {
       "thing": "staff-register-apps",
-      "to": "removed"
+      "to": {
+        "smaller": "Coworkers with the Application Developer role or an administrator role can still register apps."
+      }
     }
   ],
   "default": "All users can register applications.",

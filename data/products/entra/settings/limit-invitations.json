@@ -4,7 +4,9 @@
   "limits": [
     {
       "thing": "staff-invite",
-      "to": "removed"
+      "to": {
+        "smaller": "Coworkers with the User Administrator or Guest Inviter role, and Global Administrators, can still invite guests."
+      }
     }
   ],
   "default": "All users, guests included, can invite external users.",

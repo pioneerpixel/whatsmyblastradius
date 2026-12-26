@@ -51,10 +51,10 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
   `permissions-boundary` (`staff-admin` → smaller, only if the boundary forbids changing itself). `block-public-access` (`staff-public-files` → smaller). `name-the-outside-system` (`app-role` → smaller). `root-mfa` (entry)
 - **azure**: `narrow-everyday-role` (`login-resources` → smaller, `login-grant` → removed; keep another owner). `fewer-owners` (`staff-owners` → smaller). `narrow-program-roles` (`app-contributor` → smaller). `delete-lock` (`app-contributor` → smaller: not data inside storage).
   `name-the-outside-system` (`app-outside` → smaller). `just-in-time` (`login-resources`, `login-grant` → smaller, with approval, paid)
-- **entra**: `separate-admin-account` (`login-directory`, `login-azure` → removed). `limit-app-consent` (`app-consent` → smaller, existing). `limit-app-registration` (`staff-register-apps` → removed). `limit-invitations` (`staff-invite` → removed). `fewer-global-admins` (`staff-global-admins` → smaller).
+- **entra**: `separate-admin-account` (`login-directory`, `login-azure` → removed). `limit-app-consent` (`app-consent` → smaller, existing). `limit-app-registration` (`staff-register-apps` → smaller). `limit-invitations` (`staff-invite` → smaller). `fewer-global-admins` (`staff-global-admins` → smaller).
   `security-defaults` (entry). `emergency-accounts` (recovery). `just-in-time` (`login-directory`, `login-azure` → smaller, with approval, paid)
 - **google-cloud**: `no-basic-roles` (`login-projects` → smaller, only with `separate-org-admin`). `separate-org-admin` (`login-grant` → removed). `no-service-account-keys` (`key-service-account` → removed, existing). `no-automatic-editor` (`app-default-editor` → smaller, existing).
-  `restrict-api-keys` (`key-api` → smaller). `remove-project-creator` (`staff-create-projects` → removed). `name-the-outside-system` (`app-outside` → smaller). `require-2-step` (entry)
+  `restrict-api-keys` (`key-api` → smaller). `remove-project-creator` (`staff-create-projects` → smaller). `name-the-outside-system` (`app-outside` → smaller). `require-2-step` (entry)
 - **cursor**: `ask-before-running` (`app-commands` → smaller: the vendor calls it no security boundary). `ignore-file` (`app-project-files` → smaller: commands and outside tools still read them). `stay-in-project` (`app-files-anywhere` → smaller). `limit-outside-tools` (`app-tools` → smaller, Enterprise). `runtime-secrets`, `http-secrets` (`app-cloud-secrets` → smaller).
   `cloud-network-allowlist` (`app-send-out` → smaller). `company-sign-in` (entry, paid)
 - **digitalocean**: `custom-token-scopes` (`key-full-token` → smaller, existing). `limited-storage-keys` (`key-all-buckets` → smaller, existing). `narrower-roles` (`staff-full` → smaller). `require-secure-sign-in` (entry). `token-expiry` (time)
@@ -74,7 +74,7 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | github to digitalocean, sign-in | `github/login-account` | all `digitalocean/login-` things | none: secure sign-in accepts GitHub |
 | digitalocean to github, App Platform | `digitalocean/login-resources`, `digitalocean/staff-full`, `digitalocean/key-full-token` | `github/app-read-code` | none |
 | cursor to github, GitHub app | `cursor/login-repos`, `cursor/app-send-out` | `github/app-propose-code` | `github/selected-repositories` → smaller |
-| cursor to aws, agent identity | `cursor/login-cloud-secrets`, `cursor/app-send-out` | `aws/app-role` | `aws/name-the-outside-system` → smaller |
+| cursor to aws, agent identity | `cursor/login-cloud-secrets`, `cursor/login-repos`, `cursor/app-send-out` | `aws/app-role` | `aws/name-the-outside-system` → smaller |
 | cursor to google-cloud, agent identity | the same | `google-cloud/app-outside` | `google-cloud/name-the-outside-system` → smaller |
 | cursor to azure, agent identity | the same | `azure/app-outside` | `azure/name-the-outside-system` → smaller |
 | google-workspace to google-cloud, same accounts | `google-workspace/login-admin` | `google-cloud/login-grant`, `google-cloud/login-projects` | `google-workspace/separate-admin-account` → removed |
@@ -86,11 +86,11 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | google-workspace to digitalocean, sign in with Google | `google-workspace/login-account` | all `digitalocean/login-` things | none: secure sign-in accepts Google |
 | google-workspace to github, a coworker's login | `google-workspace/staff-account` | both `github/staff-` things | `github/require-2fa` → smaller. `github/main-branch-rules` and `github/environment-reviewers` → smaller, one thing each |
 | google-workspace to digitalocean, a coworker's login | `google-workspace/staff-account` | `digitalocean/staff-full` | `digitalocean/narrower-roles` → smaller |
-| google-workspace to google-cloud, a coworker's login | `google-workspace/staff-account` | `google-cloud/staff-create-projects` | `google-cloud/remove-project-creator` → removed |
+| google-workspace to google-cloud, a coworker's login | `google-workspace/staff-account` | `google-cloud/staff-create-projects` | `google-cloud/remove-project-creator` → smaller |
 | google-workspace to aws, company sign-in | `google-workspace/login-account`, `google-workspace/staff-account` | `aws/login-assigned` | `aws/narrow-everyday-rights` → smaller |
 | google-workspace and entra to cursor, company sign-in | the `login-account` and `staff-account` things of both | all `cursor/login-` things | none |
 | entra to azure, the everyday login | `entra/login-account` | all `azure/login-` things | `azure/narrow-everyday-role` → grant removed, resources smaller. `azure/just-in-time` → smaller |
-| entra to azure, a coworker who is Global Administrator | `entra/staff-global-admins` | all `azure/login-` things | `entra/fewer-global-admins` → smaller |
+| entra to azure, a coworker who is Global Administrator | `entra/staff-global-admins` | all `azure/login-` things | none: those you keep can still do it |
 | entra to azure, a coworker's login | `entra/staff-account` | `azure/staff-owners` | `azure/fewer-owners` → smaller |
 | entra to azure, elevated access | `entra/login-azure` | all `azure/login-` things | `entra/separate-admin-account` → removed. `entra/just-in-time` → smaller |
 | aws and azure to google-cloud, workload identity | every AWS thing except `login-root-only` and `staff-public-files`, `azure/login-resources`, `azure/app-contributor`, `azure/app-outside`, `azure/staff-owners` | `google-cloud/app-outside` | `google-cloud/name-the-outside-system` → smaller |

@@ -37,7 +37,7 @@
     }
   ],
   "before": "If you connected them by giving your Google Workspace login rights in Google Cloud, an attacker with that login has the same rights there.",
-  "after": "It is still the same login. The attacker gets the narrow roles it keeps, but can't give out access.",
+  "after": "It is still the same login. The attacker gets the narrow roles that it keeps, and is Owner of any new project it creates.",
   "evidence": [
     {
       "supports": [
@@ -74,6 +74,16 @@
         "limit"
       ],
       "quote": "However, to maintain separation of duties, we recommend that the super administrator delegates the Organization Administrator role to a different user or group.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Creating and managing organization resources",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "They'll be able to see the organization resource, but they'll only be able to modify it after the correct permissions are set.",
       "from": "vendor",
       "source_name": "Google Cloud documentation, Creating and managing organization resources",
       "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",

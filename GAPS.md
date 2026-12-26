@@ -14,6 +14,9 @@ What the site leaves out or can't say, and why. Products that aren't covered at 
 | Google Workspace and Entra ID | Guests who sign in with Google | The page is about Gmail users, not about company accounts |
 | Password reset by email, other than for AWS and GitHub | A link from the mailbox to nearly every other product | We only show it where a vendor's page describes it for somebody who isn't signed in. DigitalOcean's page names a reset by email, but only inside the control panel; the link through signing in with Google covers the same lines. This is the biggest known gap: whoever reads your email can often reset other passwords |
 | Google Workspace and Entra ID | An administrator who sets a new password for a coworker and signs in to other products as that coworker | The site follows one person's login. It says that the administrator login controls users and passwords |
+| GitHub and DigitalOcean | A coworker who signs in to DigitalOcean with GitHub | The list shows this only for your own login |
+| Google Workspace and GitHub | A coworker who is also a super administrator or an owner | The coworker list shows an ordinary coworker |
+| Google Workspace and GitHub | A coworker's GitHub password reset through their mailbox | The list shows this only for your own login |
 | GitHub and DigitalOcean | Changed code that App Platform puts online by itself | The page says that an app can redeploy when its branch changes. We have no line at DigitalOcean for "the app you run there" yet |
 | GitHub and Azure | An Azure password stored in GitHub for workflows | The page says that such passwords can be stored, not what they open. The links to AWS and Google Cloud are there |
 | Cursor and AWS | AWS keys entered in Cursor's settings to use its models | The page doesn't say whether somebody with the login can read the key back |

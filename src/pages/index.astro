@@ -4,7 +4,8 @@ import Words from "../components/Words.astro";
 import { analyze } from "../../lib/engine.ts";
 import { shortName } from "../../lib/words.ts";
 import { built, indexOf, longDate, newestRead } from "../lib/build.ts";
-import { count } from "../lib/words.ts";
+import { outgoing } from "../../lib/links.ts";
+import { count, REPO_URL } from "../lib/words.ts";
 
 const { model, texts } = built;
 const result = analyze(model, ["google-workspace", "github", "aws"].map(indexOf));
@@ -92,7 +93,7 @@ const jsonLd = [
       <li>It doesn't know your settings. It starts from what the vendor sets up for you.</li>
       <li>It doesn't say how to break in, only what would be within reach.</li>
       <li>It makes no promises. It gives you information and its sources, so that you can judge for yourself.</li>
-      <li>It doesn't cover every product or every connection, and it says where it doesn't.</li>
+      <li>It doesn't cover every product or every connection. The gaps we know of are <a href={outgoing(`${REPO_URL}/blob/main/GAPS.md`, "home")} rel="noopener">listed on GitHub</a>.</li>
     </ul>
   </section>
   <Words text={[...lines.map((l) => texts.things[l.thing]!.text), "compromised token"].join(" ")} />
