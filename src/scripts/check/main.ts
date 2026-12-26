@@ -2,7 +2,7 @@
  * The checker. What is picked lives in memory and after the # in the address,
  * nowhere else. The same two files load for everybody.
  */
-import { decodeBundle } from "../../../lib/bundle.ts";
+import { decodeReach, decodeTexts } from "../../../lib/bundle.ts";
 import { analyze, type Analysis } from "../../../lib/engine.ts";
 import { outgoing } from "../../../lib/links.ts";
 import { resultsMarkdown } from "../../../lib/markdown.ts";
@@ -60,17 +60,16 @@ start().catch(() => {
 });
 
 async function start() {
-  const reach = await reachFile;
-  model = decodeBundle(reach).model;
+  model = decodeReach(await reachFile);
   searchBox.disabled = false;
   drawCategories();
   readAddress();
   loading.textContent = "Loading the descriptions…";
   // After a paint, so that the picks show first.
   if (chosen.size) requestAnimationFrame(() => setTimeout(() => texts || workOut()));
-  const file = await textsFile;
-  texts = decodeBundle(reach, file).texts;
-  settingIds = (JSON.parse(file) as { settingIds: string[] }).settingIds;
+  const decoded = decodeTexts(await textsFile);
+  texts = decoded;
+  settingIds = decoded.settingIds!;
   drawResults();
 }
 
@@ -204,8 +203,9 @@ coveredOnly.addEventListener("change", () => {
 /* The chosen products */
 
 let chosenDrawing = 0;
+const byName = new Intl.Collator("en");
 function drawChosen() {
-  const list = [...chosen].sort((a, b) => model!.products[a]!.name.localeCompare(model!.products[b]!.name, "en"));
+  const list = [...chosen].sort((a, b) => byName.compare(model!.products[a]!.name, model!.products[b]!.name));
   byId("chosen-count").textContent = String(list.length);
   byId("chosen-empty").hidden = list.length > 0;
   byId<HTMLButtonElement>("clear").disabled = !list.length;
@@ -227,10 +227,17 @@ function drawChosen() {
         h("button", { type: "button", class: "remove", "aria-label": `Remove ${p.name}`, click: remove }, "Remove"),
       );
     });
-  // A very long list comes in two steps.
+  // A very long list comes in two steps, the second after the results.
   const drawing = ++chosenDrawing;
   byId("chosen-list").replaceChildren(...rows(0, 40));
-  if (list.length > 40) requestAnimationFrame(() => setTimeout(() => drawing === chosenDrawing && byId("chosen-list").append(...rows(40, list.length))));
+  if (list.length > 40) {
+    const rest = () => {
+      if (drawing !== chosenDrawing) return;
+      if (!texts || pending) return void setTimeout(rest, 100);
+      byId("chosen-list").append(...rows(40, list.length));
+    };
+    setTimeout(rest, 100);
+  }
 }
 
 byId("clear").addEventListener("click", () => {

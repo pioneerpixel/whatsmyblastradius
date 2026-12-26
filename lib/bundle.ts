@@ -45,11 +45,20 @@ export function makeBundle(data: Loaded): { reach: string; texts: string } {
 // The files are our own build output, so their rows are trusted.
 type Row = any;
 
-export function decodeBundle(reach: string, texts?: string): { model: Model; texts: Texts | null } {
-  const r = JSON.parse(reach) as Row;
-  const t = texts === undefined ? null : (JSON.parse(texts) as Row);
-  if (r.v !== VERSION || (t && t.v !== VERSION)) throw new Error("unknown version of the data files");
-  const model: Model = {
+function parse(file: string): Row {
+  const data = JSON.parse(file) as Row;
+  if (data.v !== VERSION) throw new Error("unknown version of the data files");
+  return data;
+}
+
+export const decodeBundle = (reach: string, texts?: string): { model: Model; texts: Texts | null } => ({
+  model: decodeReach(reach),
+  texts: texts === undefined ? null : decodeTexts(texts),
+});
+
+export function decodeReach(reach: string): Model {
+  const r = parse(reach);
+  return {
     categories: r.categories.map(([id, name, group, compromised]: Row) => ({ id, name, group, compromised })),
     products: r.products.map(([id, code, name, otherNames, vendor, category, cls, status, batch, origin, reason]: Row) => ({
       id, code, name, otherNames, vendor, category, class: cls, status, batch, origin, reason,
@@ -72,15 +81,18 @@ export function decodeBundle(reach: string, texts?: string): { model: Model; tex
       cuts: cuts.map(([settings, limits]: Row) => ({ settings, limits: limits.map(([thing, removed]: Row) => ({ thing, removed: removed === 1 })) })),
     })),
   };
+}
+
+/** The site adds the settings' IDs to the file, for the links to their sources. */
+export function decodeTexts(texts: string): Texts & { settingIds?: string[] } {
+  const t = parse(texts);
   return {
-    model,
-    texts: t && {
-      products: t.products.map((p: Row) => p && { compromised: p[0], namesNote: p[1], leavesOpen: p[2] }),
-      things: t.things.map(([text, whenNote]: Row) => ({ text, whenNote })),
-      settings: t.settings.map(([name, recommended, adviceFrom, adviceLabel, planNote, who, couldBreak, lockout, wayBack, check, existing, limits]: Row) => ({
-        name, recommended, adviceFrom, adviceLabel, planNote, who, couldBreak, lockout, wayBack, check, existing, limits,
-      })),
-      links: t.links.map(([before, after, cuts]: Row) => ({ before, after, cuts })),
-    },
+    products: t.products.map((p: Row) => p && { compromised: p[0], namesNote: p[1], leavesOpen: p[2] }),
+    things: t.things.map(([text, whenNote]: Row) => ({ text, whenNote })),
+    settings: t.settings.map(([name, recommended, adviceFrom, adviceLabel, planNote, who, couldBreak, lockout, wayBack, check, existing, limits]: Row) => ({
+      name, recommended, adviceFrom, adviceLabel, planNote, who, couldBreak, lockout, wayBack, check, existing, limits,
+    })),
+    links: t.links.map(([before, after, cuts]: Row) => ({ before, after, cuts })),
+    ...(t.settingIds ? { settingIds: t.settingIds as string[] } : {}),
   };
 }

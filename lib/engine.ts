@@ -81,6 +81,7 @@ interface Effect {
   smaller: boolean;
 }
 
+const byName = new Intl.Collator("en");
 const NONE: Effect = { removed: false, smaller: false };
 
 export function analyze(model: Model, selection: Iterable<number>): Analysis {
@@ -376,7 +377,7 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
 
   const longest = new Map<number, number>();
   lists.forEach((l, i) => longest.set(l.product, Math.max(longest.get(l.product) ?? 0, totalBefore[i]!)));
-  const order = [...covered].sort((a, b) => longest.get(b)! - longest.get(a)! || products[a]!.name.localeCompare(products[b]!.name, "en"));
+  const order = [...covered].sort((a, b) => longest.get(b)! - longest.get(a)! || byName.compare(products[a]!.name, products[b]!.name));
   const rank = new Map(order.map((p, i) => [p, i]));
   const summaries = lists
     .map((l, i) => ({ ...l, before: totalBefore[i]!, after: totalAfter[i]!, smaller: totalSmaller[i]! }))
@@ -416,23 +417,12 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
 
     const out: Change[] = [];
     const on = new Uint8Array(settings.length);
-    const root = new Int32Array(W);
-    const notChanged = new Int32Array(W);
+    const untouched = new Int32Array(W);
     const notRemoved = new Int32Array(W);
     const notSmaller = new Int32Array(W);
     const noBlock = new Int32Array(W);
     type Row = { changed: Int32Array; removed: Int32Array; smaller: Int32Array };
     const shared: Row[] = [];
-    // Defined outside the loop, which runs thousands of times.
-    const source = (bits: Int32Array, offset: number, e: Effect) => {
-      const changed = e.removed || e.smaller;
-      for (let w = 0; w < W; w++) {
-        const x = bits[offset + w]!;
-        if (!changed) notChanged[w] = notChanged[w]! | x;
-        if (!e.removed) notRemoved[w] = notRemoved[w]! | x;
-        if (!e.smaller) notSmaller[w] = notSmaller[w]! | x;
-      }
-    };
     const mark = (map: Map<number, Effect>, key: number, removed: boolean) => {
       const e = map.get(key) ?? { removed: false, smaller: false };
       if (removed) e.removed = true;
@@ -464,17 +454,31 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
       // For each touched thing, the lists in which every source of it is changed.
       const rows = [...touched].map((t, i) => {
         const { changed, removed, smaller } = (pool[i] ??= { changed: new Int32Array(W), removed: new Int32Array(W), smaller: new Int32Array(W) });
-        notChanged.fill(0);
+        // Lists in which a source stays as it is, isn't removed, and isn't made smaller.
+        untouched.fill(0);
         notRemoved.fill(0);
         notSmaller.fill(0);
         const list = rootList[t]!;
-        root[list >>> 5] = 1 << (list & 31);
-        source(root, 0, own.get(t) ?? NONE);
-        root[list >>> 5] = 0;
-        for (const l of givers[t]!) source(before.act, l * W, through.get(l * things.length + t) ?? NONE);
+        const e = own.get(t) ?? NONE;
+        const bit = 1 << (list & 31);
+        if (!e.removed && !e.smaller) untouched[list >>> 5]! |= bit;
+        else {
+          if (!e.removed) notRemoved[list >>> 5]! |= bit;
+          if (!e.smaller) notSmaller[list >>> 5]! |= bit;
+        }
+        const act = before.act;
+        for (const l of givers[t]!) {
+          const offset = l * W;
+          const e = through.get(l * things.length + t) ?? NONE;
+          if (!e.removed && !e.smaller) for (let w = 0; w < W; w++) untouched[w] = untouched[w]! | act[offset + w]!;
+          else {
+            if (!e.removed) for (let w = 0; w < W; w++) notRemoved[w] = notRemoved[w]! | act[offset + w]!;
+            if (!e.smaller) for (let w = 0; w < W; w++) notSmaller[w] = notSmaller[w]! | act[offset + w]!;
+          }
+        }
         for (let w = 0; w < W; w++) {
-          const present = before.has[t * W + w]!;
-          changed[w] = present & ~notChanged[w]!;
+          const present = before.has[t * W + w]! & ~untouched[w]!;
+          changed[w] = present;
           removed[w] = present & ~notRemoved[w]!;
           smaller[w] = present & ~notSmaller[w]!;
         }

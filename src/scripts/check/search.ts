@@ -1,6 +1,8 @@
 /** Ranks products for a search: exact, prefix, word start, contains. Names first, then other names, then the vendor. Pure. */
 import type { ModelProduct } from "../../../lib/model.ts";
 
+const byName = new Intl.Collator("en");
+
 export const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 
 const wordStart = (text: string, q: string) => {
@@ -30,6 +32,6 @@ export function search(products: ModelProduct[], query: string): number[] {
   });
   const uncovered = (i: number) => Number(products[i]!.status !== "covered");
   return found
-    .sort(([a, i], [b, j]) => a - b || uncovered(i) - uncovered(j) || products[i]!.name.localeCompare(products[j]!.name, "en"))
+    .sort(([a, i], [b, j]) => a - b || uncovered(i) - uncovered(j) || byName.compare(products[i]!.name, products[j]!.name))
     .map(([, i]) => i);
 }
