@@ -1,0 +1,230 @@
+[
+  {
+    "id": "email-files-and-office-suites",
+    "name": "Email, files and office suites",
+    "group": "Everyday work",
+    "compromised": "The main administrator of the organization. Personal accounts: the owner"
+  },
+  {
+    "id": "chat-and-meetings",
+    "name": "Chat and meetings",
+    "group": "Everyday work",
+    "compromised": "The owner of the workspace or server"
+  },
+  {
+    "id": "business-phone-systems",
+    "name": "Business phone systems",
+    "group": "Everyday work",
+    "compromised": "The main administrator"
+  },
+  {
+    "id": "documents-design-and-forms",
+    "name": "Documents, design and forms",
+    "group": "Everyday work",
+    "compromised": "The owner of the team or account"
+  },
+  {
+    "id": "issue-project-and-time-tracking",
+    "name": "Issue, project and time tracking",
+    "group": "Everyday work",
+    "compromised": "The administrator of the site or workspace"
+  },
+  {
+    "id": "automation-and-apps-without-code",
+    "name": "Automation and apps without code",
+    "group": "Everyday work",
+    "compromised": "The owner of the account, with every connection stored in it"
+  },
+  {
+    "id": "passwords-and-secrets",
+    "name": "Passwords and secrets",
+    "group": "Everyday work",
+    "compromised": "The owner or main administrator, with the vault open"
+  },
+  {
+    "id": "web-browsers",
+    "name": "Web browsers",
+    "group": "Everyday work",
+    "compromised": "The person's own profile, signed in. Managed browsers: the administrator"
+  },
+  {
+    "id": "payments-and-accounting",
+    "name": "Payments and accounting",
+    "group": "Money and staff",
+    "compromised": "The account owner or main administrator"
+  },
+  {
+    "id": "business-banking-cards-and-expenses",
+    "name": "Business banking, cards and expenses",
+    "group": "Money and staff",
+    "compromised": "The account owner or main administrator"
+  },
+  {
+    "id": "staff-payroll-and-hiring",
+    "name": "Staff, payroll and hiring",
+    "group": "Money and staff",
+    "compromised": "The main administrator, who sees all staff"
+  },
+  {
+    "id": "company-wide-business-suites",
+    "name": "Company-wide business suites",
+    "group": "Money and staff",
+    "compromised": "The system administrator"
+  },
+  {
+    "id": "customer-support-and-sales",
+    "name": "Customer support and sales",
+    "group": "Customers and advertising",
+    "compromised": "The administrator of the account"
+  },
+  {
+    "id": "email-and-message-sending",
+    "name": "Email and message sending",
+    "group": "Customers and advertising",
+    "compromised": "The account owner"
+  },
+  {
+    "id": "social-media-and-advertising-accounts",
+    "name": "Social media and advertising accounts",
+    "group": "Customers and advertising",
+    "compromised": "The person with full control of the page, channel or ad account"
+  },
+  {
+    "id": "analytics-search-ranking-and-feature-flags",
+    "name": "Analytics, search ranking and feature flags",
+    "group": "Customers and advertising",
+    "compromised": "The administrator of the account or project"
+  },
+  {
+    "id": "websites-content-systems-and-shops",
+    "name": "Websites, content systems and shops",
+    "group": "Websites, shops and trades",
+    "compromised": "The site or shop owner, or the administrator of the installation"
+  },
+  {
+    "id": "domains-certificates-dns-and-cdn",
+    "name": "Domains, certificates, DNS and CDN",
+    "group": "Websites, shops and trades",
+    "compromised": "The account holder"
+  },
+  {
+    "id": "marketplaces-delivery-and-shipping",
+    "name": "Marketplaces, delivery and shipping",
+    "group": "Websites, shops and trades",
+    "compromised": "The main account holder"
+  },
+  {
+    "id": "tills-bookings-and-local-services",
+    "name": "Tills, bookings and local services",
+    "group": "Websites, shops and trades",
+    "compromised": "The owner of the business account"
+  },
+  {
+    "id": "software-for-one-line-of-work",
+    "name": "Software for one line of work",
+    "group": "Websites, shops and trades",
+    "compromised": "The administrator of the organization"
+  },
+  {
+    "id": "courses-and-schools",
+    "name": "Courses and schools",
+    "group": "Websites, shops and trades",
+    "compromised": "The administrator of the site or school"
+  },
+  {
+    "id": "sign-in-and-identity",
+    "name": "Sign-in and identity",
+    "group": "Computers, networks and security",
+    "compromised": "The highest administrator of the directory"
+  },
+  {
+    "id": "device-management-and-protection",
+    "name": "Device management and protection",
+    "group": "Computers, networks and security",
+    "compromised": "The administrator who controls all devices"
+  },
+  {
+    "id": "remote-access-networks-and-vpn",
+    "name": "Remote access, networks and VPN",
+    "group": "Computers, networks and security",
+    "compromised": "The administrator of the network or account"
+  },
+  {
+    "id": "security-testing-training-and-compliance",
+    "name": "Security testing, training and compliance",
+    "group": "Computers, networks and security",
+    "compromised": "The administrator of the account"
+  },
+  {
+    "id": "clouds",
+    "name": "Clouds",
+    "group": "Building software",
+    "compromised": "The login the account was opened with, or the owner of the organization or subscription"
+  },
+  {
+    "id": "hosting",
+    "name": "Hosting",
+    "group": "Building software",
+    "compromised": "The account or team owner"
+  },
+  {
+    "id": "source-control-builds-and-deployment",
+    "name": "Source control, builds and deployment",
+    "group": "Building software",
+    "compromised": "The owner of the organization, or the administrator of the server"
+  },
+  {
+    "id": "code-editors-and-developer-tools",
+    "name": "Code editors and developer tools",
+    "group": "Building software",
+    "compromised": "The person using it, on their computer, with what the tool may do there"
+  },
+  {
+    "id": "package-registries",
+    "name": "Package registries",
+    "group": "Building software",
+    "compromised": "The owner of the published packages"
+  },
+  {
+    "id": "containers-and-virtual-machines",
+    "name": "Containers and virtual machines",
+    "group": "Building software",
+    "compromised": "The administrator of the cluster, host or account"
+  },
+  {
+    "id": "databases-and-search",
+    "name": "Databases and search",
+    "group": "Building software",
+    "compromised": "The administrator of the account, or the highest user of a self-run server"
+  },
+  {
+    "id": "data-platforms",
+    "name": "Data platforms",
+    "group": "Building software",
+    "compromised": "The account administrator"
+  },
+  {
+    "id": "monitoring-and-on-call",
+    "name": "Monitoring and on-call",
+    "group": "Building software",
+    "compromised": "The administrator of the account or server"
+  },
+  {
+    "id": "mobile-apps-and-app-stores",
+    "name": "Mobile apps and app stores",
+    "group": "Building software",
+    "compromised": "The account holder"
+  },
+  {
+    "id": "ai-models-and-ai-services",
+    "name": "AI models and AI services",
+    "group": "Artificial intelligence (AI)",
+    "compromised": "The owner of the organization or account"
+  },
+  {
+    "id": "ai-coding-tools-and-agents",
+    "name": "AI coding tools and agents",
+    "group": "Artificial intelligence (AI)",
+    "compromised": "The person using it, on their computer, with what the tool may do there. Team plans: the team's administrator"
+  }
+]
