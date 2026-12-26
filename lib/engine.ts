@@ -255,6 +255,7 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
       const open: number[] = [];
       const work: number[] = [];
       const bits = new Int32Array(W);
+      const merged = new Int32Array(T + links.length).fill(-1); // for a group, the last group it was added to
       const row = (node: number) => (node < T ? has : act);
       const at = (node: number) => (node < T ? node : node - T) * W;
       const before = (node: number) => (node < T ? givers[node]! : links[node - T]!.needs);
@@ -296,7 +297,11 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
             if (m < T && rootList[m]! >= 0 && !effect.own(m).removed) bits[rootList[m]! >>> 5]! |= 1 << (rootList[m]! & 31);
             for (let i = 0; i < before(m).length; i++) {
               const other = from(m, i);
-              if (other < 0 || groupOf[other] === groups) continue;
+              if (other < 0) continue;
+              // All members of a group have the same row, so one of them is enough.
+              const group = groupOf[other]!;
+              if (group === groups || merged[group] === groups) continue;
+              merged[group] = groups;
               const source = row(other);
               const offset = at(other);
               for (let w = 0; w < W; w++) bits[w] = bits[w]! | source[offset + w]!;
@@ -357,19 +362,25 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
   const bit = (bits: Int32Array, row: number, list: number) => (bits[row * W + (list >>> 5)]! & (1 << (list & 31))) !== 0;
 
   function count(bits: Int32Array, keep?: Int32Array) {
-    const totals = new Array<number>(lists.length).fill(0);
+    // Adds 32 lists at a time: digit k of each list's total is a bit in digits[w * D + k].
+    const D = 33 - Math.clz32(active.length);
+    const digits = new Int32Array(W * D);
     for (const t of active) {
       for (let w = 0; w < W; w++) {
-        let word = bits[t * W + w]!;
-        if (keep) word &= ~keep[t * W + w]!;
-        while (word) {
-          const low = word & -word;
-          totals[w * 32 + 31 - Math.clz32(low)]!++;
-          word ^= low;
+        let carry = bits[t * W + w]!;
+        if (keep) carry &= ~keep[t * W + w]!;
+        for (let at = w * D; carry; at++) {
+          const old = digits[at]!;
+          digits[at] = old ^ carry;
+          carry &= old;
         }
       }
     }
-    return totals;
+    return lists.map((_, i) => {
+      let total = 0;
+      for (let k = 0; k < D; k++) total |= ((digits[(i >>> 5) * D + k]! >>> (i & 31)) & 1) << k;
+      return total;
+    });
   }
   const totalBefore = count(before.has);
   const totalAfter = count(after.has);

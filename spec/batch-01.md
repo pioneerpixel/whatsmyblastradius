@@ -15,7 +15,7 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | | key | `key-classic-token` W, if-made: every repository its owner can open |
 | | app | `app-org-data` older: private data through an app a member approved. `app-installed-repos` if-made: an app installed for all repositories. `app-propose-code` if-made: read code, make branches and pull requests. `app-read-code` if-made. `app-workflow-write` older: a hijacked workflow changes code |
 | | staff | `staff-main-branch` code straight into the live branch, `staff-workflow-secrets` passwords and keys stored for workflows |
-| google-workspace | login | `login-account` own mail and files, and "sign in with Google". `login-admin` W users, passwords and settings. `login-everyones-data` W everybody's calendars and data |
+| google-workspace | login | `login-account` own mail and files, and "sign in with Google". `login-admin` W users, passwords and settings |
 | | app | `app-user-data` the data of a person who allowed an app. `app-domain-wide` W, if-made: everybody's data through one program |
 | | staff | `staff-account` a coworker's mail, files and sign-in elsewhere. `staff-shared-files` files shared outside |
 | aws | login | `login-everything` W every service and file. `login-root-only` W closing the account, changing its root login. `login-assigned` if-made: what the company sign-in opens |
@@ -45,7 +45,7 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 - **github**: `restrict-classic-tokens` (`key-classic-token` → smaller: personal repositories stay). `approve-oauth-apps` (`app-org-data` → smaller). `selected-repositories` (`app-installed-repos`, `app-propose-code`, `app-read-code` → smaller).
   `read-only-workflow-token` (`app-workflow-write` → smaller: a workflow file can ask for more). `environment-reviewers` (`staff-workflow-secrets` → smaller: only secrets of that environment; private repositories need Enterprise).
   `main-branch-rules` (`staff-main-branch` → smaller; private repositories need a paid plan). `require-2fa` (entry). `token-lifetime` (time)
-- **google-workspace**: `separate-admin-account` (`login-admin`, `login-everyones-data` → removed). `review-apps` (`app-user-data` → smaller, existing). `narrow-domain-wide` (`app-domain-wide` → smaller). `limit-outside-sharing` (`staff-shared-files` → smaller).
+- **google-workspace**: `separate-admin-account` (`login-admin` → removed). `review-apps` (`app-user-data` → smaller, existing). `narrow-domain-wide` (`app-domain-wide` → smaller). `limit-outside-sharing` (`staff-shared-files` → smaller).
   `require-2-step` (entry). `second-approval` (`login-admin` → smaller, if the page supports it). `second-super-admin` (recovery). `cloud-session-length` (time)
 - **aws**: `stop-using-root` (`login-root-only` → removed). `narrow-everyday-rights` (`login-everything` → smaller, only with `stop-using-root`; `login-assigned` → smaller). `no-root-key` (`key-root` → removed). `temporary-credentials` (`key-long-lived` → removed, existing).
   `permissions-boundary` (`staff-admin` → smaller, only if the boundary forbids changing itself). `block-public-access` (`staff-public-files` → smaller). `name-the-outside-system` (`app-role` → smaller). `root-mfa` (entry)
@@ -106,3 +106,4 @@ The pages didn't support everything above. [GAPS.md](../GAPS.md) says why items 
 - cursor: `app-send-out` is "if-made", because only cloud agents do it.
 - digitalocean: `staff-full` is "if-made", because no page says which role a new member gets.
 - github: `staff-main-branch` and `staff-workflow-secrets` are "if-made", because new members can only read.
+- google-workspace: `login-everyones-data` (everybody's calendars and data) is out, because no page says that it goes away with the administrator role.

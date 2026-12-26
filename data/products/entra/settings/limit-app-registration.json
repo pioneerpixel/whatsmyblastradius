@@ -5,7 +5,7 @@
     {
       "thing": "staff-register-apps",
       "to": {
-        "smaller": "Coworkers with the Application Developer role or an administrator role can still register apps."
+        "smaller": "Coworkers with the Application Developer role can still register apps."
       }
     }
   ],

@@ -5,7 +5,7 @@
     {
       "thing": "staff-invite",
       "to": {
-        "smaller": "Coworkers with the User Administrator or Guest Inviter role, and Global Administrators, can still invite guests."
+        "smaller": "Coworkers with the User Administrator or Guest Inviter role can still invite guests."
       }
     }
   ],

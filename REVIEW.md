@@ -54,3 +54,5 @@ A third reviewer checked all 13 blockers again. They are fixed. It found one new
 1. Three coworker lines (creating projects at Google Cloud, registering apps and inviting guests at Entra ID) were called out of reach, although the people you name keep the right. They are "smaller" now.
 
 It also found quotes that were missing next to a claim, a setting whose name said more than its source, sentences that sounded like a promise, a ranking that put a weaker change first, and gaps that weren't listed. All of that is corrected or listed in [GAPS.md](GAPS.md).
+
+A second recheck, by a fourth reviewer, went through every line that is called out of reach. One had no source for it: that a separate administrator account ends access to everybody's calendars and data at Google Workspace. Two rounds are our limit, so we took that line out and listed it in [GAPS.md](GAPS.md). It also shortened two sentences about Entra ID to what their quotes say. Nobody has reviewed these last changes again. They only remove claims.

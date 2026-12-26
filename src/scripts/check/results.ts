@@ -289,9 +289,9 @@ export function render({ model, texts, settingIds }: Context, result: Analysis, 
       h(
         "p",
         {},
-        "A second sign-in step (a code or key besides the password) or one company login rarely shortens these lists, but it makes getting in harder. ",
+        "A second sign-in step (a code or key besides the password) rarely shortens these lists, but it makes getting in harder. ",
         entry.length
-          ? `Your products have ${count(entry.length, "setting")} for this:`
+          ? `Your products have ${count(entry.length, "setting")} about signing in:`
           : "None is listed for these products.",
       ),
       entryList,

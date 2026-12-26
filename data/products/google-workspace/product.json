@@ -36,9 +36,6 @@
       "text": "Delete users, reset their passwords and manage every setting of the organization",
       "whole": true,
       "when": "default",
-      "restores": [
-        "login-everyones-data"
-      ],
       "evidence": [
         {
           "supports": [
@@ -68,35 +65,6 @@
           "from": "vendor",
           "source_name": "Google Workspace Help, Prebuilt administrator roles",
           "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
-          "read": "2026-12-26"
-        }
-      ]
-    },
-    {
-      "id": "login-everyones-data",
-      "way": "login",
-      "text": "See everybody's calendars and reach all business and employee data",
-      "whole": true,
-      "when": "default",
-      "evidence": [
-        {
-          "supports": [
-            "reach"
-          ],
-          "quote": "Super admins also have full access to all users' calendars and event details.",
-          "from": "vendor",
-          "source_name": "Google Workspace Help, Prebuilt administrator roles",
-          "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
-          "read": "2026-12-26"
-        },
-        {
-          "supports": [
-            "reach"
-          ],
-          "quote": "It's especially important for super admins to use 2SV because their accounts control access to all business and employee data in the organization.",
-          "from": "vendor",
-          "source_name": "Google Workspace Help, Security best practices for administrator accounts",
-          "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
           "read": "2026-12-26"
         }
       ]
@@ -154,7 +122,7 @@
     {
       "id": "staff-account",
       "way": "staff",
-      "text": "Sign in to other apps with that coworker's Google account, and reach business data that the coworker can open",
+      "text": "Sign in to other apps with that coworker's Google account, and reach business data they can open",
       "when": "default",
       "evidence": [
         {

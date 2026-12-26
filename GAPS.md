@@ -8,6 +8,7 @@ What the site leaves out or can't say, and why. Products that aren't covered at 
 
 | Product | What | Why |
 | --- | --- | --- |
+| Google Workspace | A line for everybody's calendars and data, which a super administrator can open | No page we found says what an everyday account still sees after it loses the administrator role. Coworkers may share calendars and files with it. The line about managing the organization stays |
 | Google Workspace | A second administrator has to approve changes ("Multi-party approval") | The page doesn't say that switching it off needs a second person too. Without that, an attacker with the login could switch it off first. It also covers only some changes, on some editions |
 | DigitalOcean and GitHub | A setting that limits what App Platform may read on GitHub | No page we opened says how the access is given, so we can't say that choosing repositories limits it |
 | GitHub and Cursor | A file in a repository that adds to the list of commands Cursor runs without asking | The page describes the file, not a connection to GitHub |
