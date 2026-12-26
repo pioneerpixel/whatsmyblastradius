@@ -12,7 +12,8 @@ What the site leaves out or can't say, and why. Products that aren't covered at 
 | DigitalOcean and GitHub | A setting that limits what App Platform may read on GitHub | No page we opened says how the access is given, so we can't say that choosing repositories limits it |
 | GitHub and Cursor | A file in a repository that adds to the list of commands Cursor runs without asking | The page describes the file, not a connection to GitHub |
 | Google Workspace and Entra ID | Guests who sign in with Google | The page is about Gmail users, not about company accounts |
-| GitHub, AWS and others | Password reset by email, which would link the mailbox to nearly every other product | No page we opened describes it as a connection. This is the biggest known gap: whoever reads your email can often reset other passwords |
+| Password reset by email, other than for AWS and GitHub | A link from the mailbox to nearly every other product | We only show it where a vendor's page describes it. This is the biggest known gap: whoever reads your email can often reset other passwords |
+| Google Workspace | The same link from an app or a program that may read a mailbox | The pages on resets speak of the person who gets the email. An app that may read all mail could read that one too |
 
 ### Open questions
 

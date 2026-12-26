@@ -225,7 +225,7 @@ function random(seed: number) {
   };
 }
 
-test("after is never larger than before, on random graphs with cycles", () => {
+test("after is never larger than before, and matches a plain version, on random graphs with cycles", () => {
   for (let seed = 1; seed <= 150; seed++) {
     const next = random(seed);
     const pick = <T>(list: T[]) => list[Math.floor(next() * list.length)]!;
@@ -260,7 +260,41 @@ test("after is never larger than before, on random graphs with cycles", () => {
       assert.equal(lines.filter((x) => x.after === "smaller").length, l.smaller, `seed ${seed}`);
       for (const x of lines) assert.equal(x.after === "gone", x.afterPath === null, `seed ${seed}`);
     }
+    const plain = byRepeating(products);
+    for (const l of r.result.lists) {
+      const key = `${b.model.products[l.product]!.id} ${l.way}`;
+      assert.deepEqual([l.before, l.after, l.smaller], plain[key], `seed ${seed}, ${key}`);
+    }
     const total = r.result.lists.reduce((n, l) => n + l.before, 0);
     for (const c of r.result.ranking) assert.ok(c.removed + c.smaller <= total && c.whole <= c.removed + c.smaller, `seed ${seed}`);
   }
 });
+
+/** The reach rule as SPEC.md section 3 says it: one list at a time, repeated until nothing changes. */
+function byRepeating(products: RawData["products"]): Record<string, number[]> {
+  type Item = { id: string; way: string; restores?: string[] };
+  type Limit = { thing: string; to: unknown; with?: string[] };
+  type Files = { product: { things: Item[] }; settings: Record<string, { limits: Limit[] }>; links: Record<string, { needs: string[]; gives: string[]; cuts: { limits: Limit[] }[] }> };
+  const all = Object.entries(products as unknown as Record<string, Files>);
+  const things = all.flatMap(([p, f]) => f.product.things.map((t) => ({ id: `${p}/${t.id}`, list: `${p} ${t.way}`, restores: (t.restores ?? []).map((r) => `${p}/${r}`) })));
+  const links = all.flatMap(([, f]) => Object.values(f.links));
+  const own = new Map<string, Limit[]>();
+  for (const [p, f] of all) for (const s of Object.values(f.settings)) for (const l of s.limits) own.set(`${p}/${l.thing}`, [...(own.get(`${p}/${l.thing}`) ?? []), l]);
+  const reach = (list: string, changed: boolean) => {
+    const state = new Map<string, "full" | "smaller">();
+    const add = (id: string, limits: Limit[]) => {
+      const on = changed ? limits : [];
+      const restored = things.some((t) => t.restores.includes(id) && state.has(t.id));
+      if (on.some((l) => l.to === "removed") && !restored) return;
+      const next = on.some((l) => l.to !== "removed") ? "smaller" : "full";
+      if (state.get(id) !== "full") state.set(id, next);
+    };
+    for (let last = ""; last !== JSON.stringify([...state]); ) {
+      last = JSON.stringify([...state]);
+      for (const t of things) if (t.list === list) add(t.id, own.get(t.id) ?? []);
+      for (const l of links) if (l.needs.some((n) => state.has(n))) for (const g of l.gives) add(g, l.cuts.flatMap((c) => c.limits.filter((x) => x.thing === g)));
+    }
+    return [...state.values()];
+  };
+  return Object.fromEntries([...new Set(things.map((t) => t.list))].map((list) => [list, [reach(list, false).length, reach(list, true).length, reach(list, true).filter((s) => s === "smaller").length]]));
+}

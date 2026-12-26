@@ -12,7 +12,7 @@
   ],
   "cuts": [],
   "before": "If you connected them, an attacker with your Google login may sign in to DigitalOcean: servers, billing and team.",
-  "after": "They still get in, because requiring secure sign-in accepts a Google login.",
+  "after": "They still get in, because the sign-in rule accepts a Google login.",
   "evidence": [
     {
       "supports": [

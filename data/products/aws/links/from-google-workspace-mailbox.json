@@ -1,0 +1,67 @@
+{
+  "from": "google-workspace",
+  "to": "aws",
+  "type": "email-reset",
+  "needs": [
+    "google-workspace/login-account"
+  ],
+  "gives": [
+    "aws/login-everything",
+    "aws/login-root-only"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "aws/root-mfa"
+      ],
+      "limits": [
+        {
+          "thing": "aws/login-everything",
+          "to": {
+            "smaller": "Whoever also has your phone, or a passkey saved in your Google account, still gets in."
+          }
+        },
+        {
+          "thing": "aws/login-root-only",
+          "to": {
+            "smaller": "Whoever also has your phone, or a passkey saved in your Google account, still gets in."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by using this mailbox for your AWS root user, an attacker who reads it can set a new root password and sign in.",
+  "after": "A new password isn't enough with a second sign-in step. The mailbox and your phone together still are.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If you forget your root user password, you can reset the password from the AWS Management Console.",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Reset a lost or forgotten root user password",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reset-root-password.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Check the email that is associated with your AWS account for a message from Amazon Web Services.",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Reset a lost or forgotten root user password",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reset-root-password.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If your MFA device is lost, stolen, or not working, you can still sign in as the root user by verifying your identity using that email and phone number.",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
+    }
+  ]
+}

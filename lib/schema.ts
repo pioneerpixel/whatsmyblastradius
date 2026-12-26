@@ -76,7 +76,7 @@ export const settingSchema = z.strictObject({
 export const linkSchema = z.strictObject({
   from: z.union([localId, z.array(localId).min(1)]),
   to: localId,
-  type: z.enum(["oauth-app", "token", "sso", "workload-identity", "webhook", "same-account"]),
+  type: z.enum(["oauth-app", "token", "sso", "workload-identity", "webhook", "same-account", "email-reset"]),
   needs: z.array(fullId),
   gives: z.array(fullId),
   cuts: z.array(

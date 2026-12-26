@@ -78,6 +78,8 @@ The IDs are fixed. Data agents drop an item that no source supports, and say so.
 | google-workspace to google-cloud, same accounts | `google-workspace/login-admin` | `google-cloud/login-grant`, `google-cloud/login-projects` | `google-workspace/separate-admin-account` → removed |
 | google-cloud to google-workspace, domain-wide delegation | `google-cloud/login-projects`, `google-cloud/app-default-editor` | `google-workspace/app-domain-wide` | `google-workspace/narrow-domain-wide` → smaller |
 | google-workspace to github, sign in with Google | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → removed |
+| google-workspace to github, password reset by email | `google-workspace/login-account` | all `github/login-` things | `github/require-2fa` → removed |
+| google-workspace to aws, password reset by email | `google-workspace/login-account` | `aws/login-everything`, `aws/login-root-only` | `aws/root-mfa` → smaller: the mailbox and the phone together still open it |
 | google-workspace to digitalocean, sign in with Google | `google-workspace/login-account` | all `digitalocean/login-` things | none: secure sign-in accepts Google |
 | google-workspace to aws, company sign-in | `google-workspace/login-account` | `aws/login-assigned` | `aws/narrow-everyday-rights` → smaller |
 | google-workspace and entra to cursor, company sign-in | `google-workspace/login-account`, `entra/login-directory` | all `cursor/login-` things | none |

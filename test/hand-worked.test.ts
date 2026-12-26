@@ -63,7 +63,7 @@ test("3. Google Workspace and GitHub: the second sign-in step cuts the link", ()
 });
 
 test("4. Google Workspace, GitHub and AWS: a chain, and a direct link", () => {
-  has(run(["google-workspace", "github", "aws"]).counts, { "google-workspace login": [8, 2, 1], "github login": [4, 4, 1], "aws login": [3, 2, 2] });
+  has(run(["google-workspace", "github", "aws"]).counts, { "google-workspace login": [10, 4, 3], "github login": [4, 4, 1], "aws login": [3, 2, 2] });
 });
 
 test("5. Google Workspace and Google Cloud: links in both directions", () => {
@@ -121,7 +121,7 @@ test("9. Google Workspace, GitHub, DigitalOcean and Cursor: what no setting cuts
 test("10. All of batch 1", () => {
   const batch = ["google-workspace", "entra", "aws", "digitalocean", "google-cloud", "azure", "github", "cursor"];
   has(run(batch).counts, {
-    "google-workspace login": [21, 12, 5],
+    "google-workspace login": [23, 14, 7],
     "entra login": [10, 0, 0],
     "cursor app": [9, 9, 9],
     "github login": [11, 11, 4],

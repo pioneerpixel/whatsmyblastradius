@@ -84,6 +84,8 @@ interface Effect {
 const NONE: Effect = { removed: false, smaller: false };
 
 export function analyze(model: Model, selection: Iterable<number>): Analysis {
+  let ranked: Change[] | undefined; // only worked out when read, so that the lists can be shown first
+
   const { things, settings, links, products } = model;
   const chosen = [...new Set(selection)].sort((a, b) => a - b);
   const isChosen = new Uint8Array(products.length);
@@ -176,9 +178,9 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
   /** The reach rule, for all lists at once. */
   function solve(on: Uint8Array) {
     const effect = effects(on);
-    const has = new Uint32Array(things.length * W);
-    const full = new Uint32Array(things.length * W);
-    const act = new Uint32Array(links.length * W); // lists in which a link is used
+    const has = new Int32Array(things.length * W);
+    const full = new Int32Array(things.length * W);
+    const act = new Int32Array(links.length * W); // lists in which a link is used
     // Links whose needs have grown. Queuing links, not things, delivers each once per wave.
     const queue: number[] = [];
     const queued = new Uint8Array(links.length);
@@ -197,7 +199,7 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
     }
 
     /** Adds one source of thing t: the lists in `from` at `offset`. */
-    function deliver(t: number, from: Uint32Array, offset: number, e: Effect) {
+    function deliver(t: number, from: Int32Array, offset: number, e: Effect) {
       const row = t * W;
       let changed = 0;
       if (!e.removed && !e.smaller) {
@@ -233,12 +235,97 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
       const list = rootList[t]!;
       const w = list >>> 5;
       // Kept in a local row: a delivery can lead to another one.
-      const row = new Uint32Array(W);
+      const row = new Int32Array(W);
       row[w] = 1 << (list & 31);
       deliver(t, row, 0, effect.own(t));
     }
 
-    for (const t of active) deliverRoot(t);
+    /**
+     * Everything that is reached without the removals, in one pass: things and links that lead to
+     * each other form a group and are in the same lists, and a group comes after all groups that
+     * lead to it (Tarjan's algorithm on the reversed graph, without recursion).
+     */
+    function closure() {
+      const T = things.length;
+      const index = new Int32Array(T + links.length);
+      const low = new Int32Array(T + links.length);
+      const groupOf = new Int32Array(T + links.length).fill(-1);
+      const next = new Int32Array(T + links.length);
+      const open: number[] = [];
+      const work: number[] = [];
+      const bits = new Int32Array(W);
+      const row = (node: number) => (node < T ? has : act);
+      const at = (node: number) => (node < T ? node : node - T) * W;
+      const before = (node: number) => (node < T ? givers[node]! : links[node - T]!.needs);
+      /** The node before `node` at position i, or -1 if the link between them is removed. */
+      const from = (node: number, i: number) => {
+        if (node >= T) return links[node - T]!.needs[i]!;
+        const l = givers[node]![i]!;
+        return effect.through(l, node).removed ? -1 : T + l;
+      };
+      let count = 0;
+      let groups = 0;
+      const visit = (start: number) => {
+        work.push(start);
+        while (work.length) {
+          const node = work.at(-1)!;
+          if (!index[node]) {
+            index[node] = low[node] = ++count;
+            open.push(node);
+          }
+          let deeper = false;
+          for (const n = before(node).length; next[node]! < n; ) {
+            const other = from(node, next[node]!);
+            if (other >= 0 && !index[other]) {
+              work.push(other);
+              deeper = true;
+              break;
+            }
+            if (other >= 0 && groupOf[other]! < 0) low[node] = Math.min(low[node]!, low[other]!);
+            next[node]!++;
+          }
+          if (deeper) continue;
+          work.pop();
+          if (low[node] !== index[node]) continue;
+          // A finished group: its members are at the end of `open`.
+          const members = open.splice(open.lastIndexOf(node));
+          for (const m of members) groupOf[m] = groups;
+          bits.fill(0);
+          for (const m of members) {
+            if (m < T && rootList[m]! >= 0 && !effect.own(m).removed) bits[rootList[m]! >>> 5]! |= 1 << (rootList[m]! & 31);
+            for (let i = 0; i < before(m).length; i++) {
+              const other = from(m, i);
+              if (other < 0 || groupOf[other] === groups) continue;
+              const source = row(other);
+              const offset = at(other);
+              for (let w = 0; w < W; w++) bits[w] = bits[w]! | source[offset + w]!;
+            }
+          }
+          for (const m of members) row(m).set(bits, at(m));
+          groups++;
+        }
+      };
+      for (const t of active) if (!index[t]) visit(t);
+      for (const l of gates) if (!index[T + l]) visit(T + l);
+
+      for (const t of active) {
+        const own = effect.own(t);
+        if (!own.removed && !own.smaller) full[t * W + (rootList[t]! >>> 5)]! |= 1 << (rootList[t]! & 31);
+        for (const l of givers[t]!) {
+          const e = effect.through(l, t);
+          if (e.removed || e.smaller) continue;
+          for (let w = 0; w < W; w++) full[t * W + w] = full[t * W + w]! | act[l * W + w]!;
+        }
+      }
+    }
+
+    closure();
+    // Only removals that something else may undo are left. They can start new deliveries.
+    for (const t of active) {
+      if (!restorers[t]!.length) continue;
+      if (effect.own(t).removed) deliverRoot(t);
+      for (const l of givers[t]!) if (effect.through(l, t).removed) deliver(t, act, l * W, effect.through(l, t));
+    }
     for (let head = 0; head < queue.length; head++) {
       const l = queue[head]!;
       queued[l] = 0;
@@ -266,9 +353,9 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
   let freeSolved: ReturnType<typeof solve> | undefined; // only the paid mark needs it
   const free = () => (freeSolved ??= solve(onOf((s) => settings[s]!.plan === "none")));
 
-  const bit = (bits: Uint32Array, row: number, list: number) => (bits[row * W + (list >>> 5)]! & (1 << (list & 31))) !== 0;
+  const bit = (bits: Int32Array, row: number, list: number) => (bits[row * W + (list >>> 5)]! & (1 << (list & 31))) !== 0;
 
-  function count(bits: Uint32Array, keep?: Uint32Array) {
+  function count(bits: Int32Array, keep?: Int32Array) {
     const totals = new Array<number>(lists.length).fill(0);
     for (const t of active) {
       for (let w = 0; w < W; w++) {
@@ -329,15 +416,15 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
 
     const out: Change[] = [];
     const on = new Uint8Array(settings.length);
-    const root = new Uint32Array(W);
-    const notChanged = new Uint32Array(W);
-    const notRemoved = new Uint32Array(W);
-    const notSmaller = new Uint32Array(W);
-    const noBlock = new Uint32Array(W);
-    type Row = { changed: Uint32Array; removed: Uint32Array; smaller: Uint32Array };
+    const root = new Int32Array(W);
+    const notChanged = new Int32Array(W);
+    const notRemoved = new Int32Array(W);
+    const notSmaller = new Int32Array(W);
+    const noBlock = new Int32Array(W);
+    type Row = { changed: Int32Array; removed: Int32Array; smaller: Int32Array };
     const shared: Row[] = [];
     // Defined outside the loop, which runs thousands of times.
-    const source = (bits: Uint32Array, offset: number, e: Effect) => {
+    const source = (bits: Int32Array, offset: number, e: Effect) => {
       const changed = e.removed || e.smaller;
       for (let w = 0; w < W; w++) {
         const x = bits[offset + w]!;
@@ -376,7 +463,7 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
 
       // For each touched thing, the lists in which every source of it is changed.
       const rows = [...touched].map((t, i) => {
-        const { changed, removed, smaller } = (pool[i] ??= { changed: new Uint32Array(W), removed: new Uint32Array(W), smaller: new Uint32Array(W) });
+        const { changed, removed, smaller } = (pool[i] ??= { changed: new Int32Array(W), removed: new Int32Array(W), smaller: new Int32Array(W) });
         notChanged.fill(0);
         notRemoved.fill(0);
         notSmaller.fill(0);
@@ -396,7 +483,7 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
 
       // A removal doesn't count where something that restores the thing isn't removed.
       const byThing = new Map(rows.map((r) => [r.t, r]));
-      const blocked = rows.map((r) => (restorers[r.t]!.length ? new Uint32Array(W) : noBlock));
+      const blocked = rows.map((r) => (restorers[r.t]!.length ? new Int32Array(W) : noBlock));
       let again = rows.some((r) => restorers[r.t]!.length);
       while (again) {
         again = false;
@@ -405,7 +492,7 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
             const other = byThing.get(r);
             for (let w = 0; w < W; w++) {
               const gone = other ? other.removed[w]! & ~blocked[rows.indexOf(other)]![w]! : 0;
-              const next = (blocked[i]![w]! | (before.has[r * W + w]! & ~gone)) >>> 0;
+              const next = (blocked[i]![w]! | (before.has[r * W + w]! & ~gone));
               if (next !== blocked[i]![w]) {
                 blocked[i]![w] = next;
                 again = true;
@@ -559,7 +646,9 @@ export function analyze(model: Model, selection: Iterable<number>): Analysis {
     lists: summaries,
     unlinkedPairs: (covered.length * (covered.length - 1)) / 2 - linked.size,
     standalone,
-    ranking: ranking(),
+    get ranking() {
+      return (ranked ??= ranking());
+    },
     details,
   };
 }
