@@ -57,8 +57,10 @@ const staysOf = (ref: SmallerRef) => ("setting" in ref ? texts.settings[ref.sett
 const at = (s: string) => ids.settings.indexOf(`${id}/${s}`);
 const together = (i: number) => [...new Set(model.settings[i]!.limits.flatMap((l) => l.with))].map((x) => ids.settings[x]!).map(warned);
 
-const title = `${name}: what an attacker could reach`;
-const description = `If ${name} is compromised: what is within reach, which settings shrink it, and the source's exact words.`;
+// Titles stay within 60 characters: a long name loses what it adds in brackets.
+const full = `${name}: what an attacker could reach`;
+const title = full.length <= 60 ? full : `${name.replace(/\s*\(.*\)$/, "")}: what an attacker could reach`;
+const description = `If ${name} is compromised: what is within reach, which settings shrink it, and links to the vendor's pages.`;
 const path = `/products/${id}`;
 const url = new URL(path, Astro.site).href;
 const modified = readDate(id);

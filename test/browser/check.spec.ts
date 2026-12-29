@@ -142,7 +142,7 @@ test("the first five for a real stack, and the line that protects the sign-in", 
   await expect(signIn).toHaveCount(steps[0]!.kind === "sign-in" ? steps[0]!.settings.length : 0);
   await signIn.first().locator("summary").click();
   await expect(signIn.first()).toContainText("How to check it");
-  await expect(signIn.first().getByRole("link", { name: /^Sources/ })).toBeVisible();
+  await expect(signIn.first().getByRole("link", { name: /^Sources for: / })).toBeVisible();
   // What was opened stays open when the picks change.
   await tile(page, "Cursor").check();
   await expect(page.locator("#output .every h3")).toHaveCount(4);
@@ -280,7 +280,7 @@ test("back and forward keep the picks", async ({ page }) => {
   await ready(page);
   await page.locator("#output .every summary").first().click();
   await page.locator("#output .every .rows summary").first().click();
-  await page.getByRole("link", { name: /^Sources/ }).first().click();
+  await page.getByRole("link", { name: /^Sources for: / }).first().click();
   await expect(page.locator("h1")).toHaveText(/^If GitHub .*is compromised$/);
   // The setting it names is open.
   await expect(page.locator("#settings details[open]")).toHaveCount(1);
@@ -304,7 +304,7 @@ test("every setting linked from the results exists on the product page", async (
   await page.goto(stack(...covered.map((p) => p.id)));
   await ready(page);
   await openEverything(page);
-  const hrefs = await page.getByRole("link", { name: /^Sources/ }).evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
+  const hrefs = await page.getByRole("link", { name: /^Sources for: / }).evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
   expect(new Set(hrefs).size).toBe(data.products.reduce((n, p) => n + p.settings.length, 0));
   const pages = new Map<string, string>();
   for (const href of new Set(hrefs)) {

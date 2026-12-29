@@ -14,7 +14,14 @@ export async function ready(page: Page) {
   await expect(page.locator("#loading")).toBeHidden({ timeout: 20_000 });
 }
 
-export const tile = (page: Page, name: string) => page.locator("#tiles").getByRole("checkbox", { name: new RegExp(`^${name}`) });
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** A tile by its product name, not the tile of a longer name ("GitHub", not "GitHub Copilot"). */
+export const tile = (page: Page, name: string) => {
+  // Other products whose name goes on with a word, not with an addition in brackets.
+  const longer = covered.map((p) => p.name).filter((n) => n.startsWith(`${name} `) && !n.startsWith(`${name} (`));
+  const notLonger = longer.map((n) => `(?!${escape(n.slice(name.length))})`).join("");
+  return page.locator("#tiles").getByRole("checkbox", { name: new RegExp(`^${escape(name)}${notLonger}`) });
+};
 
 export async function pick(page: Page, name: string) {
   await page.locator("#search").fill(name);
