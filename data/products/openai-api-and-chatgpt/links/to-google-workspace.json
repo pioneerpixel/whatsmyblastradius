@@ -1,0 +1,60 @@
+{
+  "from": "openai-api-and-chatgpt",
+  "to": "google-workspace",
+  "type": "oauth-app",
+  "needs": [
+    "openai-api-and-chatgpt/login-account"
+  ],
+  "gives": [
+    "google-workspace/app-user-data"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "google-workspace/review-apps"
+      ],
+      "limits": [
+        {
+          "thing": "google-workspace/app-user-data",
+          "to": {
+            "smaller": "Only an app your administrator trusts or allows still reaches your data."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your ChatGPT login may reach, through the app, the Google files your account lets it reach.",
+  "after": "An app your administrator allows still reaches the data you let it reach.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Connected apps use the permissions of the authorized account, which can be an individual, shared, or agent-owned account.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, ChatGPT cloud security",
+      "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Install the Google Drive plugin to work across Drive, Docs, Sheets, and Slides.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Plugins",
+      "url": "https://learn.chatgpt.com/docs/plugins",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "limit"
+      ],
+      "where": "Restrict or unrestrict Google services",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Control which apps access Google Workspace data",
+      "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data"
+    }
+  ]
+}

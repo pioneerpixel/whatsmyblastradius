@@ -1,0 +1,135 @@
+{
+  "name": "Make people sign in to Google Cloud again sooner",
+  "effect": "time",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Require a new sign-in after a few hours, at least for project owners and billing administrators.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An administrator with the Security Settings privilege",
+  "existing": "It covers the console, the Cloud SDK and apps that need Google Cloud access, but not the Google Cloud mobile app.",
+  "could_break": "Some apps don't handle signing in again well and might crash.",
+  "lockout": "Scripts that run with a person's login can stop. With a security key required, users without one can't use the console or gcloud.",
+  "way_back": "Before: test with a small group and exempt trusted apps that can't sign in again. After: restore the inherited value.",
+  "check": "Open Security, Access and data control, Google Cloud session control.",
+  "evidence": [
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "You can control how long users can access the Google Cloud console, the Cloud SDK (Cloud CLI), and any third-party or internal apps that require user authorization for Google Cloud scopes before they have to sign in again.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The minimum frequency allowed is 1 hour, and the maximum is 24 hours.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "If you require a security key to sign in, users without one can't use the Google Cloud console or Cloud SDK until they set one up.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Some apps don't handle reauthentication well and might crash.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Requires having the Security Settings administrator privilege.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "When you set the session length, it applies to all Google and third-party apps that require Google Cloud scopes.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "If you set up a session length for users, it doesn't apply to the Google Cloud mobile app.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "Some apps don't handle reauthentication well and might crash.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "To later restore the inherited value, click Inherit.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Before rolling out the policy broadly, test how it works for each app with a small group of users.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Set the reauthentication (session length) policy",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Set session length for Google Cloud services",
+      "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-cloud-services",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back"
+  ]
+}

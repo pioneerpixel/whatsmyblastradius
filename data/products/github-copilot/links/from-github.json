@@ -1,0 +1,46 @@
+{
+  "from": "github",
+  "to": "github-copilot",
+  "type": "same-account",
+  "needs": [
+    "github/login-account"
+  ],
+  "gives": [
+    "github-copilot/login-agent"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your GitHub login can hand tasks to Copilot's cloud agent in repositories you can write to.",
+  "after": "This stays as long as your GitHub account has a paid Copilot plan with the cloud agent on.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "In the upper-right corner of any page on GitHub, click your profile picture, then click Copilot settings.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing GitHub Copilot policies as an individual subscriber",
+      "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Copilot cloud agent is available for all paid Copilot plans.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing GitHub Copilot policies as an individual subscriber",
+      "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Only users with write access to the repository can trigger Copilot cloud agent to work.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Risks and mitigations for GitHub Copilot cloud agent",
+      "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+      "read": "2026-12-28"
+    }
+  ]
+}

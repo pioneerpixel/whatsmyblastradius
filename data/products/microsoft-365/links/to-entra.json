@@ -1,0 +1,26 @@
+{
+  "from": "microsoft-365",
+  "to": "entra",
+  "type": "same-account",
+  "needs": [
+    "microsoft-365/login-account"
+  ],
+  "gives": [
+    "entra/login-account"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your Microsoft 365 login has your Microsoft Entra work account too.",
+  "after": "It is one login for both, so what that work account opens stays within reach.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "User credentials control access to Microsoft Entra ID accounts, which are central to compromise investigations.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Respond to a compromised email account in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account",
+      "read": "2026-12-26"
+    }
+  ]
+}

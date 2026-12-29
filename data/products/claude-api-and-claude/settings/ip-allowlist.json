@@ -1,0 +1,74 @@
+{
+  "name": "Accept Claude API requests only from your own networks",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-api",
+      "to": {
+        "smaller": "From a listed address the key still works. Some endpoints and cloud platforms aren't covered."
+      }
+    },
+    {
+      "thing": "key-admin",
+      "to": {
+        "smaller": "From a listed address the key still works. Some endpoints and cloud platforms aren't covered."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Turn on the IP allowlist (the list of allowed network addresses), list every server and office network, and keep the admin way back in ticked.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "In beta. Anthropic's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization admin or owner",
+  "existing": "The list applies to covered requests made with keys that already exist.",
+  "could_break": "Servers, build jobs and people on addresses you missed get errors.",
+  "lockout": "People and programs outside the list are blocked, admins included unless the way back in is ticked.",
+  "way_back": "Before: list every network and tick the admin way back in. After: reconnect from a listed network, ask an admin on one, or ask Anthropic support.",
+  "check": "Open Security in the Claude Console and look at IP allowlist.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "For each covered request, Anthropic compares the request’s public IP address with your list, and denies it if it is not allowed.",
+      "from": "vendor",
+      "source_name": "Claude Docs, IP allowlisting",
+      "url": "https://platform.claude.com/docs/en/manage-claude/ip-allowlist",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Organization admins are also blocked, but you can optionally give admins a way back in to avoid lockout, in which case they can access only the allowlist settings.",
+      "from": "vendor",
+      "source_name": "Claude Docs, IP allowlisting",
+      "url": "https://platform.claude.com/docs/en/manage-claude/ip-allowlist",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "How it works; Turn on the allowlist; Avoid locking yourself out; If you are locked out",
+      "from": "vendor",
+      "source_name": "Claude Docs, IP allowlisting",
+      "url": "https://platform.claude.com/docs/en/manage-claude/ip-allowlist"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

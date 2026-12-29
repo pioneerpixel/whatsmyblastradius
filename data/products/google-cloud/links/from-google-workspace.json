@@ -1,0 +1,73 @@
+{
+  "from": "google-workspace",
+  "to": "google-cloud",
+  "type": "same-account",
+  "needs": [
+    "google-workspace/login-admin"
+  ],
+  "gives": [
+    "google-cloud/login-grant",
+    "google-cloud/login-projects"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "google-workspace/separate-admin-account"
+      ],
+      "limits": [
+        {
+          "thing": "google-cloud/login-grant",
+          "to": "removed"
+        },
+        {
+          "thing": "google-cloud/login-projects",
+          "to": "removed"
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your Workspace super admin login can give itself access to your Google Cloud organization and projects.",
+  "after": "The super admin account can still do this. Your everyday account no longer is one.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "As a super admin, you can grant the Organization Administrator role to the appropriate user best positioned to manage the organization resource and its contents.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Super administrator account best practices",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/super-admin-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "These super administrator accounts should be used carefully because they have a lot of control over your organization resource and all the resources underneath it.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Creating and managing organization resources",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Give super admins a separate account that requires a separate login.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Super administrator account best practices",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/super-admin-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "They'll be able to see the organization resource, but they'll only be able to modify it after the correct permissions are set.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Creating and managing organization resources",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",
+      "read": "2026-12-26"
+    }
+  ]
+}

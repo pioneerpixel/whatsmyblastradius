@@ -1,0 +1,78 @@
+{
+  "name": "Give each Stripe team member the smallest role",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-member",
+      "to": {
+        "smaller": "Stays: what the roles they keep still allow."
+      }
+    }
+  ],
+  "default": "You pick the roles when you invite somebody. A person with several roles gets the permissions of all of them.",
+  "recommended": "Give each person the lowest role that lets them do their job, keep Administrator for few, and remove people who left.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Stripe's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "The account owner or a role that manages the team",
+  "undo": "Roles are assigned by people whose role manages the team, not by every member.",
+  "existing": "Current roles stay until you edit them.",
+  "could_break": "A person can't do a task their new role leaves out.",
+  "lockout": null,
+  "way_back": "A role that manages the team can add the role again.",
+  "check": "Open the Team tab in the Dashboard and read each person's roles.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Grant the lowest permission required by the user to perform their job.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Invite team members",
+      "url": "https://docs.stripe.com/get-started/account/teams",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "default"
+      ],
+      "quote": "If you assign a user multiple roles, they’re assigned all the permissions of each individual role.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, User roles",
+      "url": "https://docs.stripe.com/get-started/account/teams/roles",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "default",
+        "existing",
+        "way_back",
+        "check"
+      ],
+      "where": "Invite team members: Add team members; edit a team member's role",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Invite team members",
+      "url": "https://docs.stripe.com/get-started/account/teams"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "undo",
+        "could_break"
+      ],
+      "where": "User roles: the roles that invite team members and assign roles (Administrator, IAM Administrator)",
+      "from": "vendor",
+      "source_name": "Stripe Docs, User roles",
+      "url": "https://docs.stripe.com/get-started/account/teams/roles"
+    }
+  ],
+  "ours": [
+    "could_break"
+  ]
+}

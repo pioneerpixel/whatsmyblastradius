@@ -1,0 +1,325 @@
+{
+  "name": "Require approval before Global Administrator rights work",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-directory",
+      "to": {
+        "smaller": "Works only for a limited time, after you activate the role and another person approves."
+      }
+    },
+    {
+      "thing": "login-azure",
+      "to": {
+        "smaller": "Needs an approved activation first. Azure access that was turned on earlier stays on."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "In Privileged Identity Management, make the account that holds Global Administrator eligible, not active, and require another person's approval. Name at least two people who can approve. If you use a separate administrator account, do this there.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "paid",
+    "note": "Needs Microsoft Entra ID P2 or Microsoft Entra ID Governance licenses."
+  },
+  "audience": "organizations",
+  "who": "A Privileged Role Administrator or Global Administrator",
+  "undo": "Another person must approve each activation, and nobody can approve their own. This holds only if your login has no other active admin role.",
+  "existing": "Turn off Azure elevated access now. Ending an activation later does not turn it off.",
+  "could_break": "Admin work waits until the request is approved. A request not approved within 24 hours must be sent again.",
+  "lockout": "If no approver can be reached and no other account holds the role, nobody can manage the organization.",
+  "way_back": "Before: pick approvers and keep emergency accounts with the role active. After: sign in with an emergency account.",
+  "check": "Open Privileged Identity Management and read the Global Administrator assignments and role settings.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Microsoft recommends that you use PIM in Microsoft Entra ID.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Best practices for Microsoft Entra roles",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/best-practices.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          37,
+          37
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If the role requires approval to activate, a notification appears in the upper right corner of the user's browser informing them the request is pending approval.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, What is Microsoft Entra Privileged Identity Management?",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-configure.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          141,
+          141
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Approvers aren't able to approve their own role activation requests.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Approve or deny requests for Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-approval-workflow",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-approval-workflow.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          98,
+          98
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When you elevate your access, you are assigned the User Access Administrator role in Azure at root scope (/).",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "limits": [
+        "login-azure"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          35,
+          35
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you're using Privileged Identity Management, deactivating your role assignment does not change the Access management for Azure resources toggle to No.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "limits": [
+        "login-azure"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          66,
+          66
+        ]
+      }
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "If a Microsoft Entra ID P2 or Microsoft Entra ID Governance license expires or trial ends, Privileged Identity Management features will no longer be available in your directory.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Microsoft Entra ID Governance licensing fundamentals",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/licensing-fundamentals.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          118,
+          118
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Avoid this situation by configuring emergency access accounts and configuring specific approvers.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure Microsoft Entra role settings in Privileged Identity Management",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-change-default-settings.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          130,
+          130
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation",
+        "lockout"
+      ],
+      "quote": "We recommend that you select at least two approvers.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure Microsoft Entra role settings in Privileged Identity Management",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-change-default-settings.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          123,
+          123
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "The Microsoft Entra Privileged Identity Management (PIM) service also allows Privileged Role Administrators to make permanent admin role assignments.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "Approvers aren't able to approve their own role activation requests.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Approve or deny requests for Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-approval-workflow",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-approval-workflow.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          98,
+          98
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Active Global Administrators and Privileged Role Administrators are the default approvers when none are selected, but because none are active, no one can approve activation and tenant administration is effectively locked.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          27,
+          27
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "In Microsoft Entra Privileged Identity Management, make the Global Administrator role assignment active permanent rather than eligible for your emergency access accounts.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          65,
+          65
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "Delegated approvers have 24 hours to approve requests.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Approve or deny requests for Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-approval-workflow",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-approval-workflow.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          14,
+          14
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Require approval to activate",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure Microsoft Entra role settings in Privileged Identity Management",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "If you're using Privileged Identity Management, deactivating your role assignment does not change the Access management for Azure resources toggle to No.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          66,
+          66
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

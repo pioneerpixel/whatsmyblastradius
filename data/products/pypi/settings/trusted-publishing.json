@@ -1,0 +1,126 @@
+{
+  "name": "Publish with Trusted Publishing and delete old PyPI tokens",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-token",
+      "to": {
+        "smaller": "Stays: a short-lived token taken from a running workflow, which expires within 15 minutes."
+      }
+    }
+  ],
+  "default": "Off until you add a publisher to a project.",
+  "recommended": "Add a trusted publisher to each project your CI service releases, change the workflow to use it, then delete the API tokens it used.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "PyPI's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "existing": "Tokens made earlier keep working until they are revoked.",
+  "could_break": "Uploads that still use a deleted token fail. Only the CI services PyPI lists can be trusted publishers.",
+  "lockout": "A release can stop if the publisher settings don't match the workflow.",
+  "way_back": "Before: make one release through the publisher. After: make a new API token in your account settings.",
+  "check": "In the project's Publishing page, the publisher appears at the top once added.",
+  "ours": [
+    "existing",
+    "could_break",
+    "lockout",
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "If you are publishing to PyPI from a CI provider that supports Trusted Publishing, we strongly recommend using Trusted Publishing instead of managing API tokens.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Publishing to PyPI",
+      "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Trusted Publishing uses short-lived API tokens that expire no more than 15 minutes after the OIDC flow that authorizes them.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Security model and considerations",
+      "url": "https://docs.pypi.org/trusted-publishers/security-model/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Short-lived API tokens are sensitive material that must be protected from getting stolen or leaked.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Security model and considerations",
+      "url": "https://docs.pypi.org/trusted-publishers/security-model/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "existing"
+      ],
+      "quote": "PyPI's normal API tokens are long-lived, meaning that an attacker who compromises a package's release token can use it until its legitimate user notices and manually revokes it.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Publishing to PyPI with a Trusted Publisher",
+      "url": "https://docs.pypi.org/trusted-publishers/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach",
+        "check"
+      ],
+      "quote": "Once you click \"Add\", your publisher will be registered and will appear at the top of the page:",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Adding a Trusted Publisher to an existing PyPI project",
+      "url": "https://docs.pypi.org/trusted-publishers/adding-a-publisher/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Projects on PyPI can be configured to trust a particular configuration on a particular CI service, making that configuration an OIDC publisher for that project;",
+      "source_name": "PyPI Docs, Publishing to PyPI with a Trusted Publisher",
+      "url": "https://docs.pypi.org/trusted-publishers/",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Adding a Trusted Publisher to an existing PyPI project",
+      "source_name": "PyPI Docs, Adding a Trusted Publisher to an existing PyPI project",
+      "url": "https://docs.pypi.org/trusted-publishers/adding-a-publisher/",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "In your account settings, go to the API tokens section and select \"Add API token\"",
+      "source_name": "PyPI Docs, Publishing to PyPI",
+      "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "The token will be matched against configurations trusted by different projects; if any projects trust the token's configuration, then PyPI will mint a short-lived API token for those projects and return it;",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Publishing to PyPI with a Trusted Publisher",
+      "url": "https://docs.pypi.org/trusted-publishers/",
+      "read": "2026-12-28"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Turn on multi-factor authentication for ChatGPT",
+  "effect": "entry",
+  "limits": [],
+  "default": "Required before Codex cloud if the account has an email and password login, even if you sign in another way. Not required if you only sign in with Google, Microsoft or Apple.",
+  "recommended": "Turn it on where you sign in: at ChatGPT for email and password, at Google, Microsoft or Apple, or at your company sign-in.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each person. A company sign-in administrator for everyone who uses it.",
+  "existing": "The vendor doesn't say",
+  "could_break": "The vendor doesn't say",
+  "lockout": "Where MFA is required, somebody who loses the second step may not get into Codex cloud.",
+  "way_back": "The vendor doesn't say",
+  "check": "The vendor doesn't say",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Enable multi-factor authentication (MFA).",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "If you use a social login provider (Google, Microsoft, Apple), you aren’t required to enable MFA on your ChatGPT account, but you can set it up with your social login provider.",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "Secure your Codex cloud account",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who",
+        "lockout"
+      ],
+      "where": "Secure your Codex cloud account",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-28"
+    }
+  ],
+  "same_as": "openai-api-and-chatgpt/two-factor",
+  "ours": [
+    "lockout"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "from": "google-workspace",
+  "to": "aws",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account",
+    "google-workspace/staff-account"
+  ],
+  "gives": [
+    "aws/login-assigned"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "aws/narrow-everyday-rights"
+      ],
+      "limits": [
+        {
+          "thing": "aws/login-assigned",
+          "to": {
+            "smaller": "What the assigned permission set allows stays within reach."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your Google login, or a coworker's, may get into AWS with the rights assigned to that person.",
+  "after": "They still get the rights assigned to that person. Narrower rights make what they reach smaller.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The steps in this tutorial help guide you through establishing the SAML connection between Google Workspace and AWS.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Setting up SCIM and SAML with Google Workspace and IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "To verify everything is configured correctly, after completing the configuration steps you will sign-in as a Google Workspace user and verify access to AWS resources.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Setting up SCIM and SAML with Google Workspace and IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Permission sets define the level of access that users and groups have to an AWS account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Setting up SCIM and SAML with Google Workspace and IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.html",
+      "read": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "from": "entra",
+  "to": "docker-and-docker-hub",
+  "type": "sso",
+  "needs": [
+    "entra/login-account"
+  ],
+  "gives": [
+    "docker-and-docker-hub/login-account",
+    "docker-and-docker-hub/login-org"
+  ],
+  "cuts": [],
+  "before": "If you connected them with single sign-on, an attacker with your Microsoft Entra login may sign in to Docker as you.",
+  "after": "Company sign-in stays in place, so whoever controls that login still gets in.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Docker supports any SAML 2.0 identity provider, and Microsoft Entra ID (formerly Azure AD) for OpenID Connect (OIDC).",
+      "from": "vendor",
+      "source_name": "Docker Docs, Set up single sign-on",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/single-sign-on/connect.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/single-sign-on/connect.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          27,
+          28
+        ]
+      }
+    }
+  ]
+}

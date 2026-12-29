@@ -1,0 +1,49 @@
+{
+  "name": "Give every API token an end date",
+  "effect": "time",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Choose a short expiration when you make a token, and replace tokens that have none.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "DigitalOcean's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "existing": "You set the date when you make a token. To add one to an older token, make a new token.",
+  "could_break": "Scripts stop when their token expires. The token then disappears from your account.",
+  "lockout": "A deploy with an expired token fails.",
+  "way_back": "Before: note the date. After: make a new token and put it where the old one was.",
+  "check": "The list of personal access tokens shows each token's expiration date.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "After the interval passes, the token can no longer authenticate you to the API and it disappears from your account.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Create a Personal Access Token",
+      "url": "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Create a Personal Access Token: Expiration; Managing Tokens with Custom Scopes",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Create a Personal Access Token",
+      "url": "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "way_back"
+  ]
+}

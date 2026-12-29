@@ -1,0 +1,57 @@
+{
+  "from": "google-workspace",
+  "to": "adobe",
+  "type": "email-reset",
+  "needs": [
+    "google-workspace/login-account"
+  ],
+  "gives": [
+    "adobe/login-account",
+    "adobe/login-admin"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "adobe/two-step"
+      ],
+      "limits": [
+        {
+          "thing": "adobe/login-account",
+          "to": {
+            "smaller": "An attacker who also has your second step still gets in."
+          }
+        },
+        {
+          "thing": "adobe/login-admin",
+          "to": {
+            "smaller": "An attacker who also has your second step still gets in."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by using this mailbox for your Adobe sign-in, an attacker who reads it may set a new Adobe password.",
+  "after": "With two-step verification and a phone number added, a password reset also sends a code to the phone, going by Adobe's page.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "In the Verify your identity window, enter the code sent to your email address.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Reset or change Adobe password",
+      "url": "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you have added a phone number and enabled two-step verification, you'll receive a code on your phone number as well to verify your identity.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Reset or change Adobe password",
+      "url": "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password.html",
+      "read": "2026-12-28"
+    }
+  ]
+}

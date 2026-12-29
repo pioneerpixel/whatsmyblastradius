@@ -1,0 +1,258 @@
+{
+  "id": "discord",
+  "compromised": "The owner of your Discord server, who also has their own messages.",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Read the channels you can see, and edit your own messages",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Allows guild members to view a channel, which includes reading messages in text channels and joining voice channels",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, Permissions",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/topics/permissions.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              53,
+              53
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The fields `content`, `embeds`, `flags` and `components` can be edited by the original message author.",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, Messages Resource",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/resources/message.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/resources/message.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              1220,
+              1220
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-server",
+      "way": "login",
+      "text": "As the server owner, have every permission on the server",
+      "when": "default",
+      "whole": true,
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "if guild.is_owner(member):\n        return ALL",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, Permissions",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/topics/permissions.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              138,
+              139
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-bot-token",
+      "way": "key",
+      "text": "Act as your bot, with the permissions the bot was given on your server",
+      "when": "if-made",
+      "when_note": "Only if you have your own bot and its token is stolen.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Grant the permissions the bot was given when added to a server",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, OAuth2 and Permissions",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/platform/oauth2-and-permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/platform/oauth2-and-permissions.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              18,
+              18
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Your token is used to authorize API requests and carry your app's permissions, so they are *highly* sensitive.",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, Building your first Discord Bot",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/quick-start/getting-started.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/quick-start/getting-started.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              102,
+              102
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-webhook",
+      "way": "key",
+      "text": "Post messages into a channel with a stolen webhook address",
+      "when": "if-made",
+      "when_note": "Only if somebody made a webhook.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "You POST a payload to the URL and the message appears in that channel.",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, Webhooks",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/platform/webhooks.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/platform/webhooks.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              13,
+              13
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-bot",
+      "way": "app",
+      "text": "A bot you added can do what its permissions on your server allow",
+      "when": "if-made",
+      "when_note": "Only if somebody added a bot.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When a bot is added to a server via OAuth2, the server admin grants it a set of permissions.",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, OAuth2 and Permissions",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/platform/oauth2-and-permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/platform/oauth2-and-permissions.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              51,
+              51
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-user-data",
+      "way": "app",
+      "text": "An app a person allowed reads or changes their data, as far as they allowed",
+      "when": "if-made",
+      "when_note": "Only if somebody allowed an app.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Let your app read or write data on behalf of the user as authorized by requested scopes",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, OAuth2 and Permissions",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/platform/oauth2-and-permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/platform/oauth2-and-permissions.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              26,
+              26
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-moderate",
+      "way": "staff",
+      "text": "A moderator's login can remove members and delete other people's messages",
+      "when": "if-made",
+      "when_note": "Only if you gave somebody a role that allows it.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Allows kicking members",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, Permissions",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/topics/permissions.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              44,
+              44
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Allows for deletion of other users messages",
+          "from": "vendor",
+          "source_name": "Discord Developer Docs, Permissions",
+          "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "discord/discord-api-docs",
+            "file": "developers/topics/permissions.mdx",
+            "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+            "lines": [
+              56,
+              56
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

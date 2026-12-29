@@ -1,0 +1,91 @@
+{
+  "from": "microsoft-365",
+  "to": "entra",
+  "type": "same-account",
+  "needs": [
+    "microsoft-365/staff-account"
+  ],
+  "gives": [
+    "entra/staff-account",
+    "entra/staff-directory",
+    "entra/staff-register-apps",
+    "entra/staff-invite"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "entra/limit-app-registration"
+      ],
+      "limits": [
+        {
+          "thing": "entra/staff-register-apps",
+          "to": {
+            "smaller": "Coworkers with the Application Developer role can still register apps."
+          }
+        }
+      ]
+    },
+    {
+      "settings": [
+        "entra/limit-invitations"
+      ],
+      "limits": [
+        {
+          "thing": "entra/staff-invite",
+          "to": {
+            "smaller": "Coworkers with the User Administrator or Guest Inviter role can still invite guests."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with a coworker's Microsoft 365 login has that coworker's Microsoft Entra work account too.",
+  "after": "It is one login for both, so what that work account opens stays within reach.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "User credentials control access to Microsoft Entra ID accounts, which are central to compromise investigations.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Respond to a compromised email account in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Setting this option to No prevents users from creating application registrations.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, What are the default user permissions in Microsoft Entra ID?",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions",
+      "read": "2026-12-28",
+      "limits": [
+        "entra/staff-register-apps"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/users-default-permissions.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          61,
+          61
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "where": "To configure guest invite settings",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure external collaboration settings",
+      "url": "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure",
+      "read": "2026-12-28",
+      "limits": [
+        "entra/staff-invite"
+      ]
+    }
+  ]
+}

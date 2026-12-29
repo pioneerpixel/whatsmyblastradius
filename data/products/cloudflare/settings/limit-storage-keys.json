@@ -1,0 +1,110 @@
+{
+  "name": "Limit each R2 storage key to the buckets it needs",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-storage",
+      "to": {
+        "smaller": "Only the buckets you chose, with the rights you chose."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give each program a key with Object Read only or Object Read and Write, limited to its own buckets. Replace broader keys.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Cloudflare's page names no paid plan for this. R2 itself must be bought."
+  },
+  "audience": "everyone",
+  "who": "Account keys: a Super Administrator or a member with API Token Provisioning. User keys: each user for their own.",
+  "existing": "Old keys stay valid until revoked or expired. Replace broad keys, then revoke them.",
+  "could_break": "A program that needs another bucket, an admin right or the REST API stops. Object keys work only with the S3 API.",
+  "lockout": "A program using a narrower key stops if it needs more.",
+  "way_back": "Before: list the buckets each program uses. After: make a key that includes the missing bucket.",
+  "check": "Open R2 object storage, then Manage next to API Tokens, and look at each key's permissions.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "(Optional) If you select the Object Read and Write or Object Read permissions, you can scope your token to a set of buckets.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, R2 authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/r2/api/tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/r2/api/tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "supports": [
+        "reach",
+        "existing"
+      ],
+      "quote": "These tokens remain valid until manually revoked or until they reach a preset expiration date.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, R2 authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/r2/api/tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/r2/api/tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          29,
+          29
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "In order to create account API tokens, members either require API Token Provisioning capabilities or Super Administrator status.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Account API tokens",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/get-started/account-owned-tokens.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/get-started/account-owned-tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who",
+        "could_break",
+        "lockout",
+        "way_back",
+        "check"
+      ],
+      "where": "To create an API token (steps 1 to 6: Account API token or User API token); Permissions: Considerations",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, R2 authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/r2/api/tokens.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/r2/api/tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    }
+  ],
+  "ours": [
+    "lockout",
+    "way_back",
+    "check"
+  ]
+}

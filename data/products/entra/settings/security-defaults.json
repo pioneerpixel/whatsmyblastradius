@@ -1,0 +1,333 @@
+{
+  "name": "Require a second sign-in step with security defaults",
+  "effect": "entry",
+  "limits": [],
+  "default": "On for new organizations. Older ones might not have it on.",
+  "recommended": "Turn on security defaults if you have no Conditional Access (a paid sign-in rules feature). Then end existing sessions.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Free. Organizations with Entra ID P1 or P2 licenses should use Conditional Access instead."
+  },
+  "audience": "organizations",
+  "who": "At least a Conditional Access Administrator",
+  "existing": "People already signed in are not asked at once. Revoke existing sessions so that everyone registers the second step.",
+  "could_break": "Programs that use old sign-in methods are blocked, and so are devices and tools that sign in with a typed code (device code flow).",
+  "lockout": "Somebody who can't complete the second step can't sign in. If your Exchange Online is from before 2017, the sign-in can go in circles until you turn on modern authentication. If you also switch off sign-in methods in the old settings page, you may lock everybody out.",
+  "way_back": "Before: turn on modern authentication in Exchange Online if it is from before 2017, and check that administrators don't use old sign-in methods. After: an administrator can disable security defaults.",
+  "check": "Open Entra ID > Overview > Properties > Manage security defaults.",
+  "evidence": [
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "While security defaults is enabled on all new tenants by default, there is a 24‑hour grace period before protections are enforced.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "If your tenant was created on or after October 22, 2019, security defaults might be enabled in your tenant.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          42,
+          42
+        ]
+      }
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "Organizations using the free tier of Microsoft Entra ID licensing.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          33,
+          33
+        ]
+      }
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "If you're an organization with Microsoft Entra ID P1 or P2 licenses, security defaults are probably not right for you.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          37,
+          37
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "After this setting is enabled, all users in the organization will need to register for multifactor authentication.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          52,
+          52
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Legacy authentication doesn't support multifactor authentication.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          122,
+          122
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Disabling methods might lead to locking yourself out of your tenant.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          185,
+          185
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Exchange Online tenants created before 2017 have modern authentication disabled by default. In order to avoid the possibility of a login loop while authenticating through these tenants, you must enable modern authentication.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          167,
+          167
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "As part of enabling security defaults, administrators should revoke all existing tokens to require all users to register for multifactor authentication.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          70,
+          70
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "As part of enabling security defaults, administrators should revoke all existing tokens to require all users to register for multifactor authentication.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          70,
+          70
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "To configure security defaults in your directory, you must be assigned at least the Conditional Access Administrator role.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          54,
+          54
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "As part of enabling security defaults, administrators should revoke all existing tokens to require all users to register for multifactor authentication.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          70,
+          70
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Before you enable security defaults, make sure your administrators aren't using older authentication protocols.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          127,
+          127
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "After security defaults are enabled in your tenant, all authentication requests made by an older protocol will be blocked.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          124,
+          124
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "After security defaults are enabled in your tenant, authentication requests that use device code flow are blocked.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/fundamentals/security-defaults.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          137,
+          137
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Enabling security defaults",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Disabling security defaults",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "way_back",
+    "could_break",
+    "check",
+    "lockout"
+  ]
+}

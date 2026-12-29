@@ -1,0 +1,138 @@
+{
+  "name": "Require an approval before a workflow gets deploy secrets",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-workflow-secrets",
+      "to": {
+        "smaller": "Secrets stored outside the protected environment stay within reach."
+      }
+    }
+  ],
+  "default": "A new environment has no protection rules.",
+  "recommended": "Move deploy secrets into an environment, add required reviewers, turn on Prevent self-review, and don't let administrators bypass the rules.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "paid-for-private",
+    "note": "Public repositories: every current GitHub plan. Private repositories need GitHub Enterprise for required reviewers. Making a public repository private can end the protection."
+  },
+  "audience": "everyone",
+  "who": "A repository administrator",
+  "undo": "Only a repository administrator can configure an environment. This holds for a coworker who isn't one, with Prevent self-review on.",
+  "existing": "Secrets stored for the whole repository stay as they are. Move them into the environment and delete the old copies.",
+  "could_break": "Deploys wait until a reviewer approves them.",
+  "lockout": "A deploy can't run until a reviewer approves it. With Prevent self-review on, somebody who works alone can't approve their own deploy.",
+  "way_back": "Before: name more than one reviewer. After: a repository administrator can change or remove the rule.",
+  "check": "Open the repository's Settings, Environments, and look at Required reviewers.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "existing"
+      ],
+      "quote": "You can use required reviewers to protect environment secrets.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A workflow job cannot access environment secrets until approval is granted by a reviewer.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "If you are on a GitHub Free, GitHub Pro, or GitHub Team plan, other deployment protection rules, such as a wait timer or required reviewers, are only available for public repositories.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Otherwise, the newly created environment will not have any protection rules or secrets configured.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Anyone that can edit workflows in the repository can create environments via a workflow file, but only repository admins can configure the environment.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "If you convert a repository from public to private, any configured protection rules or environment secrets will be ignored, and you will not be able to configure any environments.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who",
+        "undo",
+        "way_back"
+      ],
+      "quote": "To configure an environment in an organization repository, you must have admin access.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "could_break"
+      ],
+      "quote": "A job that references an environment must follow any protection rules for the environment before running or accessing the environment's secrets.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Optionally, to prevent users from approving workflows runs that they triggered, select Prevent self-review.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "Select Required reviewers.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back"
+  ]
+}

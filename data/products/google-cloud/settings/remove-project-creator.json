@@ -1,0 +1,127 @@
+{
+  "name": "Let only named people create projects and billing accounts",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-create-projects",
+      "to": {
+        "smaller": "The people you name can still create projects and billing accounts."
+      }
+    }
+  ],
+  "default": "All users in your domain may create projects and billing accounts.",
+  "recommended": "Grant Project Creator and Billing Account Creator to the people who need them, then remove both from the whole domain.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An Organization Administrator",
+  "undo": "Only somebody who can change access on the organization can give these roles back.",
+  "existing": "Projects and billing accounts that people made stay, and so do their rights on them.",
+  "could_break": "People and pipelines not named can no longer create projects.",
+  "lockout": "A pipeline that creates projects fails unless its account has the role.",
+  "way_back": "Before: grant the roles to the people and programs that need them. After: grant the missing role.",
+  "check": "View the organization's allow policy and look for these two roles.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "After you designate your own Billing Account Creator and Project Creator roles, you can remove these roles from the organization resource to restrict those permissions to specifically designated users.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "When an organization resource is created, Google Cloud grants all users in your domain the Billing Account Creator and Project Creator roles by default.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "These default roles let your users start using Google Cloud immediately, but they aren't intended for day-to-day operations.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "The Organization Administrator will decide when they want to start actively using the organization resource. They can then change the default permissions and enforce more restrictive policies as needed.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Creating and managing organization resources",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "Access to manage IAM policies and view organization policies for organizations, folders, and projects.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Access control for organization resources with IAM",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/access-control-org",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "For example, when a user creates a project, they're automatically granted the Owner role on that project.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Roles and permissions",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "could_break"
+      ],
+      "quote": "you can remove these roles from the organization resource to restrict those permissions to specifically designated users.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "To add additional Billing Account Creators and Project Creators, follow these steps:",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Default access control",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "You can view what roles a user is granted for an organization resource by getting that resource's allow policy.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Access control for organization resources with IAM",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/access-control-org",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Allow only approved outside tools for your team (MCP)",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-tools",
+      "to": {
+        "smaller": "The approved tool servers can still be used."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Define an MCP Allowlist of approved tool servers, and don't let members add servers outside it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "Needs the Enterprise plan."
+  },
+  "audience": "organizations",
+  "who": "An Enterprise team admin",
+  "existing": "The vendor doesn't say",
+  "could_break": "The vendor doesn't say",
+  "lockout": null,
+  "way_back": "Add the server to the allowlist, or let members configure their own again.",
+  "check": "Open Team Settings > MCP Configuration in the dashboard.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "plan"
+      ],
+      "quote": "Enterprise admins can control which MCP servers users may run from the Grok Dashboard.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Model context protocol (MCP)",
+      "url": "https://docs.grok.com/build/agents-window/mcp",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Admins can allow users to configure their own MCP servers outside admin-defined command or URL patterns.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Model context protocol (MCP)",
+      "url": "https://docs.grok.com/build/agents-window/mcp",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "way_back",
+        "check"
+      ],
+      "where": "Enterprise admin controls: MCP allowlist; User MCP extensions",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Model context protocol (MCP)",
+      "url": "https://docs.grok.com/build/agents-window/mcp"
+    }
+  ],
+  "ours": [
+    "way_back",
+    "check"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "from": "claude-code",
+  "to": "github",
+  "type": "oauth-app",
+  "needs": [
+    "claude-code/login-cloud"
+  ],
+  "gives": [
+    "github/app-propose-code"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "github/selected-repositories"
+      ],
+      "limits": [
+        {
+          "thing": "github/app-propose-code",
+          "to": {
+            "smaller": "Selected and public repositories stay, and all a gh token sent with /web-setup can open."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your Claude login may start cloud sessions that read and change your GitHub code.",
+  "after": "Repositories given to the Claude GitHub App, or open to a token sent with /web-setup, stay within reach.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Cloud sessions need access to your GitHub repositories to clone code and push branches.",
+      "from": "vendor",
+      "source_name": "Use Claude Code in the cloud, Claude Code",
+      "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "link",
+        "limit"
+      ],
+      "quote": "A cloud session you start yourself can then access any repository that token can access, without the Claude GitHub App.",
+      "from": "vendor",
+      "source_name": "Get started with cloud sessions, Claude Code",
+      "url": "https://code.claude.com/docs/en/web-quickstart",
+      "read": "2026-12-28"
+    }
+  ]
+}

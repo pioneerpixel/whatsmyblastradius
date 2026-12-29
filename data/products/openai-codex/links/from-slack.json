@@ -1,0 +1,36 @@
+{
+  "from": "slack",
+  "to": "openai-codex",
+  "type": "oauth-app",
+  "needs": [
+    "slack/login-account"
+  ],
+  "gives": [
+    "openai-codex/login-cloud"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your Slack login may ask ChatGPT in Slack to run Codex cloud tasks under your account.",
+  "after": "This stays while your accounts are connected and cloud delegation is on.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If your workspace has Cloud delegation enabled, ChatGPT can send repository work to a separate Codex Cloud task and return the result to the thread.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Use ChatGPT in Slack",
+      "url": "https://learn.chatgpt.com/docs/third-party/slack",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Repository work runs in a separate task using your account.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Use ChatGPT in Slack",
+      "url": "https://learn.chatgpt.com/docs/third-party/slack",
+      "read": "2026-12-26"
+    }
+  ]
+}

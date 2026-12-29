@@ -1,0 +1,275 @@
+{
+  "name": "Take the Owner role off your everyday Azure login",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-resources",
+      "to": {
+        "smaller": "What your new role allows stays. A Contributor still changes and deletes everything it covers."
+      }
+    },
+    {
+      "thing": "login-grant",
+      "to": "removed"
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Keep Owner on a separate account. Give your everyday login a narrower job role, only where you work.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An Owner, User Access Administrator or Role Based Access Control Administrator",
+  "undo": "Only a login that can assign roles gives Owner back. This holds only if yours is not also a Global Administrator in Entra ID.",
+  "existing": "Remove Owner, User Access Administrator and Role Based Access Control Administrator from the login at every level: management groups, subscriptions and resource groups.",
+  "could_break": "Work that needs a right you left out is refused, and you can no longer give others access.",
+  "lockout": "Azure normally refuses to remove the last Owner, but a Global Administrator can, and the block can be switched off. If no other account is Owner, nobody may be able to manage access.",
+  "way_back": "Before: check that another Owner can sign in. After: that Owner assigns the role again. A Global Administrator can also elevate access to get it back.",
+  "check": "Open Access control (IAM) on the subscription and see the roles of your login.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Avoid assigning a privileged administrator role when a job function role can be used instead.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When planning your access control strategy, it's a best practice to grant users the least privilege to get their work done.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "limits": [
+        "login-resources"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Grants full access to manage all resources, but does not allow you to assign roles in Azure RBAC, manage assignments in Azure Blueprints, or share image galleries.",
+      "from": "vendor",
+      "source_name": "Azure docs, Azure built-in roles for Privileged",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+      "read": "2026-12-26",
+      "limits": [
+        "login-grant"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/built-in-roles/privileged.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "To assign roles, you must be signed in with a user that is assigned a role that has role assignments write permission, such as Role Based Access Control Administrator at the scope you are trying to assign the role.",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          79,
+          79
+        ]
+      }
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "To assign roles, you must be signed in with a user that is assigned a role that has role assignments write permission, such as Role Based Access Control Administrator at the scope you are trying to assign the role.",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          79,
+          79
+        ]
+      }
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "When you elevate your access, you are assigned the User Access Administrator role in Azure at root scope",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          35,
+          35
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "Remove unnecessary privileged role assignments.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          37,
+          37
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "By default, removing the last Owner role assignment for a subscription isn't supported to avoid orphaning the subscription.",
+      "from": "vendor",
+      "source_name": "Azure docs, Troubleshoot Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/troubleshooting.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          270,
+          270
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "Symptom - Cannot delete the last Owner role assignment",
+      "from": "vendor",
+      "source_name": "Azure docs, Troubleshoot Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Privileged administrator roles",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "In the Azure portal, role assignments using Azure RBAC appear on the Access control (IAM) page.",
+      "from": "vendor",
+      "source_name": "Azure docs, Azure roles, Microsoft Entra roles, and classic subscription administrator roles",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/rbac-and-directory-admin-roles.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          48,
+          48
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Regain access to an Azure subscription or management group when a user has lost access",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          26,
+          26
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "Assign themselves or others the Owner role",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          58,
+          58
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

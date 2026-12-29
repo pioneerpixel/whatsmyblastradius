@@ -1,0 +1,225 @@
+{
+  "name": "Require your company sign-in for Cloudflare",
+  "effect": "entry",
+  "limits": [],
+  "default": "Off until a Super Administrator sets it up and enables it.",
+  "recommended": "If your company runs its own email domain and sign-in provider, require it. First store an API token with SSO Connector Edit as the way back.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Free on every Cloudflare plan. You need your own email domain."
+  },
+  "audience": "organizations",
+  "who": "A Super Administrator",
+  "existing": "It applies to all users of your email domain, older accounts included. The vendor doesn't say what happens to API keys and tokens.",
+  "could_break": "Users of your domain can no longer change their email address or password in Cloudflare.",
+  "lockout": "A wrong setup or a plus address (name+2@) keeps people out. Deleting the \"allow email domain\" policy keeps administrators out.",
+  "way_back": "Before: change plus addresses, test the provider, store a token with SSO Connector Edit. After: switch single sign-on off through the API.",
+  "check": "Open the Members page and look at the SSO connectors.",
+  "evidence": [
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "Cloudflare Dashboard SSO is available for free to all plans.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Set up dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          23,
+          23
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "existing"
+      ],
+      "quote": "All users will be required to authenticate via the specified identity provider, including users registered on Cloudflare prior to the domain being configured for SSO.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Set up dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          147,
+          147
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "This acts as a backup plan, allowing you to disable SSO via the API if you are accidentally locked out, such as due to changes in your IdP configuration later.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Set up dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          48,
+          48
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "could_break"
+      ],
+      "quote": "If your administrator has enabled Single sign-on (SSO), you cannot change your Authentication settings.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Change password or email",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/change-password-or-email.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/change-password-or-email.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          37,
+          37
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Users with plus-addressed emails, such as `example+2@domain.com`. If you have users like this added to your Cloudflare organization, they will be unable to login with SSO.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          197,
+          197
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "If this policy is deleted, your organization's administrators cannot access the Cloudflare dashboard.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "By creating a Cloudflare SSO connector, you can enforce SSO to the Cloudflare dashboard with the identity provider (IdP) of your choice.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Once the verification process has completed and successfully verified domain ownership, you may enable the connector.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          150,
+          150
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "You must be a super administrator and be able to access the Cloudflare API.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          35,
+          35
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Change email address (note); Change password (note)",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Change password or email",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/change-password-or-email.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/change-password-or-email.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "2. Register your domain with Cloudflare for SSO (the Members page)",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    }
+  ]
+}

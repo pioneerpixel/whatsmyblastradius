@@ -1,0 +1,89 @@
+{
+  "name": "Limit which organization repositories Copilot works in",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-agent",
+      "to": {
+        "smaller": "Selected organization repositories, and the person's own repositories, stay within reach."
+      }
+    }
+  ],
+  "default": "All repositories in the organization, unless Repository access is restricted.",
+  "recommended": "As an organization owner, under Copilot, Cloud, set Repository access to the selected repositories that need the agent.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "The cloud agent needs a paid Copilot plan"
+  },
+  "audience": "organizations",
+  "who": "An organization owner",
+  "existing": "The vendor doesn't say",
+  "could_break": "People can't chat with Copilot about a left-out repository on GitHub.com or delegate work there.",
+  "lockout": "Nobody can hand work to the agent in a repository you leave out.",
+  "way_back": "Before: note which repositories use the agent. After: an owner adds the repository under Repository access.",
+  "check": "Open the organization's Copilot settings and look at Repository access.",
+  "undo": "Only an organization owner sets this, so a member whose login is taken can't switch it back.",
+  "ours": [
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "default",
+        "limit"
+      ],
+      "quote": "When Copilot in the cloud is enabled, all repositories in your organization are included by default unless you restrict Repository access.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing GitHub Copilot in the cloud for your organization",
+      "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "lockout",
+        "could_break"
+      ],
+      "quote": "If you exclude a repository, people can't chat with Copilot about it on GitHub.com or GitHub Mobile, or delegate work in it.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing GitHub Copilot in the cloud for your organization",
+      "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "way_back",
+        "check"
+      ],
+      "quote": "Use Repository access to choose which repositories allow Copilot in the cloud.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing GitHub Copilot in the cloud for your organization",
+      "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "Copilot cloud agent is available for all paid Copilot plans.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing GitHub Copilot policies as an individual subscriber",
+      "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who",
+        "undo"
+      ],
+      "where": "Who can use this feature?",
+      "source_name": "GitHub Docs, Managing GitHub Copilot in the cloud for your organization",
+      "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

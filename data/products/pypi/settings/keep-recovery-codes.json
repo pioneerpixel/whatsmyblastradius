@@ -1,0 +1,74 @@
+{
+  "name": "Store your PyPI recovery codes where only you can get them",
+  "effect": "recovery",
+  "limits": [],
+  "default": "You must make and confirm recovery codes before you can add a second step.",
+  "recommended": "Store the codes in a password manager or on paper in a locked place, and make a new set if one may have been seen.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "PyPI's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "Each user for their own account",
+  "existing": "Making new codes ends every earlier set.",
+  "could_break": "The vendor doesn't say",
+  "lockout": null,
+  "way_back": "If the codes are lost too, file an account recovery request. The vendor says answers may take a week or more.",
+  "check": "The vendor doesn't say",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "They should be stored in a secure location, such as a password manager or a physical safe.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach",
+        "existing",
+        "who"
+      ],
+      "quote": "You can also generate new codes at any time from your account settings. Generating new codes will invalidate any previous sets.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Before you can enable 2FA, you must generate and verify your recovery codes.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "There may be a delay of a week or more between responses for these issues.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Account Recovery",
+      "url": "https://docs.pypi.org/your-account/account-recovery/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "You can file an issue on our tracker to request assistance with account recovery.",
+      "source_name": "PyPI Docs, Account Recovery",
+      "url": "https://docs.pypi.org/your-account/account-recovery/",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

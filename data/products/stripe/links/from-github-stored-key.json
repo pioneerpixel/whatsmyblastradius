@@ -1,0 +1,56 @@
+{
+  "from": "github",
+  "to": "stripe",
+  "type": "token",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code",
+    "github/staff-workflow-secrets"
+  ],
+  "gives": [
+    "stripe/key-secret"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "stripe/restricted-keys"
+      ],
+      "limits": [
+        {
+          "thing": "stripe/key-secret",
+          "to": {
+            "smaller": "A stored restricted key does only what it was given permission for."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by storing a Stripe secret key in GitHub, an attacker who can change the code a workflow runs may get that key.",
+  "after": "A restricted key in its place keeps its permissions until you expire it.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Periodically audit your source code, configuration files, and CI/CD pipelines for sensitive keys, including sandbox and organization API keys.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Best practices for managing secret API keys",
+      "url": "https://docs.stripe.com/keys-best-practices",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Instead of using a full-access secret key, create secret keys that grant only the permissions each component of your application needs.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Best practices for managing secret API keys",
+      "url": "https://docs.stripe.com/keys-best-practices",
+      "read": "2026-12-28"
+    }
+  ]
+}

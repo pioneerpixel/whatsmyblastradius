@@ -1,0 +1,43 @@
+{
+  "from": [
+    "google-workspace",
+    "entra"
+  ],
+  "to": "adobe",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account",
+    "entra/login-account"
+  ],
+  "gives": [
+    "adobe/login-account",
+    "adobe/login-admin"
+  ],
+  "cuts": [],
+  "before": "If you connected them with single sign-on, an attacker with your Google Workspace or Entra login may sign in to Adobe as you.",
+  "after": "Company sign-in stays in place, so whoever controls that login still gets in.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Users in your Google directory can sign in to Adobe apps and services using their Google credentials.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Set up Google Federation SSO",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/integrate-with-google-sync/set-up-sso-with-google-federation.html",
+      "read": "2026-12-28",
+      "for": "google-workspace"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If your identity provider is Microsoft Entra ID and you do not have a federated directory in the Adobe Admin Console, set up federation in one of these ways:",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Authenticate your users with Microsoft Entra ID",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/integrate-with-microsoft-entra/sso-setup-azure.html",
+      "read": "2026-12-28",
+      "for": "entra"
+    }
+  ]
+}

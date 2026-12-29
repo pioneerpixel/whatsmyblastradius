@@ -1,0 +1,78 @@
+{
+  "name": "Give coworkers who only look things up read access only",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-role",
+      "to": {
+        "smaller": "Stays: reading the data their login was given."
+      }
+    }
+  ],
+  "default": "A user can do only what it was granted, or what it owns. The vendor gives no read-only login by default.",
+  "recommended": "For a coworker who only looks things up, grant SELECT on what they need and revoke their other rights, including those from group roles. Don't make them an owner.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "A superuser or the owner of the data",
+  "undo": "Only the owner of the data or a superuser can grant the rights again.",
+  "existing": "The vendor doesn't say",
+  "could_break": "The vendor doesn't say",
+  "lockout": "A coworker who needs to change data can't any more.",
+  "way_back": "Before: note the current rights. After: the owner of the data or a superuser grants them again.",
+  "check": "In psql, the \\dp command shows the rights on tables.",
+  "ours": [
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "default",
+        "limit",
+        "lockout"
+      ],
+      "quote": "For most kinds of objects, the initial state is that only the owner (or a superuser) can do anything with the object. To allow other roles to use it, privileges must be granted.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, Privileges",
+      "url": "https://www.postgresql.org/docs/current/ddl-priv.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "who",
+        "undo",
+        "way_back"
+      ],
+      "quote": "Ordinarily, only the object's owner (or a superuser) can grant or revoke privileges on an object.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, Privileges",
+      "url": "https://www.postgresql.org/docs/current/ddl-priv.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach",
+        "check"
+      ],
+      "quote": "It also shows the psql command that can be used to examine privilege settings for each object type.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, Privileges",
+      "url": "https://www.postgresql.org/docs/current/ddl-priv.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "It is frequently convenient to group users together to ease management of privileges: that way, privileges can be granted to, or revoked from, a group as a whole.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, Role Membership",
+      "url": "https://www.postgresql.org/docs/current/role-membership.html",
+      "read": "2026-12-28"
+    }
+  ]
+}

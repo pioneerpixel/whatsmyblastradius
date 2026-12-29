@@ -1,0 +1,135 @@
+{
+  "name": "Require two-factor authentication in the organization",
+  "effect": "entry",
+  "limits": [],
+  "default": "Off until an owner turns it on. GitHub already asks many people who contribute code to use it.",
+  "recommended": "Require two-factor authentication, and allow only the stronger methods, such as passkeys, security keys or authenticator apps.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "GitHub's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization owner",
+  "existing": "People without it lose access at once. Outside collaborators without it are removed.",
+  "could_break": "Bots and shared accounts without it can be removed and lose access.",
+  "lockout": "Members without it can't reach the organization, nor can those with text messages set up if you allow only stronger methods. Outside collaborators are removed.",
+  "way_back": "Before: turn it on for your own account and ask everybody to do the same. After: removed people can be reinstated if they turn on two-factor within three months.",
+  "check": "The organization's People page, filtered by Two-factor authentication, shows who uses it.",
+  "evidence": [
+    {
+      "supports": [
+        "lockout",
+        "existing"
+      ],
+      "quote": "When you require use of two-factor authentication for your organization, members and billing managers who do not use 2FA will not be able to access your organization's resources until they enable 2FA on their account.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "You can reinstate their access privileges and settings if they enable 2FA for their personal account within three months of their removal from your organization.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "As of March 2023, GitHub required all users who contribute code on GitHub.com to enable one or more forms of two-factor authentication (2FA).",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Before you can require organization members, outside collaborators, and billing managers to use two-factor authentication, you must enable 2FA for your account.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Alongside requiring two-factor authentication, you can require that organization members, billing managers, and outside collaborators use secure methods of 2FA exclusively.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Organization owners can require organization members, outside collaborators, and billing managers to enable two-factor authentication for their personal accounts, making it harder for malicious actors to access an organization's repositories and settings.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing",
+        "lockout",
+        "could_break"
+      ],
+      "quote": "When you require use of two-factor authentication for your organization, outside collaborators who do not use 2FA will be removed from the organization and lose access to its repositories.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "If you do not configure 2FA for these unattended outside collaborator accounts after you've enabled required 2FA, the accounts will be removed from the organization and lose access to their repositories.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Before you require use of two-factor authentication, we recommend notifying organization members, outside collaborators, and billing managers and asking them to set up 2FA for their accounts.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "To view the two-factor authentication security levels of organization members, including organization owners, on the right, select Two-factor authentication, then click Secure, Insecure, or Disabled.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Viewing whether users in your organization have 2FA enabled",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/viewing-whether-users-in-your-organization-have-2fa-enabled",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Users who do not have a secure method of 2FA configured, or who have any insecure method (such as SMS) configured, will be prevented from accessing organization resources.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "read": "2026-12-28"
+    }
+  ]
+}

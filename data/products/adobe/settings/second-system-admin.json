@@ -1,0 +1,56 @@
+{
+  "name": "Add a second System Administrator",
+  "effect": "recovery",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Give a second trusted person the System Administrator role, with their own sign-in.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "The vendor doesn't say."
+  },
+  "audience": "organizations",
+  "who": "A System Administrator",
+  "existing": "The vendor doesn't say",
+  "could_break": "The vendor doesn't say",
+  "lockout": null,
+  "way_back": "A System Administrator can remove the role under Users, Administrators. To remove yourself, ask another administrator.",
+  "check": "Users, Administrators in the Admin Console lists your administrators.",
+  "evidence": [
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "System admins have the highest level of access and are the only role that can assign or modify other admin roles.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Admin roles and hierarchy",
+      "url": "https://helpx.adobe.com/business/enterprise/users/manage-admins/admin-roles-hierarchy.html",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "limit"
+      ],
+      "quote": "System admins have the highest level of access and can assign other admin roles.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage administrative roles",
+      "url": "https://helpx.adobe.com/business/enterprise/users/manage-admins/manage-administrative-roles.html"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "way_back",
+        "check"
+      ],
+      "where": "Manage administrative roles: Identify your administrators; Add an admin; Remove an admin",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage administrative roles",
+      "url": "https://helpx.adobe.com/business/enterprise/users/manage-admins/manage-administrative-roles.html"
+    }
+  ],
+  "ours": [
+    "check"
+  ]
+}

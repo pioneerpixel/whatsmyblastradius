@@ -1,0 +1,28 @@
+{
+  "from": "google-workspace",
+  "to": "stripe",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account"
+  ],
+  "gives": [
+    "stripe/login-money",
+    "stripe/login-customers",
+    "stripe/login-team"
+  ],
+  "cuts": [],
+  "before": "If you connected them with company sign-in (SSO), an attacker with your Google login may sign in to Stripe as you.",
+  "after": "They get the roles you have in Stripe. Protect that login with its own second step.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Stripe supports single sign-on (SSO), so your team can authenticate to Stripe through your identity provider (IdP) instead of using separate Stripe passwords.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Single sign-on with Google Workspace",
+      "url": "https://docs.stripe.com/get-started/account/sso/google-workspace",
+      "read": "2026-12-28"
+    }
+  ]
+}

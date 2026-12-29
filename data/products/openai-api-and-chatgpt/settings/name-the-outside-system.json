@@ -1,0 +1,67 @@
+{
+  "name": "Name the exact outside system that may use the OpenAI API",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-outside",
+      "to": {
+        "smaller": "Only workloads that match the mapping can use it."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "In each mapping, match the exact repository, branch, role or account, and give only the permissions the job needs.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "The vendor doesn't say",
+  "existing": "Edit the mappings you already have. Each token has its own expiry time; the vendor doesn't say if a change cuts one short.",
+  "could_break": "Jobs that don't match the narrower mapping can no longer sign in.",
+  "lockout": "A deploy stops if it doesn't match the mapping.",
+  "way_back": "Before: note which jobs use each mapping. After: widen the match values again.",
+  "check": "Open Organization Settings, Security, Workload Identity Provider, and read each mapping.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Prefer exact claim matching.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation for GitHub Actions",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/github-actions",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "OpenAI requires every configured row to match before it issues an access token.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation for GitHub Actions",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/github-actions",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Configure a service account mapping; Troubleshoot a connection; Renew the access token; Use workload identity with the OpenAI API",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back"
+  ]
+}

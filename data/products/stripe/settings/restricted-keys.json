@@ -1,0 +1,88 @@
+{
+  "name": "Replace full-access Stripe keys with restricted keys",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-secret",
+      "to": {
+        "smaller": "Stays: what the restricted key was given permission to read or change."
+      }
+    }
+  ],
+  "default": "You choose a key's permissions when you make it. Full access is one of the choices.",
+  "recommended": "Give each service its own restricted key with only the permissions it needs. When the old secret key is no longer used, expire it.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Stripe's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "A team member who can create API keys",
+  "existing": "A full-access key keeps working until you expire or rotate it.",
+  "could_break": "A call that the restricted key has no permission for fails with a permission error.",
+  "lockout": "A missing permission can stop payments or a deploy that uses the key.",
+  "way_back": "Before: try the key in a sandbox and check the logs. After: edit the key's permissions, or make a new key.",
+  "check": "Open the old key's request logs to see whether anything still uses it.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Use restricted API keys instead of secret keys wherever possible.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Set up your account",
+      "url": "https://docs.stripe.com/get-started/account/set-up",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "Check the old secret key’s request logs until it’s no longer used, then expire it in the Dashboard to prevent further use.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Restricted API keys",
+      "url": "https://docs.stripe.com/keys/restricted-api-keys",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "default",
+        "existing"
+      ],
+      "where": "Secret keys; Expire an API key",
+      "from": "vendor",
+      "source_name": "Stripe Docs, API keys",
+      "url": "https://docs.stripe.com/keys"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "lockout",
+        "way_back",
+        "could_break",
+        "check"
+      ],
+      "where": "Create a restricted API key in a sandbox; Review the restricted key's request logs for errors and adjust permissions; Audit request logs to determine permissions",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Restricted API keys",
+      "url": "https://docs.stripe.com/keys/restricted-api-keys"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who"
+      ],
+      "where": "User roles: Administrator and Developer roles, the permission to create, view, edit and delete API keys",
+      "from": "vendor",
+      "source_name": "Stripe Docs, User roles",
+      "url": "https://docs.stripe.com/get-started/account/teams/roles"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "could_break",
+    "way_back"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Give Claude API keys an end date",
+  "effect": "time",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Choose a short expiration for each new key. Make new keys for old ones without an end date, then delete the old ones.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Anthropic's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Whoever makes the key",
+  "existing": "You can't change the expiration of a key afterward. Replace old keys.",
+  "could_break": "Programs stop when their key expires, until you give them a new one.",
+  "lockout": "A program or deploy that uses an expired key stops.",
+  "way_back": "Before: note when each key ends. After: make a new key. An expired key can't be turned back on.",
+  "check": "The API keys table in the Claude Console shows each key's expiration.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "You choose a key’s expiration when you create it on the API keys page (platform.claude.com/keys/api-keys) in the Claude Console, and you can’t change the expiration afterward.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Developer API keys",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "To limit how long a key stays usable if it leaks, set a key expiration when you create it.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Developer API keys",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Key expiration; Who can create which key; Keep a key safe",
+      "from": "vendor",
+      "source_name": "Claude Docs, Developer API keys",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

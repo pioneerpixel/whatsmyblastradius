@@ -1,0 +1,68 @@
+{
+  "name": "Stop people sharing files by public link",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-public-links",
+      "to": {
+        "smaller": "Files can still be shared by invitation, also with people outside the organization."
+      }
+    }
+  ],
+  "default": "No restrictions: people can share public links with anyone.",
+  "recommended": "Choose No public link sharing under Settings, Asset Settings. This also deletes existing public links.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "The vendor doesn't say."
+  },
+  "audience": "organizations",
+  "who": "A System Administrator",
+  "undo": "The policy is set for the organization in the Admin Console, not by the person sharing.",
+  "existing": "Yes: all existing public links are deleted.",
+  "could_break": "Public links and posting to social media stop. Content Schedules in Adobe Express can't be used and scheduled posts pause.",
+  "lockout": null,
+  "way_back": "A System Administrator can choose another policy under Settings, Asset Settings. The vendor doesn't say if deleted links come back.",
+  "check": "The Sharing Restrictions Policy under Settings, Asset Settings. People in several organizations need the same policy in each.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Prevents users from creating public links and posting to social media but allows invitation-based sharing.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Configure sharing restrictions in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/settings/asset-settings/configure-sharing-options.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Deletes all existing public links.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Configure sharing restrictions in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/settings/asset-settings/configure-sharing-options.html",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "default",
+        "who",
+        "undo",
+        "existing",
+        "way_back",
+        "could_break",
+        "check"
+      ],
+      "where": "Configure sharing restrictions and authorized domains: Select a sharing restrictions policy; Sharing policy options; Implications for users in multiple organizations",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Configure sharing restrictions in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/settings/asset-settings/configure-sharing-options.html"
+    }
+  ],
+  "ours": [
+    "way_back"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Limit network access for Claude Code cloud sessions",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-network",
+      "to": {
+        "smaller": "Cloud sessions only, not your computer. GitHub, enabled connectors and network-secret hosts stay reachable."
+      }
+    }
+  ],
+  "default": "Limited: package registries and other sites on a default list.",
+  "recommended": "In the cloud environment, set Network access to None, or to Limited with only the domains the work needs. Turn off connectors you don't need.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "Cloud sessions need a Pro, Max, Ultra, Team or Enterprise Claude Code seat"
+  },
+  "audience": "everyone",
+  "who": "You, or an Owner for environments shared in an organization",
+  "existing": "Running sessions follow the new level within about a minute for requests sent through Anthropic's proxy. If one is still blocked, start a new session.",
+  "could_break": "Downloads and calls to sites that aren't allowed fail.",
+  "lockout": "A deploy run in a cloud session fails if its host isn't allowed.",
+  "way_back": "Before: list the hosts your work needs. After: add the domain, or choose a wider level.",
+  "check": "Open the environment and look at Network access.",
+  "ours": [
+    "existing",
+    "could_break",
+    "lockout",
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Each environment sets one network access level, which controls the outbound connections its sessions can make.",
+      "from": "vendor",
+      "source_name": "Cloud environments, Claude Code",
+      "url": "https://code.claude.com/docs/en/cloud-environments",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "In your own environments, the MCP connectors you enable work without adding their hosts to the Allowed domains field, because connector traffic travels through Anthropic’s servers.",
+      "from": "vendor",
+      "source_name": "Cloud environments, Claude Code",
+      "url": "https://code.claude.com/docs/en/cloud-environments",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "The Default environment",
+      "source_name": "Cloud environments, Claude Code",
+      "url": "https://code.claude.com/docs/en/cloud-environments",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "where": "Cloud environments",
+      "source_name": "Cloud environments, Claude Code",
+      "url": "https://code.claude.com/docs/en/cloud-environments",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who",
+        "existing",
+        "could_break",
+        "lockout",
+        "way_back",
+        "check",
+        "limit"
+      ],
+      "where": "Network access",
+      "source_name": "Cloud environments, Claude Code",
+      "url": "https://code.claude.com/docs/en/cloud-environments",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

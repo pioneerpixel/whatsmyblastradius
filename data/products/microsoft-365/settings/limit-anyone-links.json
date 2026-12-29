@@ -1,0 +1,166 @@
+{
+  "name": "Stop sharing files through Anyone links",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-anyone-links",
+      "to": {
+        "smaller": "With Anyone links gone, new shares with outsiders need a guest who signs in. Delete old links too."
+      }
+    }
+  ],
+  "default": "Sharing with outsiders is on for SharePoint and OneDrive.",
+  "recommended": "Set SharePoint and OneDrive sharing to Existing guests or Only people in your organization. Delete old Anyone links. If you must stay at Anyone: 30 days or less.",
+  "advice_from": "us-government",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A SharePoint Administrator",
+  "undo": "Only an administrator can change the organization's sharing level, and this coworker is not one.",
+  "existing": "Delete Anyone links you don't need, or turn Anyone links off for the site.",
+  "could_break": "Restricting sharing: guests typically lose access within an hour, and new guests can't be invited. File requests stop in OneDrive.",
+  "lockout": "Guests typically lose access within an hour of restricting sharing. A shorter end date also applies to Anyone links that already exist.",
+  "way_back": "Before: note which guests and links people rely on. After: an administrator can raise the level again, or you share with the person by name.",
+  "check": "In the SharePoint admin center, open Policies, then Sharing, and read the level for SharePoint and OneDrive.",
+  "evidence": [
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "External sharing is turned on by default for your entire SharePoint and OneDrive environment.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Overview of external sharing in SharePoint and OneDrive",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "To stop sharing with people who have an Anyone link, go to the file or folder that you shared and delete the link or turn off Anyone links for the site.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Overview of external sharing in SharePoint and OneDrive",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "External sharing for SharePoint SHALL be limited to \"Existing guests\" or \"Only people in your organization.\"",
+      "from": "us-government",
+      "source_name": "CISA, SCuBA baseline for SharePoint and OneDrive",
+      "url": "https://raw.githubusercontent.com/cisagov/ScubaGear/main/PowerShell/ScubaGear/baselines/sharepoint.md",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "External sharing for OneDrive SHALL be limited to \"Existing guests\" or \"Only people in your organization.\"",
+      "from": "us-government",
+      "source_name": "CISA, SCuBA baseline for SharePoint and OneDrive",
+      "url": "https://raw.githubusercontent.com/cisagov/ScubaGear/main/PowerShell/ScubaGear/baselines/sharepoint.md",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Expiration days for \"Anyone\" links SHALL be set to 30 days or less.",
+      "from": "us-government",
+      "source_name": "CISA, SCuBA baseline for SharePoint and OneDrive",
+      "url": "https://raw.githubusercontent.com/cisagov/ScubaGear/main/PowerShell/ScubaGear/baselines/sharepoint.md",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "where": "Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "How do I stop sharing?",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Overview of external sharing in SharePoint and OneDrive",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "External sharing options",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "Advanced settings for \"Anyone\" links",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "External sharing options",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Change organization-level external sharing setting",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

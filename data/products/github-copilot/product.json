@@ -1,0 +1,180 @@
+{
+  "id": "github-copilot",
+  "compromised": "The person using GitHub Copilot.",
+  "things": [
+    {
+      "id": "login-agent",
+      "way": "login",
+      "text": "Hand tasks to Copilot's cloud agent in your repositories",
+      "when": "if-made",
+      "when_note": "Only with a paid Copilot plan.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Copilot cloud agent allows you to assign Copilot to GitHub issues, or prompt Copilot to undertake a task autonomously, such as deep research of a repository, planning, or code changes, with the option to create a pull request when you're ready.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Managing GitHub Copilot policies as an individual subscriber",
+          "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "plan"
+          ],
+          "quote": "Copilot cloud agent is available for all paid Copilot plans.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Managing GitHub Copilot policies as an individual subscriber",
+          "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Copilot cloud agent is enabled in all repositories by default, but you can block it from being used in repositories owned by your own personal account by changing your account settings.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Managing GitHub Copilot policies as an individual subscriber",
+          "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-commands",
+      "way": "app",
+      "text": "Copilot in the terminal runs commands and changes files on your computer",
+      "when": "if-made",
+      "when_note": "Only if you use Copilot CLI. It asks first unless you or a rule allowed the action.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you use Copilot CLI, Copilot can perform tasks on your behalf, such as executing or modifying files, or running shell commands.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, About GitHub Copilot CLI",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If you use an automatic approval option such as --allow-all-tools, Copilot has the same access as you do to files on your computer, and can run any shell commands that you can run, without getting your prior approval.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, About GitHub Copilot CLI",
+          "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-agent-code",
+      "way": "app",
+      "text": "Copilot's cloud agent reads your code, pushes to a branch and opens pull requests",
+      "when": "if-made",
+      "when_note": "Only if somebody gives the cloud agent a task.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Copilot cloud agent is an autonomous agent that has access to your code and can push changes to your repository.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Risks and mitigations for GitHub Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "limit"
+          ],
+          "quote": "Copilot cloud agent only has the ability to push to a single branch.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Risks and mitigations for GitHub Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-agent-secrets",
+      "way": "app",
+      "text": "Passwords and keys given to Copilot's cloud agent are within its reach",
+      "when": "if-made",
+      "when_note": "Only if somebody added Agents secrets for it.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Variables and secrets that you configure are exposed to Copilot as environment variables, except secrets and variables prefixed with COPILOT_MCP_, which are only available to MCP servers.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Configure secrets and variables for Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-network",
+      "way": "app",
+      "text": "Copilot's cloud agent can send data to addresses its firewall allows",
+      "when": "if-made",
+      "when_note": "Only if you use the cloud agent.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Copilot cloud agent has access to code and other sensitive information, and could leak it, either accidentally or due to malicious user input.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Risks and mitigations for GitHub Copilot cloud agent",
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, Copilot's access to the internet is limited by a firewall.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-tools",
+      "way": "app",
+      "text": "Outside tools (MCP servers) set up for Copilot's agent are used without asking",
+      "when": "if-made",
+      "when_note": "Only with the cloud agent. GitHub's and Playwright's tool servers are on by default.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Once you've configured an MCP server, Copilot will be able to use the tools provided by the server autonomously, and will not ask for your approval before using them.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Configure MCP servers for your repository",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "The GitHub MCP server and Playwright MCP server are enabled by default.",
+          "from": "vendor",
+          "source_name": "GitHub Docs, Configure MCP servers for your repository",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+          "read": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

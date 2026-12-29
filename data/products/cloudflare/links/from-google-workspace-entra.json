@@ -1,0 +1,82 @@
+{
+  "from": [
+    "google-workspace",
+    "entra"
+  ],
+  "to": "cloudflare",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account",
+    "entra/login-account"
+  ],
+  "gives": [
+    "cloudflare/login-everything",
+    "cloudflare/login-members",
+    "cloudflare/login-transfer"
+  ],
+  "cuts": [],
+  "before": "If you connected them with single sign-on, an attacker with your Google Workspace or Entra login may sign in to Cloudflare as you.",
+  "after": "Company sign-in stays in place, so whoever controls that login still gets in.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "By creating a Cloudflare SSO connector, you can enforce SSO to the Cloudflare dashboard with the identity provider (IdP) of your choice.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Set up dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-26",
+      "for": "google-workspace",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Once integrated, users will log in with their Google Workspace credentials to reach resources protected by Cloudflare Access or to enroll their device into Cloudflare Gateway.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Google Workspace identity provider",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/cloudflare-one/integrations/identity-providers/google-workspace.mdx",
+      "read": "2026-12-26",
+      "for": "google-workspace",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/cloudflare-one/integrations/identity-providers/google-workspace.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Users will authenticate to Cloudflare One using their Entra ID credentials.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Microsoft Entra ID identity provider",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/cloudflare-one/integrations/identity-providers/entra-id.mdx",
+      "read": "2026-12-26",
+      "for": "entra",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/cloudflare-one/integrations/identity-providers/entra-id.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          14,
+          14
+        ]
+      }
+    }
+  ]
+}

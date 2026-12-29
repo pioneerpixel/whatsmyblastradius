@@ -1,0 +1,155 @@
+{
+  "name": "Limit which apps people can allow to use their data",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-user-data",
+      "to": {
+        "smaller": "Apps allowed earlier keep access. Unless you turn consent off, people can still allow verified or own apps low-risk access."
+      }
+    }
+  ],
+  "default": "All users may allow apps for permissions that don't need an administrator.",
+  "recommended": "Allow user consent only for apps from verified publishers, with permissions you class as low risk, or turn it off. Then review the apps already allowed and revoke the rest.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A Privileged Role Administrator or Global Administrator",
+  "existing": "Earlier grants stay as they are. Review them under Enterprise apps and revoke what you don't need. What users granted themselves can't be revoked in the portal: use Microsoft Graph or PowerShell.",
+  "could_break": "People can't allow some apps themselves. You can turn on a request step, so they can ask an administrator.",
+  "lockout": "An app you revoke stops for the people who used it. They may not be able to allow it again themselves.",
+  "way_back": "Before: check who uses the app. After: change the consent setting back. An administrator's new grant is for the whole organization and can drop permissions.",
+  "check": "Open Enterprise apps > Consent and permissions > User consent settings.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "To reduce the risk of malicious applications attempting to trick users into granting them access to your organization's data, we recommend that you allow user consent only for applications that have been published by a verified publisher.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/enterprise-apps/configure-user-consent.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Existing consent grants remain unchanged, and users continue to have access based on the permissions previously granted.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/enterprise-apps/configure-user-consent.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          188,
+          188
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "Configure user consent settings",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Prerequisites",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Configure user consent settings",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "Restore revoked permissions granted to applications",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Restore revoked permissions granted to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/restore-permissions",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Restore revoked permissions granted to applications",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Restore revoked permissions granted to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/restore-permissions",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Configure user consent settings",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Configure user consent in Microsoft Entra admin center",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Review and revoke permissions in the Microsoft Entra admin center",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Review permissions granted to enterprise applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions",
+      "read": "2026-12-28"
+    }
+  ],
+  "same_as": "entra/limit-app-consent",
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

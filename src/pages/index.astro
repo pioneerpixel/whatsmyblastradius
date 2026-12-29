@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import { NO_GUARANTEE } from "../../lib/words.ts";
+import { dataNames, longDate, newestRead, products } from "../lib/build.ts";
+
+const title = "What's my blast radius: what one stolen login reaches";
+const description = "Tap the products you use and see what an attacker could reach if one is compromised, and what to change first. Free, and your picks stay in your browser.";
+const url = new URL("/", Astro.site).href;
+const heading = "If one account is taken over, what goes with it?";
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "What's my blast radius", url, description },
+  { "@context": "https://schema.org", "@type": "WebPage", name: heading, url, dateModified: newestRead },
+];
+---
+<Base {title} {description} path="/" kind="home" {jsonLd}>
+  <div id="link-problem" class="notice" role="alert" hidden></div>
+  <div class="home">
+    <div class="picker">
+      <h1>{heading}</h1>
+      <p>Tap what you use. You see what an attacker could reach, and what to change first.</p>
+      <noscript>
+        <p>Picking needs JavaScript. You can read each product's page instead:</p>
+        <ul class="links">
+          {products.map((p) => <li><a href={`/products/${p.id}`}>{p.name}</a></li>)}
+        </ul>
+      </noscript>
+      <div id="app" hidden data-reach={`/data/${dataNames.reach}.json`} data-texts={`/data/${dataNames.texts}.json`}>
+        <p class="search">
+          <label for="search">Search</label>
+          <input id="search" type="search" placeholder="e.g. Gmail, AWS…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" disabled />
+        </p>
+        <a class="to-results" href="#results-title">See the results</a>
+        <ul id="picked" aria-label="Picked" hidden></ul>
+        <div id="tiles"></div>
+        <p id="found" role="status" class="sr-only"></p>
+        <p class="small">Your picks stay in this browser. They are in this page's address, so your history keeps them and a printout may show them.</p>
+        <p id="said" role="status" class="sr-only"></p>
+        <div id="bar" class="bar" hidden>
+          <span id="bar-count"></span>
+          <button type="button" class="button">See what to do</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <p class="print-only">What's my blast radius, {Astro.site!.host}. Sources read up to {longDate(newestRead)}. {NO_GUARANTEE} Not connected to any vendor.</p>
+      <h2 id="results-title" tabindex="-1" class="sr-only">Results</h2>
+      <p id="loading" role="status">Loading…</p>
+      <div id="output"></div>
+      <div id="tools" class="tools" hidden>
+        <p class="actions">
+          <button type="button" id="print" class="quiet">Print</button>
+          <button type="button" id="copy-markdown" class="quiet">Copy as text (Markdown)</button>
+          <button type="button" id="copy-link" class="quiet">Copy link</button>
+          <button type="button" id="clear" class="quiet">Remove all</button>
+        </p>
+        <p id="tool-status" role="status" class="small"></p>
+      </div>
+      <details id="words" class="row words" hidden>
+        <summary><span class="text">What the technical words mean</span></summary>
+        <dl></dl>
+      </details>
+    </section>
+  </div>
+</Base>
+<script>
+  import "../scripts/check/main.ts";
+</script>

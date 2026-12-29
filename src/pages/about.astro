@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import { outgoing } from "../../lib/links.ts";
+import { longDate, newestRead } from "../lib/build.ts";
+import { RANKING_RULE, REPO_URL } from "../lib/words.ts";
+
+const title = "How this works, its sources, privacy and limits";
+const description = "What counts as within reach, how changes are picked, where the facts come from, what the server sees and what this site can't tell you.";
+const url = new URL("/about", Astro.site).href;
+const jsonLd = [{ "@context": "https://schema.org", "@type": "WebPage", name: "How this works", url, dateModified: newestRead }];
+const out = (u: string) => outgoing(u, "about");
+const file = (name: string) => out(`${REPO_URL}/blob/main/${name}`);
+---
+<Base {title} {description} path="/about" kind="about" {jsonLd}>
+  <h1>How this works</h1>
+  <p>Plain rules work everything out from data files. No AI model runs on this site. Sources read up to {longDate(newestRead)}.</p>
+
+  <h2>Within reach</h2>
+  <ul class="plain">
+    <li>Four ways in, each with its own list: your everyday login, a stolen key or token (a long password made for programs), an app, automation or AI agent you let in, and a coworker's login.</li>
+    <li>With every setting in place a line <strong>stays</strong>, <strong>gets smaller</strong> (a narrower right is still a right) or <strong>goes away</strong>, which needs a source that says the access is gone.</li>
+  </ul>
+  <details class="row">
+    <summary><span class="text">“Do these first” and the order of changes</span></summary>
+    <div class="body">
+      <p>One line protects the sign-ins. Then come the changes that do most with the vendors' defaults, five lines at most.</p>
+      <p>{RANKING_RULE} There are no scores: a count of lines is not a measure of damage.</p>
+    </div>
+  </details>
+
+  <h2>Sources</h2>
+  <p>
+    Quotes are from the vendor's documentation or openly licensed files, word for word, with the date read. <a href={file("data/NOTICE.md")} rel="noopener">Licenses and credits</a>.
+  </p>
+  <details class="row">
+    <summary><span class="text">Whose advice, and which vendors are quoted</span></summary>
+    <div class="body">
+      <p>Each recommendation says whose it is: the vendor, a US government baseline, a checking tool (named), or us.</p>
+      <p>Class A vendors allow reuse with credit. Of class B we quote one or two sentences. Products whose vendors don't allow using their documentation are left out or built from openly licensed files.</p>
+    </div>
+  </details>
+
+  <h2>Privacy</h2>
+  <ul class="plain">
+    <li>Your picks and searches are handled in your browser, without cookies or browser storage.</li>
+    <li>Picks are written after the # in the address, which browsers don't send to a server. Your history keeps it, and a printout may show it.</li>
+    <li>The server sees ordinary page requests, for example that somebody opened a product's page.</li>
+    <li>Page views of the home page aren't counted. The other pages use Cloudflare Web Analytics.</li>
+    <li>Links to other sites carry a tag that says where the visit came from, whatever you picked.</li>
+  </ul>
+
+  <h2>No promises</h2>
+  <p>This is information with its sources. It comes without any guarantee, and doing everything listed may not keep an attacker out.</p>
+
+  <h2>Limits</h2>
+  <p>
+    We don't know your settings or your plan. Products and connections are missing: see the <a href={file("GAPS.md")} rel="noopener">known gaps</a> and{" "}
+    <a href={file("PRODUCTS.md")} rel="noopener">the plan</a>. Vendors change their products, so check the source.
+  </p>
+
+  <h2>Report a mistake</h2>
+  <p>
+    Open an issue on <a href={out(`${REPO_URL}/issues`)} rel="noopener">GitHub</a>. For a security problem with this site, follow{" "}
+    <a href={file("SECURITY.md")} rel="noopener">SECURITY.md</a>.
+  </p>
+</Base>
+<script>
+  import "../scripts/site.ts";
+</script>

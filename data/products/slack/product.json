@@ -1,0 +1,222 @@
+{
+  "id": "slack",
+  "compromised": "The Primary Owner of your Slack workspace.",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Read the conversations you can see, and send messages and files as you",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Send messages and upload files",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Permissions by role in Slack",
+          "url": "https://slack.com/help/articles/201314026-Permissions-by-role-in-Slack",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "User tokens represent the same access a user has to a workspace: the channels, conversations, users, reactions, and so on that they can see.",
+          "from": "vendor",
+          "source_name": "Slack Developer Docs, Tokens",
+          "url": "https://docs.slack.dev/authentication/tokens/",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-public",
+      "way": "login",
+      "text": "Join any public channel in your workspace",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Join any public channel",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Permissions by role in Slack",
+          "url": "https://slack.com/help/articles/201314026-Permissions-by-role-in-Slack",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-workspace",
+      "way": "login",
+      "text": "Run the workspace with the highest permissions, including deleting it or handing it over",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The Workspace Primary Owner holds the highest level of permissions in Slack — only this person can delete the workspace or transfer ownership to someone else.",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Understand the Primary Owner role",
+          "url": "https://slack.com/help/articles/360038161033-Understand-the-primary-owner-role",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-export",
+      "way": "login",
+      "text": "Export public channel messages, and private ones and DMs if Slack approves (Business+)",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Workspace Owners and Admins can export messages and file links from public channels in JSON format.",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Export your workspace data",
+          "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "For legal and regulatory compliance, Workspace Owners can apply to access a self-serve data export tool for messages and file links from public channels, private channels, and DMs in JSON format.",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Export your workspace data",
+          "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-token",
+      "way": "key",
+      "text": "A stolen Slack app token can read and post with the permissions that app was given",
+      "when": "if-made",
+      "when_note": "Only if an app in your workspace has a token and that token gets out.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "They tie together all the scopes and permissions your app has obtained, allowing it to read, write, and interact.",
+          "from": "vendor",
+          "source_name": "Slack Developer Docs, Tokens",
+          "url": "https://docs.slack.dev/authentication/tokens/",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Without token rotation, the access token never expires.",
+          "from": "vendor",
+          "source_name": "Slack Developer Docs, Using token rotation",
+          "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-installed",
+      "way": "app",
+      "text": "An app a member added can see information and take actions as its permissions allow",
+      "when": "if-made",
+      "when_note": "Only if somebody added an app to the workspace.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Before you install an app or approve an app installation request, you'll see a full list of permissions the app is requesting, including what information it can view and what actions it can take in your workspace.",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Understand app permissions",
+          "url": "https://slack.com/help/articles/115003461503-Understand-app-permissions",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Apps connect third-party services to Slack, and by default, members can install them without approval from a Workspace Owner.",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Manage app approval for your workspace",
+          "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-account",
+      "way": "staff",
+      "text": "Read the conversations that coworker can see, and send messages and files as them",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Send messages and upload files",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Permissions by role in Slack",
+          "url": "https://slack.com/help/articles/201314026-Permissions-by-role-in-Slack",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "User tokens represent the same access a user has to a workspace: the channels, conversations, users, reactions, and so on that they can see.",
+          "from": "vendor",
+          "source_name": "Slack Developer Docs, Tokens",
+          "url": "https://docs.slack.dev/authentication/tokens/",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-public",
+      "way": "staff",
+      "text": "Join any public channel as that coworker",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Join any public channel",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Permissions by role in Slack",
+          "url": "https://slack.com/help/articles/201314026-Permissions-by-role-in-Slack",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-invite",
+      "way": "staff",
+      "text": "Invite new people into your Slack workspace",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "By default, members (but not guests or Frontline Members) can invite new members to your workspace.",
+          "from": "vendor",
+          "source_name": "Slack Help Center, Require admin approval for invitations to Slack",
+          "url": "https://slack.com/help/articles/115004854783-Require-admin-approval-for-invitations-to-Slack",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

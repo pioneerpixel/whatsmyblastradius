@@ -1,0 +1,149 @@
+{
+  "from": "entra",
+  "to": "azure",
+  "type": "same-account",
+  "needs": [
+    "entra/login-account"
+  ],
+  "gives": [
+    "azure/login-resources",
+    "azure/login-grant"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "azure/narrow-everyday-role"
+      ],
+      "limits": [
+        {
+          "thing": "azure/login-resources",
+          "to": {
+            "smaller": "What the narrower role of your login allows stays within reach."
+          }
+        },
+        {
+          "thing": "azure/login-grant",
+          "to": "removed"
+        }
+      ]
+    },
+    {
+      "settings": [
+        "azure/just-in-time"
+      ],
+      "limits": [
+        {
+          "thing": "azure/login-resources",
+          "to": {
+            "smaller": "Works only for a limited time, after another person approves."
+          }
+        },
+        {
+          "thing": "azure/login-grant",
+          "to": {
+            "smaller": "Works only for a limited time, after another person approves."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by giving your work account the Owner role in Azure, an attacker with that login is Owner there too.",
+  "after": "It is still the same login. The attacker gets the role that it keeps in Azure.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "You can assign a role to a user, group, service principal, or managed identity.",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "User - An individual who has a profile in Microsoft Entra ID.",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          22,
+          22
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When planning your access control strategy, it's a best practice to grant users the least privilege to get their work done.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If the role requires approval to activate, a notification appears in the upper right corner of the user's browser informing them the request is pending approval.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, What is Microsoft Entra Privileged Identity Management?",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-configure.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          141,
+          141
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Grants full access to manage all resources, but does not allow you to assign roles in Azure RBAC, manage assignments in Azure Blueprints, or share image galleries.",
+      "from": "vendor",
+      "source_name": "Azure docs, Azure built-in roles for Privileged",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/built-in-roles/privileged.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    }
+  ]
+}

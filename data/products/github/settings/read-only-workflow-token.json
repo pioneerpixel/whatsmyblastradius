@@ -1,0 +1,108 @@
+{
+  "name": "Give automated workflows read access only by default",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-workflow-write",
+      "to": {
+        "smaller": "Stored passwords and keys stay within reach, and a workflow file that asks for write access gets it."
+      }
+    }
+  ],
+  "default": "Read access for new organizations. The page doesn't say what older ones have.",
+  "recommended": "Under Actions, General, Workflow permissions, choose read access for the contents and packages permissions.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "GitHub's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization owner",
+  "existing": "The organization's choice also applies to its repositories. Check workflow files that ask for write access themselves.",
+  "could_break": "A workflow that writes to the repository without asking for that right may stop working.",
+  "lockout": "A deploy or release workflow that needs write access may fail.",
+  "way_back": "Before: add a permissions key to workflows that must write. After: an owner can switch back to read and write.",
+  "check": "Open Settings, Actions, General, Workflow permissions.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "It's good security practice to set the default permission for the GITHUB_TOKEN to read access only for repository contents.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, when you create a new organization, GITHUB_TOKEN only has read access for the contents and packages scopes.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Disabling or limiting GitHub Actions for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "existing",
+        "lockout",
+        "way_back",
+        "could_break"
+      ],
+      "quote": "Anyone with write access to a repository can modify the permissions granted to the GITHUB_TOKEN, adding or removing access as required, by editing the permissions key in the workflow file.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Disabling or limiting GitHub Actions for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "existing"
+      ],
+      "quote": "If you select a restrictive option as the default in your organization settings, the same option is selected in the settings for repositories within your organization, and the permissive option is disabled.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Disabling or limiting GitHub Actions for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Organization owners can enable, disable, and limit GitHub Actions for an organization.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Disabling or limiting GitHub Actions for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back",
+        "check"
+      ],
+      "quote": "Under \"Workflow permissions\", choose whether you want the GITHUB_TOKEN to have read and write access for all permissions (the permissive setting), or just read access for the contents and packages permissions (the restricted setting).",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Disabling or limiting GitHub Actions for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "In the left sidebar, click Actions, then click General.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Disabling or limiting GitHub Actions for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "could_break"
+  ]
+}

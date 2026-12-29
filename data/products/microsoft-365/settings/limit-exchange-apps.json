@@ -1,0 +1,116 @@
+{
+  "name": "Limit which mailboxes an app can open",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-all-mailboxes",
+      "to": {
+        "smaller": "Only the mailboxes in the scope you give it, once its organization-wide mail permission is removed."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give the app its mail permission in Exchange Online for named mailboxes only, then remove the organization-wide one in Microsoft Entra ID.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An Exchange administrator who is in the Organization Management role group",
+  "existing": "A mail permission the app already has in Microsoft Entra ID keeps covering every mailbox until you remove it.",
+  "could_break": "The app can't open mailboxes outside the scope or use Autodiscover. Members of nested groups are left out.",
+  "lockout": "An app can stop: for a mailbox outside its scope, or if it relies on Autodiscover.",
+  "way_back": "Before: list the mailboxes the app needs. After: widen the scope or grant it in Entra ID again. Changes can take 30 minutes to 2 hours.",
+  "check": "Run Test-ServicePrincipalAuthorization for the app. It does not show permissions granted in Microsoft Entra ID, so check there too.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "This grant can be paired with a scope of access (resource scope) to specify which mailboxes an app can access.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "recommendation"
+      ],
+      "quote": "You need to ensure that you removed the organization-wide unscoped permissions assigned in Microsoft Entra ID.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Requirements",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Testing Authorization",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "Why is Autodiscover not working?",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Limitations",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "How to migrate from Application Access Policies to RBAC for Applications?",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Testing Authorization",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "name": "Stop default service accounts from getting Editor or Owner",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-default-editor",
+      "to": {
+        "smaller": "Accounts that already hold Editor keep it until you remove it. Other roles stay."
+      }
+    }
+  ],
+  "default": "Blocked at creation for organizations created on or after May 3, 2024. Older ones may grant Editor.",
+  "recommended": "Enforce the constraint iam.managed.preventPrivilegedBasicRolesForDefaultServiceAccounts, which blocks Editor and Owner. Then remove Editor from the default service accounts that have it.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "Somebody with the Organization Policy Administrator role",
+  "existing": "The constraint isn't retroactive. Remove the Editor role from default service accounts that have it now.",
+  "could_break": "A program that needs rights it no longer has is refused.",
+  "lockout": "After you remove Editor, programs and deploys that relied on it can fail.",
+  "way_back": "Before: note what each program needs. After: grant the account the specific role that is missing.",
+  "check": "Look for default service accounts with Editor or Owner in each project's allow policy.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "To improve security, we strongly recommend that you disable the automatic role grant.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Restricting service accounts",
+      "url": "https://docs.cloud.google.com/organization-policy/restrict-service-accounts",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "This constraint prevents default service accounts from ever being granted the Editor or Owner roles, either automatically or manually.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Restricting service accounts",
+      "url": "https://docs.cloud.google.com/organization-policy/restrict-service-accounts",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "These constraints are not retroactive; they do not affect previously created and configured service accounts.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Restricting service accounts",
+      "url": "https://docs.cloud.google.com/organization-policy/restrict-service-accounts",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Google Cloud security baseline constraints are enforced for all organizations created on or after May 3, 2024.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Managing baseline constraints",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/manage-baseline-constraints",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "ask your administrator to grant you the Organization policy administrator (roles/orgpolicy.policyAdmin) IAM role on the organization.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Managing baseline constraints",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/manage-baseline-constraints",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "These constraints are not retroactive; they do not affect previously created and configured service accounts.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Restricting service accounts",
+      "url": "https://docs.cloud.google.com/organization-policy/restrict-service-accounts",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "could_break"
+      ],
+      "quote": "This constraint prevents default service accounts from ever being granted the Editor or Owner roles, either automatically or manually.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Restricting service accounts",
+      "url": "https://docs.cloud.google.com/organization-policy/restrict-service-accounts",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Instead, grant the most limited predefined roles or custom roles that meet your needs.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Roles and permissions",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "You can view what roles a user is granted for an organization resource by getting that resource's allow policy.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Access control for organization resources with IAM",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/access-control-org",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

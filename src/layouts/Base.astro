@@ -1,0 +1,82 @@
+---
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-600.css";
+import "@fontsource/barlow-semi-condensed/latin-700.css";
+import "../styles/global.css";
+import { NO_GUARANTEE } from "../../lib/words.ts";
+import { outgoing } from "../../lib/links.ts";
+import { REPO_URL } from "../lib/words.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Null for the error page: no canonical address. */
+  path: string | null;
+  /** The kind of page: the campaign of our UTM tags. */
+  kind: "home" | "products" | "product" | "about" | "error";
+  jsonLd?: object[];
+}
+const { title, description, path, kind, jsonLd = [] } = Astro.props;
+const canonical = path === null ? null : new URL(path, Astro.site).href;
+const image = new URL("/og.png", Astro.site).href;
+// Analytics never on the page with the picker, nor on the error page.
+const token = kind === "home" || kind === "error" ? "" : (import.meta.env.PUBLIC_ANALYTICS_TOKEN ?? "");
+const nav = [["/", "Check"], ["/products", "Products"], ["/about", "About"]] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    {kind === "home" && <meta name="referrer" content="no-referrer" />}
+    {token && <meta name="analytics-token" content={token} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:site_name" content="What's my blast radius" />
+    <meta property="og:type" content={kind === "product" ? "article" : "website"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="What's my blast radius: what an attacker could reach if one of your accounts is compromised" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    {jsonLd.map((d) => <script type="application/ld+json" is:inline set:html={JSON.stringify(d).replace(/</g, "\\u003c")} />)}
+  </head>
+  <body data-page={kind}>
+    <a href="#main" class="skip">Skip to the content</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <a href="/" class="brand">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3.3"></circle>
+            <circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+            <circle cx="16" cy="16" r="3.5" fill="currentColor"></circle>
+          </svg>
+          What's my blast radius
+        </a>
+        <nav aria-label="Main">
+          {nav.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.replace(/\.html$/, "") === href ? "page" : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="wrap">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>{NO_GUARANTEE}</p>
+        <p>
+          Not connected to any vendor. <a href="/about">How this works</a>, <a href={outgoing(REPO_URL, kind)} rel="noopener">code and data on GitHub</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "from": "microsoft-365",
+  "to": "slack",
+  "type": "email-reset",
+  "needs": [
+    "microsoft-365/login-account",
+    "microsoft-365/app-all-mailboxes"
+  ],
+  "gives": [
+    "slack/login-account",
+    "slack/login-public",
+    "slack/login-workspace",
+    "slack/login-export"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "slack/require-2fa"
+      ],
+      "limits": [
+        {
+          "thing": "slack/login-account",
+          "to": {
+            "smaller": "An attacker who also has your second step still gets in."
+          }
+        },
+        {
+          "thing": "slack/login-public",
+          "to": {
+            "smaller": "An attacker who also has your second step still gets in."
+          }
+        },
+        {
+          "thing": "slack/login-workspace",
+          "to": {
+            "smaller": "An attacker who also has your second step still gets in."
+          }
+        },
+        {
+          "thing": "slack/login-export",
+          "to": {
+            "smaller": "An attacker who also has your second step still gets in."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by using this mailbox for your Slack account, an attacker who reads it can get Slack's sign-in code and sign in as you.",
+  "after": "With two-factor authentication on, Slack asks for that code too, so the mailbox alone isn't enough, going by Slack's page.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Check your email for a confirmation code from Slack and enter it.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Sign in to Slack",
+      "url": "https://slack.com/help/articles/212681477-Sign-in-to-Slack",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Note: If your workspace or organization requires two-factor authentication (2FA), you'll need to provide a 6-digit authentication code to sign in.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Sign in to Slack",
+      "url": "https://slack.com/help/articles/212681477-Sign-in-to-Slack",
+      "read": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Limit where cloud agents can send data",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-send-out",
+      "to": {
+        "smaller": "The domains you list and a few the vendor keeps open stay reachable."
+      }
+    }
+  ],
+  "default": "Cloud agents have internet access by default.",
+  "recommended": "Set network access to Allowlist only, and list only the domains your work needs. Saved environments can have their own mode.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor's page names no paid plan for the modes. Only Enterprise can lock the mode for members."
+  },
+  "audience": "everyone",
+  "who": "Each user, or a team admin for the whole team",
+  "existing": "A user's or environment's own mode can override a team default that isn't locked. Check each one.",
+  "could_break": "Screenshot and video uploads fail unless you list the vendor's upload address.",
+  "lockout": "A cloud agent task or deploy that needs an unlisted address can't reach it.",
+  "way_back": "Before: list the addresses your builds need. After: add the domain or change the mode.",
+  "check": "Open the Cloud Agents dashboard and read the network access mode under Security.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Even in Allowlist only mode, a small set of domains remain accessible so Cloud Agents can function.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Cloud Agents secrets and network",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "The agent has internet access by default.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Cloud Agents secrets and network",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "existing",
+        "lockout",
+        "way_back",
+        "could_break",
+        "check"
+      ],
+      "where": "Network access: Access modes; Artifact uploads; User-level settings; Environment-level settings; Team-level settings",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Cloud Agents secrets and network",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "way_back",
+    "check"
+  ]
+}

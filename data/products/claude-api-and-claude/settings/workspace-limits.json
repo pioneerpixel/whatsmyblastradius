@@ -1,0 +1,79 @@
+{
+  "name": "Give each Claude API use its own workspace and spend limit",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-api",
+      "to": {
+        "smaller": "The key still works in its own workspace, up to the monthly spend limit you set there."
+      }
+    }
+  ],
+  "default": "A new workspace's limits match the organization's limits until you set them.",
+  "recommended": "First replace administrators' organization-wide keys. Then give each app a workspace, spend limit and own key, and delete keys that reach further.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Anthropic's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "The vendor doesn't say",
+  "existing": "Keys made earlier keep their scope. Replace them. A limit on the default workspace might not count or stop some use.",
+  "could_break": "Programs stop if their key is deleted or the limit is reached. A new workspace's key can't reach files and batches stored in the old one.",
+  "lockout": "A program stops once its old key is deleted or the spend limit is reached.",
+  "way_back": "Before: move each program to its new key and fetch files it needs. After: raise the limit, or make a new key. A deleted key stays gone.",
+  "check": "Open Spend limits in the Claude Console and choose the workspace under Workspace limits.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "Cap monthly spending for a workspace.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workspaces",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "A spend limit on the default workspace might not count or stop some usage in that workspace.",
+      "from": "vendor",
+      "source_name": "Claude Platform Docs, Workspaces",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "default",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Workspace limits: Setting workspace limits; API keys and resource scoping",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workspaces",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "existing",
+        "way_back"
+      ],
+      "where": "Key types; Keep a key safe; Replace a workspace key",
+      "from": "vendor",
+      "source_name": "Claude Docs, Developer API keys",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

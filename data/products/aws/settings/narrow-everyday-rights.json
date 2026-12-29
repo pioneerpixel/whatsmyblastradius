@@ -1,0 +1,136 @@
+{
+  "name": "Give your everyday AWS login only the rights its work needs",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-everything",
+      "to": {
+        "smaller": "What the everyday user was still allowed to do stays within reach."
+      },
+      "with": [
+        "stop-using-root"
+      ]
+    },
+    {
+      "thing": "login-assigned",
+      "to": {
+        "smaller": "What the assigned permission set allows stays within reach."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give the everyday user only what the work needs, without the right to change permissions. Keep a separate administrator for that.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "AWS's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "undo": "Whoever holds permissions management can change these rights. Give the everyday user no such right.",
+  "existing": "Remove broad policies and permission sets that are assigned already. A user can have more than one.",
+  "could_break": "Tasks that need a right you left out are refused.",
+  "lockout": "If the rights are too narrow, your own work or deploys can be refused.",
+  "way_back": "Before: keep a separate administrator login. After: the administrator adds the missing right.",
+  "check": "Look at the policies or permission sets assigned to the everyday user.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "When you set permissions with IAM policies, grant only the permissions required to perform a task.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Security best practices in IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Permission sets define the level of access that users and groups have to an AWS account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Setting up SCIM and SAML with Google Workspace and IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You can assign more than one permission set to a user.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Setting up SCIM and SAML with Google Workspace and IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "You might have IAM users, roles, permissions, policies, or credentials that you no longer need in your AWS account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Security best practices in IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "Apply least-privilege permissions",
+      "from": "vendor",
+      "source_name": "AWS documentation, Security best practices in IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Apply least-privilege permissions",
+      "from": "vendor",
+      "source_name": "AWS documentation, Security best practices in IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Apply least-privilege permissions",
+      "from": "vendor",
+      "source_name": "AWS documentation, Security best practices in IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "You can assign more than one permission set to a user.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Setting up SCIM and SAML with Google Workspace and IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "In some scenarios, you might want to delegate permissions management within an account to others.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Security best practices in IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

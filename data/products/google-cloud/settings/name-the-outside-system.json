@@ -1,0 +1,107 @@
+{
+  "name": "Name which outside repository or account may use Google Cloud",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-outside",
+      "to": {
+        "smaller": "The repository, account or role you name can still use what it was given."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Set an attribute condition that names your GitHub organization, repository and branch, by their ID numbers where you can. For other clouds, name the exact AWS role or Azure account.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Somebody with the Workload Identity Pool Admin role on the project",
+  "existing": "Edit the providers that exist too. Each one needs its own condition.",
+  "could_break": "Sign-ins that don't match the condition are rejected.",
+  "lockout": "If the condition doesn't match your pipeline or workload, its deploys fail.",
+  "way_back": "Before: note the values your pipeline sends. After: correct the attribute condition.",
+  "check": "Open each workload identity pool provider and read its attribute condition.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We recommend that you configure a Workload Identity Federation attribute condition to check that the token originated from a trusted tenant or, in the case of GitHub or Terraform Cloud, a trusted organization.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Best practices for using Workload Identity Federation",
+      "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "If the attribute condition evaluates to true for a given credential, the credential is accepted. Otherwise, the credential is rejected.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with AWS or Azure VMs",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You can use an attribute condition to restrict which IAM users and roles can use Workload Identity Federation to obtain short-lived Google Cloud tokens.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with AWS or Azure VMs",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "If you delete your GitHub repository or GitHub organization, someone may be able to claim that same name and establish an identity.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with deployment pipelines",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "ask your administrator to grant you the Workload Identity Pool Admin (roles/iam.workloadIdentityPoolAdmin) IAM role on the project.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with deployment pipelines",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing",
+        "check",
+        "way_back"
+      ],
+      "quote": "This section describes how you can update the attribute condition on an existing workload identity pool provider",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with deployment pipelines",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "If the attribute condition evaluates to true for a given credential, the credential is accepted. Otherwise, the credential is rejected.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with deployment pipelines",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

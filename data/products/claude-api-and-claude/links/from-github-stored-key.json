@@ -1,0 +1,66 @@
+{
+  "from": "github",
+  "to": "claude-api-and-claude",
+  "type": "token",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code",
+    "github/staff-workflow-secrets"
+  ],
+  "gives": [
+    "claude-api-and-claude/key-api"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "claude-api-and-claude/workspace-limits"
+      ],
+      "limits": [
+        {
+          "thing": "claude-api-and-claude/key-api",
+          "to": {
+            "smaller": "The stored key works in its own workspace, up to the spend limit set there."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by storing a Claude API key in GitHub, an attacker who can change the code that a workflow runs may get that key.",
+  "after": "The stored key works until it expires or you delete it.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Your CI jobs can then call the Claude API without an `ANTHROPIC_API_KEY` secret stored in your repository.",
+      "from": "vendor",
+      "source_name": "Claude Platform Docs, WIF with GitHub Actions",
+      "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Any user with write access to your repository has read access to all secrets configured in your repository.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "limit"
+      ],
+      "where": "Workspace limits: Setting workspace limits",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workspaces",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces"
+    }
+  ]
+}

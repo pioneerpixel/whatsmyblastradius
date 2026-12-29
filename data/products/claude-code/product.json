@@ -1,0 +1,180 @@
+{
+  "id": "claude-code",
+  "compromised": "The person using Claude Code, on their computer and in cloud sessions.",
+  "things": [
+    {
+      "id": "login-cloud",
+      "way": "login",
+      "text": "Start cloud sessions that clone your GitHub repositories and push branches",
+      "when": "if-made",
+      "when_note": "Only if you use cloud sessions and connected GitHub.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Cloud sessions need access to your GitHub repositories to clone code and push branches.",
+          "from": "vendor",
+          "source_name": "Use Claude Code in the cloud, Claude Code",
+          "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "plan"
+          ],
+          "quote": "Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with a seat that includes Claude Code.",
+          "from": "vendor",
+          "source_name": "Get started with cloud sessions, Claude Code",
+          "url": "https://code.claude.com/docs/en/web-quickstart",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "key-stored",
+      "way": "key",
+      "text": "Read the Claude sign-in that Claude Code saves on your computer",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "On Linux, credentials are stored in ~/.claude/.credentials.json with file mode 0600.",
+          "from": "vendor",
+          "source_name": "Authentication, Claude Code",
+          "url": "https://code.claude.com/docs/en/authentication",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "On Windows, credentials are stored in %USERPROFILE%\\.claude\\.credentials.json and inherit the access controls of your user profile directory, which restricts the file to your user account by default.",
+          "from": "vendor",
+          "source_name": "Authentication, Claude Code",
+          "url": "https://code.claude.com/docs/en/authentication",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-project",
+      "way": "app",
+      "text": "Claude Code edits files and runs commands in your project folder",
+      "when": "default",
+      "when_note": "In auto mode, the built-in start mode, a second model checks actions instead of you.",
+      "evidence": [
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions.",
+          "from": "vendor",
+          "source_name": "Choose a permission mode, Claude Code",
+          "url": "https://code.claude.com/docs/en/permission-modes",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Read-only actions and file edits in your working directory are auto-approved, except writes to protected paths.",
+          "from": "vendor",
+          "source_name": "Choose a permission mode, Claude Code",
+          "url": "https://code.claude.com/docs/en/permission-modes",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-read-outside",
+      "way": "app",
+      "text": "Claude Code reads files elsewhere on your computer",
+      "when": "default",
+      "when_note": "In auto mode it does this without asking, apart from files on network paths.",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "In auto mode, Claude reads files outside your working directories without a prompt by default, apart from files on network paths.",
+          "from": "vendor",
+          "source_name": "Choose a permission mode, Claude Code",
+          "url": "https://code.claude.com/docs/en/permission-modes",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-network",
+      "way": "app",
+      "text": "Commands Claude Code runs can send data to websites and servers",
+      "when": "default",
+      "when_note": "Sandboxing is off at first. In auto mode, a second model checks actions before they run.",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "By default, these commands can change any file you can edit and connect to any website or server you can reach.",
+          "from": "vendor",
+          "source_name": "Bash sandboxing overview, Claude Code",
+          "url": "https://code.claude.com/docs/en/sandboxing",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "In auto mode, a classifier model reviews actions instead of you; how the classifier evaluates actions lists which actions it reviews and which skip it.",
+          "from": "vendor",
+          "source_name": "Choose a permission mode, Claude Code",
+          "url": "https://code.claude.com/docs/en/permission-modes",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-full-access",
+      "way": "app",
+      "text": "Claude Code runs commands and edits files without asking or checking",
+      "when": "if-made",
+      "when_note": "Only if you turn on bypass permissions mode. A few actions still prompt.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "bypassPermissions mode disables most permission prompts and safety checks so tool calls execute immediately, including writes to protected paths.",
+          "from": "vendor",
+          "source_name": "Choose a permission mode, Claude Code",
+          "url": "https://code.claude.com/docs/en/permission-modes",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-tools",
+      "way": "app",
+      "text": "Outside tools connected to Claude Code reach your data and services",
+      "when": "if-made",
+      "when_note": "Only if somebody connected an MCP server (an outside tool) or a connector.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "MCP servers give Claude Code access to your tools, databases, and APIs.",
+          "from": "vendor",
+          "source_name": "Connect Claude Code to tools via MCP, Claude Code",
+          "url": "https://code.claude.com/docs/en/mcp",
+          "read": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "name": "Replace Owner and Editor on your everyday login with narrow roles",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-projects",
+      "to": {
+        "smaller": "The narrow roles you keep still apply, and a new project you create still makes you its Owner."
+      },
+      "with": [
+        "separate-org-admin"
+      ]
+    }
+  ],
+  "default": "A person who creates a project gets the Owner role on it.",
+  "recommended": "Grant predefined or custom roles that cover your work, without the right to change access. Remove Owner, Editor, Admin and Writer.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An Organization Administrator, or the Owner of a project",
+  "undo": "Only a login allowed to change access can give the role back. This holds if your new roles don't include that right.",
+  "existing": "Remove the Owner and Editor grants your login already has, on every project, folder and the organization.",
+  "could_break": "Work that needs a right you left out is refused.",
+  "lockout": "If the new roles are too narrow, your own work or deploys can be refused.",
+  "way_back": "Before: keep another account that can change access. After: that account adds the missing role.",
+  "check": "View the allow policy (the list of who has which role) of the organization and of each project.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "In production environments, do not grant basic roles unless there is no alternative.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Roles and permissions",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Instead, grant the most limited predefined roles or custom roles that meet your needs.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Roles and permissions",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "For example, when a user creates a project, they're automatically granted the Owner role on that project.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Roles and permissions",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Managing roles and permissions for a project and all resources within the project",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Roles and permissions",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who",
+        "undo",
+        "way_back"
+      ],
+      "quote": "Access to manage IAM policies and view organization policies for organizations, folders, and projects.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Access control for organization resources with IAM",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/access-control-org",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing",
+        "could_break",
+        "lockout"
+      ],
+      "quote": "In production environments, do not grant basic roles unless there is no alternative.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Roles and permissions",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "You can view what roles a user is granted for an organization resource by getting that resource's allow policy.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Access control for organization resources with IAM",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/access-control-org",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "claude-api-and-claude",
+  "compromised": "An administrator of the organization that pays for the Claude API.",
+  "things": [
+    {
+      "id": "login-org",
+      "way": "login",
+      "text": "Manage the Claude Console organization: members, every workspace, API keys and billing",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Can do all of the preceding, plus manage users",
+          "from": "vendor",
+          "source_name": "Claude Docs, Admin API",
+          "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Organization admins automatically receive Workspace Admin access to all workspaces.",
+          "from": "vendor",
+          "source_name": "Claude Docs, Workspaces",
+          "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-api",
+      "way": "key",
+      "text": "A stolen Claude API key runs up charges and reaches stored data, in one workspace or more",
+      "when": "if-made",
+      "when_note": "Only if somebody made a Claude API key (a long password for programs). A key can be for one workspace or more.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "This can prevent data leaks and reduce the likelihood of being charged for abusive use.",
+          "from": "vendor",
+          "source_name": "Claude Docs, IP allowlisting",
+          "url": "https://platform.claude.com/docs/en/manage-claude/ip-allowlist",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The key works in several workspaces, so each Claude API request names one",
+          "from": "vendor",
+          "source_name": "Claude Platform Docs, Developer API keys",
+          "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-admin",
+      "way": "key",
+      "text": "A stolen admin key, or an admin's organization-wide key, manages members and keys",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody made an Admin API key, or a personal or service account key for the whole organization.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Manage organization members, workspaces, invites, and API keys programmatically with the Admin API, using an Admin API key, an `org:admin` OAuth token, or a personal or service account key.",
+          "from": "vendor",
+          "source_name": "Claude Platform Docs, Admin API",
+          "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "A personal or service account key has the permissions of its user or service account.",
+          "from": "vendor",
+          "source_name": "Claude Platform Docs, Workspaces",
+          "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-outside",
+      "way": "app",
+      "text": "An outside system uses the Claude API access you gave it, without a stored key",
+      "when": "if-made",
+      "when_note": "Only if somebody set up workload identity federation (trust in another system's sign-in).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Anthropic validates it against trust rules you configure in the Claude Console and returns a short-lived Anthropic access token bound to a service account in your organization.",
+          "from": "vendor",
+          "source_name": "Claude Docs, Workload Identity Federation",
+          "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The default is workspace:developer, which grants the same access as a workspace API key.",
+          "from": "vendor",
+          "source_name": "Claude Docs, Workload Identity Federation",
+          "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-keys",
+      "way": "staff",
+      "text": "A coworker's login makes and uses Claude API keys",
+      "when": "if-made",
+      "when_note": "Only if the coworker has a developer or admin role.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Can use playground and manage API keys",
+          "from": "vendor",
+          "source_name": "Claude Docs, Admin API",
+          "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Workspace Limited Developers, Workspace Developers, and Workspace Admins can create two key types in their workspace: personal keys and legacy workspace keys.",
+          "from": "vendor",
+          "source_name": "Claude Docs, Workspaces",
+          "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

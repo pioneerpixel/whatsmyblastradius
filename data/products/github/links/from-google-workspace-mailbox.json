@@ -1,0 +1,74 @@
+{
+  "from": "google-workspace",
+  "to": "github",
+  "type": "email-reset",
+  "needs": [
+    "google-workspace/login-account"
+  ],
+  "gives": [
+    "github/login-account",
+    "github/login-code",
+    "github/login-people"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "github/require-2fa"
+      ],
+      "limits": [
+        {
+          "thing": "github/login-account",
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
+        },
+        {
+          "thing": "github/login-code",
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
+        },
+        {
+          "thing": "github/login-people",
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by using this mailbox for your GitHub account, an attacker who reads it can set a new GitHub password and sign in.",
+  "after": "With two-factor authentication on, GitHub asks for its second step during a reset too. The mailbox alone then isn't enough, going by GitHub's page.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "GitHub will email you a link that will allow you to reset your password.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Updating your GitHub access credentials",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/updating-your-github-access-credentials",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you have enabled two-factor authentication, you will be prompted for your 2FA credentials:",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Updating your GitHub access credentials",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/updating-your-github-access-credentials",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Cloud-backed passkey services allow passkeys to be synced across devices (such as Apple devices, Android devices, or password managers) so they can be used from more places and are less easily lost.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About passkeys",
+      "url": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
+      "read": "2026-12-26"
+    }
+  ]
+}

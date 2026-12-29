@@ -1,0 +1,78 @@
+{
+  "name": "Restrict what each OpenAI API key can do",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-api",
+      "to": {
+        "smaller": "The key still does what its permissions allow, until you revoke it."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give each program its own project service account with only the roles it needs, restrict its key, and revoke old unrestricted keys.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The key's owner, a project owner or an organization owner",
+  "existing": "Change the permissions of keys that exist, or replace and revoke them.",
+  "could_break": "A program gets errors if its key lacks a permission it needs.",
+  "lockout": "A program or deploy stops if its key lacks a permission it needs.",
+  "way_back": "Before: note what each program calls. After: add the permission to the key if its owner has it, or issue a new key.",
+  "check": "Open the API keys page in the OpenAI dashboard and look at each key's permissions.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "Key scopes can restrict what the key can do, but they don’t grant permissions that the user or service account doesn’t have.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, API keys and service accounts",
+      "url": "https://developers.openai.com/api/docs/guides/api-keys",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Assign a service account only the roles its workload needs, then restrict its keys where appropriate.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, API keys and service accounts",
+      "url": "https://developers.openai.com/api/docs/guides/api-keys",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who"
+      ],
+      "where": "Permissions",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Manage permissions in the OpenAI platform",
+      "url": "https://developers.openai.com/api/docs/guides/rbac"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Understand permissions and scope; Manage credentials through their lifecycle",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, API keys and service accounts",
+      "url": "https://developers.openai.com/api/docs/guides/api-keys"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "from": "openai-api-and-chatgpt",
+  "to": "github",
+  "type": "oauth-app",
+  "needs": [
+    "openai-api-and-chatgpt/login-account"
+  ],
+  "gives": [
+    "github/app-read-code"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your ChatGPT login may read, through the app, the code your GitHub account lets it reach.",
+  "after": "What the connected account and the app may reach stays within reach until you disconnect the app.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Connected apps use the permissions of the authorized account, which can be an individual, shared, or agent-owned account.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, ChatGPT cloud security",
+      "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "MCP servers: services that connect ChatGPT and Codex to tools and information in systems such as GitHub, Slack, or Google Drive.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Plugins",
+      "url": "https://learn.chatgpt.com/docs/plugins",
+      "read": "2026-12-26"
+    }
+  ]
+}

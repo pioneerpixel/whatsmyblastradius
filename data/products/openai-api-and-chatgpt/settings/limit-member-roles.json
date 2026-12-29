@@ -1,0 +1,72 @@
+{
+  "name": "Give OpenAI project members only the permissions they need",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-keys",
+      "to": {
+        "smaller": "Their organization role still counts. Even Org reader can manage own keys, files and model requests."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Check the organization role: a read-only project role doesn't take away its rights. Give narrow roles, and revoke keys the person made.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization owner, a project owner or a project member",
+  "undo": "A viewer role can't manage roles. That holds only if they aren't a member of any project, since members can.",
+  "existing": "Revoke keys the person made earlier.",
+  "could_break": "The person can't make keys or send requests in that project.",
+  "lockout": "A program that runs on the person's own key can stop.",
+  "way_back": "Before: move programs to a service account. After: an owner can give the role back.",
+  "check": "Look at the person's organization roles, project roles and groups. Access is all of them added together.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "Add them to specific projects with narrowly scoped project roles (for example, read-only access).",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Manage permissions in the OpenAI platform",
+      "url": "https://developers.openai.com/api/docs/guides/rbac",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The effective permissions are the union of all assigned roles.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Manage permissions in the OpenAI platform",
+      "url": "https://developers.openai.com/api/docs/guides/rbac",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "undo",
+        "existing",
+        "lockout",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Permissions; Setting up RBAC; How user access is evaluated; Best practices",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Manage permissions in the OpenAI platform",
+      "url": "https://developers.openai.com/api/docs/guides/rbac"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "could_break",
+    "way_back"
+  ]
+}

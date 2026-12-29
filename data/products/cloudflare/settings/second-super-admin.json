@@ -1,0 +1,96 @@
+{
+  "name": "Have a second Cloudflare Super Administrator",
+  "effect": "recovery",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Give a second trusted person the Super Administrator role, with a verified email and their own second sign-in step.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Cloudflare's pages name no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A Super Administrator",
+  "existing": "Add them as a member with the Super Administrator role, or edit an existing member's role.",
+  "could_break": "The second Super Administrator can do everything you can, including removing your access.",
+  "lockout": null,
+  "way_back": "Before: choose the person with care. After: a Super Administrator can edit their policies or remove them as a member.",
+  "check": "Open the Members page and count the Super Administrators.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Cloudflare recommends having more than one user as Super Administrators for your accounts, so that if you are unable to login with your credentials for any reason, there is another one you can use to manage your domains.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Change Super Administrator",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/account/change-super-admin.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/account/change-super-admin.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "supports": [
+        "reach",
+        "could_break"
+      ],
+      "quote": "Super Administrators can revoke the access of other Super Administrators.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Roles",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/roles.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/roles.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Opening paragraph and steps",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Change Super Administrator",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/account/change-super-admin.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/account/change-super-admin.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    },
+    {
+      "supports": [
+        "existing",
+        "way_back",
+        "check"
+      ],
+      "where": "Edit member permissions; Remove account members; View account members",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Manage account members",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/manage.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/manage.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "way_back"
+  ]
+}

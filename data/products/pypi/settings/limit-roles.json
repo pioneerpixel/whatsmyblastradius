@@ -1,0 +1,105 @@
+{
+  "name": "Make coworkers Maintainers, not Owners, on PyPI",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-publish",
+      "to": {
+        "smaller": "Stays: releasing new versions of that project."
+      }
+    }
+  ],
+  "default": "The person who invites picks Owner or Maintainer. The vendor doesn't say which is preselected.",
+  "recommended": "Give Owner only to people you trust with the whole project. Make others Maintainers, and remove people who no longer release. Check the project's trusted publishers too.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "PyPI's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "An Owner of the project",
+  "undo": "A Maintainer can't add or change collaborators. Only an Owner can.",
+  "existing": "Removing a person doesn't remove trusted publishers they added.",
+  "could_break": "A person who is now a Maintainer can't invite people or delete releases.",
+  "lockout": null,
+  "way_back": "An Owner can invite them as an Owner again. They have to confirm by email.",
+  "check": "Open the project's Collaborators page and check each role.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Only grant ownership to individuals you trust completely.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Managing Project Collaborators",
+      "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "could_break"
+      ],
+      "quote": "Maintainer: A maintainer can upload new releases for a package. However, they are not permitted to add or remove other collaborators, nor can they delete project files, releases, or the entire project.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Managing Project Collaborators",
+      "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "who",
+        "undo"
+      ],
+      "quote": "Only current project owners have the ability to manage collaborators.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Managing Project Collaborators",
+      "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "recommendation",
+        "existing"
+      ],
+      "quote": "Trusted Publishers are registered to projects, not to users. This means that removing a user from a PyPI project does not remove any Trusted Publishers that they might have registered, and that you should include a review of any/all Trusted Publishers as part of \"offboarding\" a project maintainer.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Security model and considerations",
+      "url": "https://docs.pypi.org/trusted-publishers/security-model/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "check"
+      ],
+      "quote": "In the left sidebar, select \"Collaborators\"",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Managing Project Collaborators",
+      "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default",
+        "way_back"
+      ],
+      "quote": "Select either \"Owner\" or \"Maintainer\" as their role",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Managing Project Collaborators",
+      "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "The person you invite will receive an email asking them to confirm the invitation.",
+      "source_name": "PyPI Docs, Managing Project Collaborators",
+      "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

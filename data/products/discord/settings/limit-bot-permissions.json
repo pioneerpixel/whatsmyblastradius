@@ -1,0 +1,138 @@
+{
+  "name": "Give each Discord bot only the permissions it needs",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-bot",
+      "to": {
+        "smaller": "The bot can still do what the permissions you leave it allow."
+      }
+    },
+    {
+      "thing": "key-bot-token",
+      "to": {
+        "smaller": "A stolen token still works, with the permissions the bot keeps."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Take Administrator and unneeded permissions away from each bot, including bots added before. Remove bots you don't use.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Somebody who can manage roles on the server",
+  "existing": "Change the permissions of the bots you have now. A new limit on new bots leaves them as they are.",
+  "could_break": "A bot may stop doing a job that needs a permission you took away.",
+  "lockout": null,
+  "way_back": "Give the bot the permission again.",
+  "check": "Open each bot's role on your server and read its permissions, then check the channel settings.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Allows all permissions and bypasses channel permission overwrites",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Permissions",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/permissions.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          46,
+          46
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "check"
+      ],
+      "quote": "Permissions can be overridden at the channel level, so a bot may have server-wide permissions but be restricted in specific channels (or vice versa).",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Server and Channel Management",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/platform/server-and-channel-management.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/platform/server-and-channel-management.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          51,
+          51
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "who"
+      ],
+      "quote": "Allows management and editing of roles",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Permissions",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/permissions.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          71,
+          71
+        ]
+      }
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "could_break"
+      ],
+      "quote": "Permissions are a way to limit and grant certain abilities to users in Discord.",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Permissions",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/permissions.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "way_back",
+        "existing"
+      ],
+      "quote": "A set of base permissions can be configured at the guild level for different roles.",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Permissions",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/permissions.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          8,
+          8
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

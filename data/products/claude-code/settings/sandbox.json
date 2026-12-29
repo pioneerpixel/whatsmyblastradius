@@ -1,0 +1,123 @@
+{
+  "name": "Turn on the sandbox for Claude Code's commands",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-project",
+      "to": {
+        "smaller": "Project files and commands stay within reach. Anthropic says the sandbox is not a security boundary."
+      }
+    },
+    {
+      "thing": "app-network",
+      "to": {
+        "smaller": "Allowed sites stay reachable. Anthropic says whoever chooses the commands can get around the sandbox."
+      }
+    }
+  ],
+  "default": "Off until you turn it on.",
+  "recommended": "Run /sandbox to turn it on. Turn on strict sandbox mode and set sandbox.network.strictAllowlist, so retries stay inside it and unlisted sites are refused. Commands you exclude, or type after !, still run outside it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Anthropic's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The person using Claude Code. On Windows it needs WSL2 (Linux inside Windows).",
+  "existing": "It covers the commands Claude runs from then on. Claude's file and web tools, hooks and local MCP servers run outside it.",
+  "could_break": "Commands fail when they need a folder or website outside the allowed ones.",
+  "lockout": "A deploy command fails if it needs a website or folder you haven't allowed.",
+  "way_back": "Before: list the sites your work needs. After: allow the host, or run /sandbox and pick No sandbox. That option can be missing if an administrator limits domains.",
+  "check": "In the Manual permission mode, ask Claude to run touch ~/sandbox-probe and curl --noproxy '*' https://example.com, and refuse any retry outside the sandbox. Both should fail.",
+  "ours": [
+    "existing",
+    "could_break",
+    "lockout",
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Bash sandboxing limits where Claude’s shell commands can write and which websites and servers they can connect to.",
+      "from": "vendor",
+      "source_name": "Set up Bash sandboxing, Claude Code",
+      "url": "https://code.claude.com/docs/en/sandbox-setup",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Anyone who can choose the commands Claude runs, for example through a malicious repository, can get around it.",
+      "from": "vendor",
+      "source_name": "Bash sandboxing overview, Claude Code",
+      "url": "https://code.claude.com/docs/en/sandboxing",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "Bash sandboxing overview",
+      "source_name": "Bash sandboxing overview, Claude Code",
+      "url": "https://code.claude.com/docs/en/sandboxing",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Tools and programs that run outside the sandbox",
+      "source_name": "Bash sandboxing overview, Claude Code",
+      "url": "https://code.claude.com/docs/en/sandboxing",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Turn off sandboxing",
+      "source_name": "Set up Bash sandboxing, Claude Code",
+      "url": "https://code.claude.com/docs/en/sandbox-setup",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Check that sandboxing works",
+      "source_name": "Set up Bash sandboxing, Claude Code",
+      "url": "https://code.claude.com/docs/en/sandbox-setup",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Prerequisites",
+      "from": "vendor",
+      "source_name": "Set up Bash sandboxing, Claude Code",
+      "url": "https://code.claude.com/docs/en/sandbox-setup",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break",
+        "lockout",
+        "way_back"
+      ],
+      "where": "Change what sandboxed commands can reach",
+      "from": "vendor",
+      "source_name": "Set up Bash sandboxing, Claude Code",
+      "url": "https://code.claude.com/docs/en/sandbox-setup",
+      "read": "2026-12-28"
+    }
+  ]
+}

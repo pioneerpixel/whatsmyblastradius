@@ -1,0 +1,26 @@
+{
+  "from": "openai-api-and-chatgpt",
+  "to": "openai-codex",
+  "type": "sso",
+  "needs": [
+    "openai-api-and-chatgpt/login-account"
+  ],
+  "gives": [
+    "openai-codex/login-cloud"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your ChatGPT login may start Codex cloud tasks as you and open the connected code.",
+  "after": "It is one and the same login, so this stays.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Codex cloud requires signing in with ChatGPT.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-26"
+    }
+  ]
+}

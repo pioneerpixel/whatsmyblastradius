@@ -1,0 +1,82 @@
+{
+  "name": "Require two-factor authentication for Discord moderation",
+  "effect": "entry",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Require two-factor authentication for moderation actions on your server.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "existing": "Bots with elevated permissions need their owner to use two-factor authentication when added to such a server.",
+  "could_break": "Bots whose owner has no two-factor sign-in can't use their elevated permissions on such a server.",
+  "lockout": "A moderator without two-factor authentication may be unable to moderate until they turn it on.",
+  "way_back": "The vendor doesn't say",
+  "check": "The vendor doesn't say",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "guild has a 2FA requirement for moderation actions",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Guild Resource",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/resources/guild.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/resources/guild.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          94,
+          94
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "we enforce two-factor authentication on the owner's account when added to guilds that have server-wide 2FA enabled.",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, OAuth2",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/oauth2.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/oauth2.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          466,
+          466
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "These permissions require the owner account to use two-factor authentication when used on a guild that has server-wide 2FA enabled.",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Permissions",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/permissions.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          102,
+          102
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "lockout"
+  ]
+}

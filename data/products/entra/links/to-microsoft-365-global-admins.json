@@ -1,0 +1,35 @@
+{
+  "from": "entra",
+  "to": "microsoft-365",
+  "type": "same-account",
+  "needs": [
+    "entra/staff-global-admins"
+  ],
+  "gives": [
+    "microsoft-365/login-admin"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with the login of a coworker who is Global Administrator has the same rights in Microsoft 365.",
+  "after": "The Global Administrators you keep still have these rights.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Start with the Global Administrator role because a Global Administrator has the same permissions across all cloud services for which your organization has subscribed.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Securing privileged access for hybrid and cloud deployments",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-planning.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          88,
+          88
+        ]
+      }
+    }
+  ]
+}

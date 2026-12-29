@@ -1,0 +1,192 @@
+{
+  "name": "Limit who in your npm organization can publish each package",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-publish",
+      "to": {
+        "smaller": "Packages their teams may write to, and new ones they create."
+      }
+    }
+  ],
+  "default": "The developers team, which every new member joins, can read and write new packages.",
+  "recommended": "Set the developers team to read-only and give write access through smaller teams.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "npm's pages name no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization owner or admin. A package maintainer can change a package's team access.",
+  "undo": "A plain member can't change team package access. Owners, admins and the package's maintainers can.",
+  "existing": "Change the developers team's access to each package you have already.",
+  "could_break": "Members who relied on the developers team can't release.",
+  "lockout": "A release by a member without write access stops.",
+  "way_back": "Before: note who releases which package. After: an owner, admin or package maintainer gives the team write access again.",
+  "check": "Open your organization's Teams tab and look at each team's packages.",
+  "ours": [
+    "existing",
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "default",
+        "existing"
+      ],
+      "quote": "By default, the developers team has read/write access to all new packages created under the organization's scope.",
+      "from": "vendor",
+      "source_name": "npm Docs, About the developers team",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-teams/about-developers-team.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/managing-teams/about-developers-team.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation",
+        "limit",
+        "lockout",
+        "could_break"
+      ],
+      "quote": "When you want to restrict write access, it is almost always better to set the default permissions to read-only and create separate teams for managing write permissions.",
+      "from": "vendor",
+      "source_name": "npm Docs, About the developers team",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-teams/about-developers-team.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/managing-teams/about-developers-team.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "existing",
+        "who"
+      ],
+      "quote": "If you create a new package under your organization's scope and you do not want members of the developers team to have read/write access to that package, an owner or admin can remove the developers team's access to that package.",
+      "from": "vendor",
+      "source_name": "npm Docs, About the developers team",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-teams/about-developers-team.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/managing-teams/about-developers-team.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "Users who create and publish packages in the organization scope.",
+      "from": "vendor",
+      "source_name": "npm Docs, Organization roles and permissions",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          13,
+          13
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Organization roles and permissions",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+      "read": "2026-12-28",
+      "quote": "Users who manage team membership and package access.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Organization roles and permissions",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+      "read": "2026-12-28",
+      "quote": "Manage team package access",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back",
+        "undo",
+        "who"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Managing team access to organization packages",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-teams/managing-team-access-to-organization-packages.mdx",
+      "read": "2026-12-28",
+      "quote": "As an organization owner or package maintainer, you can change package access for a team from the command line:",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/managing-teams/managing-team-access-to-organization-packages.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          126,
+          126
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Managing team access to organization packages",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-teams/managing-team-access-to-organization-packages.mdx",
+      "read": "2026-12-28",
+      "where": "Adding package access to a team on the web",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/managing-teams/managing-team-access-to-organization-packages.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2"
+      }
+    }
+  ]
+}

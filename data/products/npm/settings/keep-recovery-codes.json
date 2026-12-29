@@ -1,0 +1,199 @@
+{
+  "name": "Keep your npm recovery codes somewhere else",
+  "effect": "recovery",
+  "limits": [],
+  "default": "npm shows recovery codes when you turn on two-factor authentication.",
+  "recommended": "Save the codes in a password manager or another place that isn't your second-step device. Each works once.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "npm's pages name no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each person for their own account",
+  "existing": "Making a new set ends every earlier code. You can view or regenerate them from the 2FA settings page.",
+  "could_break": "Signing in with a code pauses publishing and account changes for 72 hours.",
+  "lockout": null,
+  "way_back": "Before: store the codes apart from your device. After: sign in with an unused code, then wait out the 72-hour hold.",
+  "check": "Open account settings, Two-Factor Authentication, Modify 2FA, Manage Recovery Codes.",
+  "ours": [
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We recommend using a password manager.",
+      "from": "vendor",
+      "source_name": "npm Docs, Configuring two-factor authentication",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          60,
+          60
+        ]
+      }
+    },
+    {
+      "supports": [
+        "reach",
+        "way_back"
+      ],
+      "quote": "Recovery codes are the only way to ensure you can recover your account if you lose access to your second factor device.",
+      "from": "vendor",
+      "source_name": "npm Docs, Configuring two-factor authentication",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "could_break"
+      ],
+      "quote": "When you use a recovery code to log in, npm places a temporary 72-hour security hold on your account.",
+      "from": "vendor",
+      "source_name": "npm Docs, Recovering your 2FA-enabled account",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Configuring two-factor authentication",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+      "read": "2026-12-28",
+      "quote": "On the recovery code page, copy the recovery codes to your computer or other safe location that is not your second factor device.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          60,
+          60
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Recovering your 2FA-enabled account",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+      "read": "2026-12-28",
+      "quote": "When you have two-factor access enabled on your account, and you lose access to your 2FA device, you may be able to recover your account using the following methods.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Recovering your 2FA-enabled account",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+      "read": "2026-12-28",
+      "quote": "Once you regenerate a set of code, all previous recovery codes become invalid.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          55,
+          55
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing",
+        "check"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Recovering your 2FA-enabled account",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+      "read": "2026-12-28",
+      "quote": "Click \"Manage Recovery Codes\" to view your recovery codes.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          71,
+          71
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Configuring two-factor authentication",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+      "read": "2026-12-28",
+      "quote": "Using a recovery code to log in triggers a temporary 72-hour security hold on your account. During this time, you cannot publish packages, create access tokens, or modify account settings.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          68,
+          68
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Recovering your 2FA-enabled account",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+      "read": "2026-12-28",
+      "quote": "The security hold cannot be lifted early and expires automatically after 72 hours, with no action required.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          27,
+          27
+        ]
+      }
+    }
+  ]
+}

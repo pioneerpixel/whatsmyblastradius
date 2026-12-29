@@ -1,0 +1,156 @@
+{
+  "name": "Require 2-Step Verification for every user",
+  "effect": "entry",
+  "limits": [],
+  "default": "Google is starting to require it for administrators, step by step. Check yours. Other users need it if you enforce it.",
+  "recommended": "Enforce 2-Step Verification, above all for administrators and people with sensitive data. Security keys are the strongest method.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A super administrator",
+  "existing": "The vendor doesn't say",
+  "could_break": "Users who haven't enrolled can't sign in once enforcement applies to them.",
+  "lockout": "Users who don't meet the policy are locked out of their accounts.",
+  "way_back": "Before: have users enroll and save backup codes. After: move a locked-out user to a group without enforcement, and check that no organizational unit below enforces it. That doesn't work for administrators: use Google's recovery steps, or remove their admin rights.",
+  "check": "Open Reporting, User Reports, Security to see who has enrolled and where it is enforced.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We recommend enforcing 2SV for your administrator account and users who work with your most important business information.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Protect your business with 2-Step Verification",
+      "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Important: Google is enforcing 2SV for administrator accounts.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Protect your business with 2-Step Verification",
+      "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "The enforcement will be rolled out gradually over the coming years.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, About 2SV enforcement for admins",
+      "url": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Users who don't comply with the new policy will be locked out of their accounts.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Avoid account lockouts when 2-Step Verification is enforced by your organization",
+      "url": "https://knowledge.workspace.google.com/admin/security/avoid-account-lockouts-when-2-step-verification-is-enforced-by-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "Admins subject to the Google-set 2SV enforcement policy cannot bypass it.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, About 2SV enforcement for admins",
+      "url": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Step 2: Turn off 2SV enforcement for the group",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Avoid account lockouts when 2-Step Verification is enforced by your organization",
+      "url": "https://knowledge.workspace.google.com/admin/security/avoid-account-lockouts-when-2-step-verification-is-enforced-by-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "If you change your organizational structure and move users from an organizational unit without enforcement to an organizational unit that enforces 2SV, users who aren't enrolled in 2SV won't be able to sign in to their accounts.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Avoid account lockouts when 2-Step Verification is enforced by your organization",
+      "url": "https://knowledge.workspace.google.com/admin/security/avoid-account-lockouts-when-2-step-verification-is-enforced-by-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "To avoid account lockouts, put users in a configuration group where 2SV isn't enforced until they can enroll.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Avoid account lockouts when 2-Step Verification is enforced by your organization",
+      "url": "https://knowledge.workspace.google.com/admin/security/avoid-account-lockouts-when-2-step-verification-is-enforced-by-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Users can generate backup verification codes and print them ahead of time.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Protect your business with 2-Step Verification",
+      "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "If an admin is unable to sign in after 2SV enforcement, follow the steps to recover an administrator account.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, About 2SV enforcement for admins",
+      "url": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "A 2SV policy set on a child organizational unit always takes precedence over a configuration group setting.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Avoid account lockouts when 2-Step Verification is enforced by your organization",
+      "url": "https://knowledge.workspace.google.com/admin/security/avoid-account-lockouts-when-2-step-verification-is-enforced-by-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "If an admin cannot enable 2SV, the only solution is to remove their admin rights.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, About 2SV enforcement for admins",
+      "url": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "You can review which users are enrolled in 2SV.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Avoid account lockouts when 2-Step Verification is enforced by your organization",
+      "url": "https://knowledge.workspace.google.com/admin/security/avoid-account-lockouts-when-2-step-verification-is-enforced-by-your-organization",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "from": "cursor",
+  "to": "aws",
+  "type": "workload-identity",
+  "needs": [
+    "cursor/login-cloud-secrets",
+    "cursor/login-repos",
+    "cursor/app-send-out"
+  ],
+  "gives": [
+    "aws/app-role"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "aws/name-the-outside-system"
+      ],
+      "limits": [
+        {
+          "thing": "aws/app-role",
+          "to": {
+            "smaller": "Only cloud agents that match the conditions of the role can use it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who controls a Cursor cloud agent can use what AWS gave to it.",
+  "after": "Cloud agents that meet the role's conditions can still use it.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The agent sends the JWT to your cloud or verifier (AWS STS, GCP, Azure, Vault, or a service you run).",
+      "from": "vendor",
+      "source_name": "Grok Build docs, OIDC tokens",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/identity",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link",
+        "limit"
+      ],
+      "quote": "The verifier checks the signature against Grok Build's published JWKS and authorizes on claims such as sub, team_id, or cloud_agent_id.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, OIDC tokens",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/identity",
+      "read": "2026-12-26"
+    }
+  ]
+}

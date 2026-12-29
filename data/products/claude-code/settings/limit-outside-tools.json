@@ -1,0 +1,89 @@
+{
+  "name": "Allow only listed outside tools (MCP servers)",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-tools",
+      "to": {
+        "smaller": "Listed servers still load, and some servers skip the list. Cloud and desktop app sessions have separate connector controls."
+      }
+    }
+  ],
+  "default": "Anyone can connect any MCP server they choose.",
+  "recommended": "In managed settings, list the servers you trust in allowedMcpServers by command or address, not by name, and set allowManagedMcpServersOnly to true.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Anthropic's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An administrator with managed settings",
+  "existing": "The lists filter the servers already configured too.",
+  "could_break": "Tools from servers that aren't on the list stop working.",
+  "lockout": "A job that uses an unlisted server loses that tool.",
+  "way_back": "Before: run claude mcp list and note what is used. After: add the server to the list.",
+  "check": "Run claude mcp list and open /mcp. A server you didn't list is gone from both lists.",
+  "ours": [
+    "existing",
+    "could_break",
+    "lockout",
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "To limit which servers can run, use serverCommand and serverUrl entries in a managed allowlist.",
+      "from": "vendor",
+      "source_name": "Managed MCP configuration, Claude Code",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "To make the allowlist authoritative, set allowedMcpServers and allowManagedMcpServersOnly: true together in a managed settings source.",
+      "from": "vendor",
+      "source_name": "Managed MCP configuration, Claude Code",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "Managed MCP configuration",
+      "source_name": "Managed MCP configuration, Claude Code",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who",
+        "existing",
+        "could_break",
+        "lockout",
+        "way_back"
+      ],
+      "where": "How a server is evaluated",
+      "source_name": "Managed MCP configuration, Claude Code",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "How restrictions appear to users",
+      "source_name": "Managed MCP configuration, Claude Code",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

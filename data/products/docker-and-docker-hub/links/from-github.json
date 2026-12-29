@@ -1,0 +1,73 @@
+{
+  "from": "github",
+  "to": "docker-and-docker-hub",
+  "type": "workload-identity",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code"
+  ],
+  "gives": [
+    "docker-and-docker-hub/key-org-token"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "docker-and-docker-hub/narrow-tokens"
+      ],
+      "limits": [
+        {
+          "thing": "docker-and-docker-hub/key-org-token",
+          "to": {
+            "smaller": "Only workflows matching the subject claim you named get the access, such as one repository and branch."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who can change a trusted GitHub workflow may use the Docker Hub access given to it.",
+  "after": "Whoever can change the named repository or branch still gets that access.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "After you create a connection, configure your GitHub Actions workflow so it can sign in to Docker Hub with a short-lived token.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage OIDC connections",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/oidc-connections/create-manage.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/oidc-connections/create-manage.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When a workflow triggers an OIDC exchange, Docker checks the token's subject claim against every ruleset on the connection.",
+      "from": "vendor",
+      "source_name": "Docker Docs, OIDC connections rulesets and subject claims",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/oidc-connections/rulesets-claims.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/oidc-connections/rulesets-claims.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          25,
+          26
+        ]
+      }
+    }
+  ]
+}

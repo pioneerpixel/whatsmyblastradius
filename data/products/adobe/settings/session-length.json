@@ -1,0 +1,58 @@
+{
+  "name": "Limit how long people stay signed in",
+  "effect": "time",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Set a maximum session life. Adobe advises against short session limits unless you need stricter security.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "The vendor doesn't say."
+  },
+  "audience": "organizations",
+  "who": "A System Administrator",
+  "existing": "The controls affect all user sessions on all devices.",
+  "could_break": "People must sign in again when the time runs out.",
+  "lockout": null,
+  "way_back": "A System Administrator can set a longer time under Authentication Settings.",
+  "check": "Maximum session life under the Admin Console's Authentication Settings.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Maximum session life determines how long users can remain signed in before Adobe requires them to reauthenticate.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage authentication settings in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/set-up-identity/manage-authentication-settings.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Adobe recommends avoiding short session policies unless you require stricter security measures.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage authentication settings in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/set-up-identity/manage-authentication-settings.html",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "way_back",
+        "could_break",
+        "check",
+        "existing"
+      ],
+      "where": "Manage authentication settings: Session duration controls; Maximum session life",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage authentication settings in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/set-up-identity/manage-authentication-settings.html"
+    }
+  ],
+  "ours": [
+    "way_back"
+  ]
+}

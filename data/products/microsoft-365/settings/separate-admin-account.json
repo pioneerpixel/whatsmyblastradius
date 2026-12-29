@@ -1,0 +1,126 @@
+{
+  "name": "Use a separate account for Global Administrator work",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-admin",
+      "to": "removed"
+    }
+  ],
+  "default": "The person who buys the subscription and signs up is a Global Administrator.",
+  "recommended": "Create a dedicated account for the admin role, take the role off your everyday account, and sign in with the new one only for admin work.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A Global Administrator or Privileged Role Administrator",
+  "undo": "Only a Global Administrator or Privileged Role Administrator can give the role back, and your everyday login is neither.",
+  "existing": "Also remove other admin roles that the everyday account holds.",
+  "could_break": "Admin work then needs a sign-in with the separate account.",
+  "lockout": "If no account can sign in as Global Administrator, nobody can manage the organization.",
+  "way_back": "Before: check the new account signs in, and keep emergency accounts. After: that account gives the role back.",
+  "check": "Look at who holds Global Administrator. Your everyday account should not be there.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "Instead of using everyday user accounts that have been assigned administrator roles, create dedicated user accounts that have the admin roles in Microsoft Entra ID.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Protect your Microsoft 365 privileged accounts",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/protect-your-global-administrator-accounts?view=o365-worldwide",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "The person who purchased a subscription for your organization and signed up for Microsoft online services is a Global Administrator automatically.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, About administrator roles in the Microsoft 365 admin center",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin-center/about-admin-roles?view=o365-worldwide",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Assign Microsoft Entra roles in Privileged Identity Management",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "where": "Assign Microsoft Entra roles in Privileged Identity Management",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Step 2: Remove elevated access",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "Why use an emergency access account",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Security guardrails summary",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Create dedicated, privileged, cloud-based user accounts and use them only when necessary",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Protect your Microsoft 365 privileged accounts",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/protect-your-global-administrator-accounts?view=o365-worldwide",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Have as few global administrators as possible",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, About administrator roles in the Microsoft 365 admin center",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin-center/about-admin-roles?view=o365-worldwide",
+      "read": "2026-12-28"
+    }
+  ],
+  "same_as": "entra/separate-admin-account",
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

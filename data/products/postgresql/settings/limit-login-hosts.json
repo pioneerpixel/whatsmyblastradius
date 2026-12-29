@@ -1,0 +1,99 @@
+{
+  "name": "List which addresses and users may connect (pg_hba.conf)",
+  "effect": "entry",
+  "limits": [],
+  "default": "The server listens on the local computer only until set otherwise. The setup program writes a default pg_hba.conf, which can let local users in without a password.",
+  "recommended": "In pg_hba.conf, list only the databases, users and addresses that need to connect, and remove lines that use trust.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Somebody who can edit the server's files",
+  "existing": "On Windows, edits apply to new connections without a reload. Elsewhere the server must re-read the file.",
+  "could_break": "A program or person connecting from an address that no line allows is refused.",
+  "lockout": "A connection that no line of the file matches is refused, including your own.",
+  "way_back": "Before: keep a copy of the file and access to the server computer. After: put the copy back and reload.",
+  "check": "Read the view pg_hba_file_rules: it shows each line of the file and whether it could be applied.",
+  "ours": [
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "lockout",
+        "limit",
+        "could_break"
+      ],
+      "quote": "If no record matches, access is denied.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, The pg_hba.conf File",
+      "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Remote TCP/IP connections will not be possible unless the server is started with an appropriate value for the listen_addresses configuration parameter, since the default behavior is to listen for TCP/IP connections only on the local loopback address localhost.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, The pg_hba.conf File",
+      "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "A default pg_hba.conf file is installed when the data directory is initialized by initdb.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, The pg_hba.conf File",
+      "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "trust is the default for ease of installation.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, initdb",
+      "url": "https://www.postgresql.org/docs/current/app-initdb.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach",
+        "who",
+        "way_back"
+      ],
+      "quote": "If you edit the file on an active system, you will need to signal the postmaster (using pg_ctl reload, calling the SQL function pg_reload_conf(), or using kill -HUP) to make it re-read the file.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, The pg_hba.conf File",
+      "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach",
+        "check"
+      ],
+      "quote": "This view can be helpful for checking whether planned changes in the authentication configuration file will work, or for diagnosing a previous failure.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, pg_hba_file_rules",
+      "url": "https://www.postgresql.org/docs/current/view-pg-hba-file-rules.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "The preceding statement is not true on Microsoft Windows: there, any changes in the pg_hba.conf file are immediately applied by subsequent new connections.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, The pg_hba.conf File",
+      "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+      "read": "2026-12-28"
+    }
+  ]
+}

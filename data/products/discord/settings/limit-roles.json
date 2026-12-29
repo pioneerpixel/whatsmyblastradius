@@ -1,0 +1,98 @@
+{
+  "name": "Give Discord moderation permissions to fewer roles",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-moderate",
+      "to": {
+        "smaller": "They still see and post where their roles allow, and keep the permissions you leave them."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give kick, ban, delete and Administrator permissions only to roles that need them.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The server owner, or somebody who can manage roles",
+  "undo": "A moderator whose roles don't include Manage Roles or Administrator can't give the permission back to their role.",
+  "existing": "Change the roles you have now, and check who holds them.",
+  "could_break": "Moderators can't do what their role no longer allows.",
+  "lockout": null,
+  "way_back": "Give the role the permission again.",
+  "check": "Read each role's permissions in your server settings.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "who",
+        "undo"
+      ],
+      "quote": "Allows management and editing of roles",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Permissions",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/permissions.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          71,
+          71
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "undo"
+      ],
+      "quote": "Allows all permissions and bypasses channel permission overwrites",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Permissions",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/permissions.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          46,
+          46
+        ]
+      }
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "existing",
+        "way_back",
+        "could_break",
+        "check"
+      ],
+      "quote": "A set of base permissions can be configured at the guild level for different roles. When these roles are attached to users, they grant or revoke specific privileges within the guild.",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Permissions",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/topics/permissions.mdx",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/topics/permissions.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          8,
+          8
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

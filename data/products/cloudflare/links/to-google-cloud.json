@@ -1,0 +1,91 @@
+{
+  "from": "cloudflare",
+  "to": "google-cloud",
+  "type": "workload-identity",
+  "needs": [
+    "cloudflare/login-everything",
+    "cloudflare/key-global",
+    "cloudflare/key-token",
+    "cloudflare/staff-admin",
+    "cloudflare/app-deploy"
+  ],
+  "gives": [
+    "google-cloud/app-outside"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "google-cloud/name-the-outside-system"
+      ],
+      "limits": [
+        {
+          "thing": "google-cloud/app-outside",
+          "to": {
+            "smaller": "Only the Cloudflare Worker you named can still use what it was given."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who can change your Cloudflare Worker, or the code it is published from, may use the Google Cloud access that trusts it.",
+  "after": "The named Worker keeps its access, so whoever can change it still reaches Google Cloud.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Connect a Worker to Google Cloud APIs or Google Workspace APIs without creating or storing service account JSON keys.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Google Cloud federated credentials",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/configuration/federated-credentials/google-cloud.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/configuration/federated-credentials/google-cloud.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          80,
+          80
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "grant per-Worker access through IAM bindings.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Google Cloud federated credentials",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/configuration/federated-credentials/google-cloud.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/configuration/federated-credentials/google-cloud.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          125,
+          125
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Cloudflare supports connecting your GitHub repository to your Cloudflare Worker, and will automatically deploy your code every time you push a change.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, GitHub integration (Workers Builds)",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          11,
+          11
+        ]
+      }
+    }
+  ]
+}

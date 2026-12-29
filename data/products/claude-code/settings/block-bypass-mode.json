@@ -1,0 +1,78 @@
+{
+  "name": "Block the mode that skips Claude Code's permission prompts",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-full-access",
+      "to": {
+        "smaller": "Other modes stay, including auto mode, which runs many actions without asking you."
+      }
+    }
+  ],
+  "default": "Bypass mode can be turned on with a start option or a setting.",
+  "recommended": "Set permissions.disableBypassPermissionsMode to \"disable\", best in managed settings (a file an administrator controls) so it can't be overridden.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Anthropic's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An administrator with managed settings, or you in your own settings",
+  "existing": "The vendor doesn't say",
+  "could_break": "Scripts that rely on bypass mode start asking, or stop.",
+  "lockout": "A job started with --dangerously-skip-permissions can't use that mode.",
+  "way_back": "Before: check scripts for that option. After: whoever set the key removes it from the settings file.",
+  "check": "Look for permissions.disableBypassPermissionsMode set to \"disable\" in your settings files.",
+  "ours": [
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Administrators can block this mode by setting permissions.disableBypassPermissionsMode to \"disable\" in managed settings.",
+      "from": "vendor",
+      "source_name": "Choose a permission mode, Claude Code",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "disableBypassPermissionsMode is typically placed in managed settings to enforce organizational policy, but it works from any scope.",
+      "from": "vendor",
+      "source_name": "Permissions, Claude Code",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default",
+        "lockout"
+      ],
+      "where": "Skip all checks with bypassPermissions mode",
+      "source_name": "Choose a permission mode, Claude Code",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who",
+        "way_back",
+        "could_break",
+        "check"
+      ],
+      "where": "Managed settings",
+      "source_name": "Permissions, Claude Code",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

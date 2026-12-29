@@ -1,0 +1,69 @@
+{
+  "name": "Use two-step sign-in in Stripe, and require it of the team",
+  "effect": "entry",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Turn on a second step for your own login, a passkey or security key if possible, and require it of every team member.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Stripe's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "Each user. An organization Administrator or Super Administrator to require it of the team.",
+  "existing": "Everybody must register a second step at the next login after it is required.",
+  "could_break": "In an organization that requires it, anybody without a second step must add one at the next login.",
+  "lockout": "A person who loses their second step can't sign in until it is reset.",
+  "way_back": "Before: give a second person the Administrator role. After: an Administrator or Super Administrator resets the person's second step from the account level.",
+  "check": "Open your Personal details in the Dashboard and look at your authentication methods.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Require all team members to enable 2FA, ideally using passkeys or security keys.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Account checklist",
+      "url": "https://docs.stripe.com/get-started/account/checklist",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "existing",
+        "could_break"
+      ],
+      "quote": "After you enable this option, all users must register a 2FA device during their next login.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Manage access to your organization",
+      "url": "https://docs.stripe.com/get-started/account/orgs/team",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "lockout",
+        "way_back"
+      ],
+      "where": "Require 2FA for all users; Reset 2FA for a single user",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Manage access to your organization",
+      "url": "https://docs.stripe.com/get-started/account/orgs/team"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "check"
+      ],
+      "where": "Enable two-factor authentication",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Account checklist",
+      "url": "https://docs.stripe.com/get-started/account/checklist"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "way_back"
+  ]
+}

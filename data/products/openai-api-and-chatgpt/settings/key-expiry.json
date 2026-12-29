@@ -1,0 +1,61 @@
+{
+  "name": "Make OpenAI API keys expire",
+  "effect": "time",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Set a maximum key lifetime for the organization, give new keys an end date, and replace keys that have none.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An organization or project administrator for the maximum, the key's creator for one key",
+  "existing": "The maximum applies to new keys. Replace and revoke older ones.",
+  "could_break": "Programs stop when their key expires, unless you replaced it first.",
+  "lockout": "A program or deploy that uses an expired key stops.",
+  "way_back": "Before: create the replacement and update the program. After: issue a new key.",
+  "check": "Look at the maximum key lifetime in Platform settings.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We strongly recommend setting an expiration date when you create a project API key and establishing a regular key rotation process.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Production best practices",
+      "url": "https://developers.openai.com/api/docs/guides/production-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "New keys must expire within the configured limit, preventing them from remaining valid indefinitely.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Production best practices",
+      "url": "https://developers.openai.com/api/docs/guides/production-best-practices",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "existing",
+        "lockout",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "API keys",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Production best practices",
+      "url": "https://developers.openai.com/api/docs/guides/production-best-practices"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "could_break",
+    "way_back"
+  ]
+}

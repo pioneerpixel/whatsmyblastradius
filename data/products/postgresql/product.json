@@ -1,0 +1,141 @@
+{
+  "id": "postgresql",
+  "compromised": "A superuser of a PostgreSQL server you run yourself.",
+  "things": [
+    {
+      "id": "login-data",
+      "way": "login",
+      "text": "Read, change and delete what is in every database on the server",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "A database superuser bypasses all permission checks, except the right to log in.",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, Role Attributes",
+          "url": "https://www.postgresql.org/docs/current/role-attributes.html",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Database roles are global across a database cluster installation (and not per individual database).",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, Database Roles",
+          "url": "https://www.postgresql.org/docs/current/database-roles.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "login-server",
+      "way": "login",
+      "text": "Run programs and read or write files on the server computer, as the database server's user",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When PROGRAM is specified, the server executes the given command and reads from the standard output of the program, or writes to the standard input of the program.",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, COPY",
+          "url": "https://www.postgresql.org/docs/current/sql-copy.html",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "COPY naming a file or command is only allowed to database superusers or users who are granted one of the roles pg_read_server_files, pg_write_server_files, or pg_execute_server_program, since it allows reading or writing any file or running a program that the server has privileges to access.",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, COPY",
+          "url": "https://www.postgresql.org/docs/current/sql-copy.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "key-app-password",
+      "way": "key",
+      "text": "Use the database with every right that a program's database user has",
+      "when": "if-made",
+      "when_note": "Only if a program signs in to the database with a password.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Every connection to the database server is made using the name of some particular role, and this role determines the initial access privileges for commands issued in that connection.",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, Database Roles",
+          "url": "https://www.postgresql.org/docs/current/database-roles.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-extension",
+      "way": "app",
+      "text": "An added function or extension can run with its owner's rights, such as a superuser's",
+      "when": "if-made",
+      "when_note": "Only if somebody added such a function or extension.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "SECURITY DEFINER specifies that the function is to be executed with the privileges of the user that owns it.",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, CREATE FUNCTION",
+          "url": "https://www.postgresql.org/docs/current/sql-createfunction.html",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Functions run inside the backend server process with the operating system permissions of the database server daemon.",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, Function Security",
+          "url": "https://www.postgresql.org/docs/current/perm-functions.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "staff-role",
+      "way": "staff",
+      "text": "A coworker's database login: read or change whatever it was given rights to",
+      "when": "if-made",
+      "when_note": "Only if a coworker has their own database login.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Every connection to the database server is made using the name of some particular role, and this role determines the initial access privileges for commands issued in that connection.",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, Database Roles",
+          "url": "https://www.postgresql.org/docs/current/database-roles.html",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "For most kinds of objects, the initial state is that only the owner (or a superuser) can do anything with the object. To allow other roles to use it, privileges must be granted.",
+          "from": "vendor",
+          "source_name": "PostgreSQL Documentation, Privileges",
+          "url": "https://www.postgresql.org/docs/current/ddl-priv.html",
+          "read": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

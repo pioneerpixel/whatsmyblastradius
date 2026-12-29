@@ -1,0 +1,159 @@
+{
+  "name": "Require a second sign-in step with security defaults",
+  "effect": "entry",
+  "limits": [],
+  "default": "On for organizations created after October 2019. Older ones might not have it on.",
+  "recommended": "Turn on security defaults if you have no Conditional Access (a paid sign-in rules feature). Then end existing sessions.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Free. Microsoft says security defaults come with Microsoft Entra ID Free."
+  },
+  "audience": "organizations",
+  "who": "At least a Conditional Access Administrator",
+  "existing": "People already signed in are not asked at once. Revoke existing sessions so that everyone registers the second step.",
+  "could_break": "Programs that use old sign-in methods are blocked, and so are devices and tools that sign in with a typed code (device code flow).",
+  "lockout": "Somebody who can't complete the second step can't sign in. If your Exchange Online is from before 2017, the sign-in can go in circles until you turn on modern authentication. If you also switch off sign-in methods in the old settings page, you may lock everybody out.",
+  "way_back": "Before: turn on modern authentication in Exchange Online if it is from before 2017, and check that administrators don't use old sign-in methods. After: an administrator can disable security defaults.",
+  "check": "Open Entra ID > Overview > Properties and look at the Security defaults section.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Require MFA for all of your users, especially administrators.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, About administrator roles in the Microsoft 365 admin center",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/admin-center/about-admin-roles?view=o365-worldwide",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Microsoft 365 tenants created after October 2019 have security defaults turned on by default.",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Set up multifactor authentication for Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/security/set-up-multi-factor-authentication?view=o365-worldwide",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "where": "Set up multifactor authentication for users",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Set up multifactor authentication for Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/security/set-up-multi-factor-authentication?view=o365-worldwide",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "What do you need to know before you begin?",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Set up multifactor authentication for Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/security/set-up-multi-factor-authentication?view=o365-worldwide",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Revoking active tokens",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "Authentication methods",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Block legacy authentication protocols",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Block legacy authentication protocols",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Block device code flow",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Manage security defaults",
+      "from": "vendor",
+      "source_name": "Microsoft Learn, Set up multifactor authentication for Microsoft 365",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/security/set-up-multi-factor-authentication?view=o365-worldwide",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "where": "Protect privileged activities like access to the Azure portal",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Disabling security defaults",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Enabling security defaults",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Security defaults in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+      "read": "2026-12-28"
+    }
+  ],
+  "same_as": "entra/security-defaults",
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

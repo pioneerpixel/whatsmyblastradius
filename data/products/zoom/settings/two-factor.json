@@ -1,0 +1,66 @@
+{
+  "name": "Require a second step for password sign-ins",
+  "effect": "entry",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Turn on Sign in with Two-Factor Authentication for all users.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Zoom calls its two-factor sign-in free."
+  },
+  "audience": "organizations",
+  "who": "An account administrator",
+  "existing": "The vendor doesn't say",
+  "could_break": "The vendor doesn't say",
+  "lockout": "People need the second step when they sign in. Somebody who loses it may be kept out.",
+  "way_back": "Before: check you can get the code. After: an administrator can turn the option off again.",
+  "check": "The Sign in with Two-Factor Authentication option is on and set to all users.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Two factor authentication will be enabled for all users in the account.",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, Accounts API",
+      "url": "https://developers.zoom.us/docs/api/accounts.md",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "Zoom’s 2FA provides a free and effective way to validate users and protect against security breaches.",
+      "from": "vendor",
+      "source_name": "Secure Your Zoom Account with Two-Factor Authentication, Zoom",
+      "url": "https://www.zoom.com/en/blog/secure-your-zoom-account-with-two-factor-authentication/?cms_guid=false",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "way_back",
+        "check"
+      ],
+      "where": "Update account settings (Prerequisites, Scopes; sign_in_with_two_factor_auth, \"none\" turns it off); Get account settings",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, Accounts API",
+      "url": "https://developers.zoom.us/docs/api/accounts.md"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "lockout"
+      ],
+      "where": "Update account settings: sign_in_with_two_factor_auth",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, Accounts API",
+      "url": "https://developers.zoom.us/docs/api/accounts.md"
+    }
+  ],
+  "ours": [
+    "lockout"
+  ]
+}

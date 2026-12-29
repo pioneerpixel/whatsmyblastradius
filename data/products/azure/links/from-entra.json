@@ -1,0 +1,129 @@
+{
+  "from": "entra",
+  "to": "azure",
+  "type": "same-account",
+  "needs": [
+    "entra/login-azure"
+  ],
+  "gives": [
+    "azure/login-resources",
+    "azure/login-grant"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "entra/separate-admin-account"
+      ],
+      "limits": [
+        {
+          "thing": "azure/login-resources",
+          "to": "removed"
+        },
+        {
+          "thing": "azure/login-grant",
+          "to": "removed"
+        }
+      ]
+    },
+    {
+      "settings": [
+        "entra/just-in-time"
+      ],
+      "limits": [
+        {
+          "thing": "azure/login-resources",
+          "to": {
+            "smaller": "Only after the Global Administrator role is activated with another person's approval."
+          }
+        },
+        {
+          "thing": "azure/login-grant",
+          "to": {
+            "smaller": "Only after the Global Administrator role is activated with another person's approval."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your Global Administrator login can give themselves access to every Azure subscription.",
+  "after": "A Global Administrator can still turn on this access. An everyday login without that role can't turn it on, but keeps the Azure role it was given.",
+  "evidence": [
+    {
+      "supports": [
+        "link",
+        "reach"
+      ],
+      "quote": "When you elevate your access, you are assigned the User Access Administrator role in Azure at root scope (/).",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          35,
+          35
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "This allows you to view all resources and assign access in any subscription or management group in the tenant.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          35,
+          35
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "This toggle is only available to users who are assigned the Global Administrator role in Microsoft Entra ID.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          61,
+          61
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you are using Microsoft Entra Privileged Identity Management, activate your Global Administrator role assignment.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          51,
+          51
+        ]
+      }
+    }
+  ]
+}

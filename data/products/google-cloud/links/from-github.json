@@ -1,0 +1,65 @@
+{
+  "from": "github",
+  "to": "google-cloud",
+  "type": "workload-identity",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code"
+  ],
+  "gives": [
+    "google-cloud/app-outside"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "google-cloud/name-the-outside-system"
+      ],
+      "limits": [
+        {
+          "thing": "google-cloud/app-outside",
+          "to": {
+            "smaller": "Only workflows that meet the condition you set can use it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who can change the code that a GitHub workflow runs may use what Google Cloud gave to GitHub.",
+  "after": "The named repository or branch can still use it, so whoever can change it still reaches Google Cloud.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "After you configure a workload identity pool to trust your GitHub repository, you can let workflows in that repository use their GitHub OIDC token to obtain short-lived Google Cloud credentials.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with deployment pipelines",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "To help protect against spoofing threats, you must use an attribute condition that restricts access to tokens issued by your GitHub organization, GitLab group, or HCP Terraform organization.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Workload Identity Federation with deployment pipelines",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "We recommend that you configure a Workload Identity Federation attribute condition to check that the token originated from a trusted tenant or, in the case of GitHub or Terraform Cloud, a trusted organization.",
+      "from": "vendor",
+      "source_name": "Google Cloud documentation, Best practices for using Workload Identity Federation",
+      "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation",
+      "read": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "name": "Keep two emergency administrator accounts",
+  "effect": "recovery",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Create two or more cloud-only emergency accounts with security keys. Exclude them from blocking sign-in rules and watch sign-ins.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A Global Administrator",
+  "existing": "If you have emergency accounts already, check them against the same points.",
+  "could_break": "The vendor doesn't say",
+  "lockout": null,
+  "way_back": "The vendor doesn't say",
+  "check": "Test at least every 90 days that the accounts sign in, and alert on every use.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Create two or more emergency access accounts.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          31,
+          31
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Use phishing-resistant authentication methods (FIDO2 security keys or certificate-based authentication) that are different from your normal admin accounts.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          95,
+          95
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Use cloud-only accounts (.onmicrosoft.com domain) with no dependency on federated identity providers.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          94,
+          94
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Validate account functionality at least every 90 days.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          102,
+          102
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Monitor sign-in and audit log activity from the emergency accounts and trigger notifications to other administrators.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          115,
+          115
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Exclude emergency access accounts from Conditional Access policies that block or restrict sign-in.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          79,
+          79
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Create two or more emergency access accounts.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          31,
+          31
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Find your existing emergency access accounts or create new cloud-only users and assign them the Global Administrator role.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          33,
+          33
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "Find your existing emergency access accounts or create new cloud-only users and assign them the Global Administrator role.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          33,
+          33
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "Validate account functionality at least every 90 days.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          102,
+          102
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "check"
+  ]
+}

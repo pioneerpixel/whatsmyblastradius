@@ -1,0 +1,40 @@
+{
+  "from": "github",
+  "to": "cloudflare",
+  "type": "oauth-app",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code"
+  ],
+  "gives": [
+    "cloudflare/app-deploy"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker who can change the code in a connected GitHub repository may publish it as your Cloudflare site.",
+  "after": "Cloudflare still publishes what reaches the connected branch.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Cloudflare supports connecting your GitHub repository to your Cloudflare Worker, and will automatically deploy your code every time you push a change.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, GitHub integration (Workers Builds)",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          11,
+          11
+        ]
+      }
+    }
+  ]
+}

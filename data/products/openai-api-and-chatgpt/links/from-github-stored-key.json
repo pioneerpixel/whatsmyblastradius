@@ -1,0 +1,66 @@
+{
+  "from": "github",
+  "to": "openai-api-and-chatgpt",
+  "type": "token",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code",
+    "github/staff-workflow-secrets"
+  ],
+  "gives": [
+    "openai-api-and-chatgpt/key-api"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "openai-api-and-chatgpt/restricted-keys"
+      ],
+      "limits": [
+        {
+          "thing": "openai-api-and-chatgpt/key-api",
+          "to": {
+            "smaller": "The stored key can only do what its permissions allow."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by storing an OpenAI API key in GitHub, an attacker who can change the code that a workflow runs may get that key.",
+  "after": "A restricted key still works for what it is allowed to do, until you revoke it.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Store your OpenAI key as a GitHub secret (for example OPENAI_API_KEY) and reference it in the workflow.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Codex GitHub Action",
+      "url": "https://learn.chatgpt.com/docs/github-action",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Any user with write access to your repository has read access to all secrets configured in your repository.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "limit"
+      ],
+      "where": "Understand permissions and scope",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, API keys and service accounts",
+      "url": "https://developers.openai.com/api/docs/guides/api-keys"
+    }
+  ]
+}

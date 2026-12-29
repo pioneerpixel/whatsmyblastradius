@@ -1,0 +1,65 @@
+{
+  "from": "github",
+  "to": "azure",
+  "type": "workload-identity",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code"
+  ],
+  "gives": [
+    "azure/app-outside"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "azure/name-the-outside-system"
+      ],
+      "limits": [
+        {
+          "thing": "azure/app-outside",
+          "to": {
+            "smaller": "Only workflows that meet the condition you set can use it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who can change the code that a GitHub workflow runs may use what Azure gave to GitHub.",
+  "after": "Workflows that meet the condition still reach Azure, so whoever can change them does too.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "OpenID Connect (OIDC) allows your GitHub Actions workflows to access resources in Azure, without needing to store the Azure credentials as long-lived GitHub secrets.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configuring OpenID Connect in Azure",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Before proceeding, you must plan your security strategy to ensure that access tokens are only allocated in a predictable way.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configuring OpenID Connect in Azure",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "To control how your cloud provider issues access tokens, you must define at least one condition, so that untrusted repositories can’t request access tokens for your cloud resources.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configuring OpenID Connect in Azure",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure",
+      "read": "2026-12-26"
+    }
+  ]
+}

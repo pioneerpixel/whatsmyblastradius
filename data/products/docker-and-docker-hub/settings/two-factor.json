@@ -1,0 +1,199 @@
+{
+  "name": "Turn on two-factor authentication for your Docker account",
+  "effect": "entry",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Turn it on with an authenticator app, and store the one recovery code somewhere else.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Docker's pages name no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each person for their own account",
+  "existing": "Personal access tokens you made earlier still sign in the CLI and scripts: check them separately.",
+  "could_break": "Scripts that sign in with your password stop. They need a token.",
+  "lockout": "Losing the authenticator app and the recovery code means asking Docker Support.",
+  "way_back": "Before: save the recovery code. After: sign in with it, which turns this off, or contact Docker Support.",
+  "check": "Open Account settings, then 2FA.",
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "reach",
+        "limit",
+        "who"
+      ],
+      "quote": "Someone who knows your password still needs the code from your device to sign in.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Two-factor authentication",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/2fa/_index.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/2fa/_index.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Docker gives you one recovery code when you turn on 2FA.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Two-factor authentication",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/2fa/_index.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/2fa/_index.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          60,
+          60
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "existing",
+        "could_break"
+      ],
+      "quote": "Password sign-in from the CLI is not supported when 2FA is on",
+      "from": "vendor",
+      "source_name": "Docker Docs, Two-factor authentication",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/2fa/_index.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/2fa/_index.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          56,
+          56
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "If you lost both your authenticator app and your recovery code, open the Contact Support form.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Recover your account",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/2fa/recover-hub-account.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/2fa/recover-hub-account.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Two-factor authentication for your individual Docker account",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/2fa/_index.md",
+      "read": "2026-12-28",
+      "quote": "Organization and company settings do not include 2FA.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/2fa/_index.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          36,
+          36
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage personal access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "A personal access token (PAT) lets you sign in to Docker Hub without your password.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          21,
+          22
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Recover your Docker account and two-factor recovery code",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/2fa/recover-hub-account.md",
+      "read": "2026-12-28",
+      "quote": "The recovery code works once.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/2fa/recover-hub-account.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          26,
+          26
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Recover your Docker account and two-factor recovery code",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/2fa/recover-hub-account.md",
+      "read": "2026-12-28",
+      "quote": "You're signed in and 2FA is off.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/2fa/recover-hub-account.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          57,
+          57
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Manage two-factor authentication for your Docker account",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/2fa/manage.md",
+      "read": "2026-12-28",
+      "where": "Enable two-factor authentication",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/2fa/manage.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60"
+      }
+    }
+  ]
+}

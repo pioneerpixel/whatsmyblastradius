@@ -1,0 +1,81 @@
+{
+  "name": "Make your own Slack app's tokens expire",
+  "effect": "time",
+  "limits": [],
+  "default": "Without rotation, the access token does not expire.",
+  "recommended": "If you built your own Slack app, turn on token rotation after testing it, so that its access tokens expire every 12 hours.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Slack's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "existing": "A long-lived token the app already has must be exchanged for an expiring one.",
+  "could_break": "An app that doesn't refresh its token in time stops working. Rotation can't be turned off again.",
+  "lockout": "An app that isn't ready to refresh its token can no longer call Slack.",
+  "way_back": "Before: test in a development environment. Rotation can't be turned off, so after: fix the refresh step or repeat the app's OAuth sign-in for fresh credentials.",
+  "check": "Look at the token rotation setting in the app's settings.",
+  "evidence": [
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Without token rotation, the access token never expires.",
+      "from": "vendor",
+      "source_name": "Slack Developer Docs, Using token rotation",
+      "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "Token rotation may not be turned off once it's turned on",
+      "from": "vendor",
+      "source_name": "Slack Developer Docs, Using token rotation",
+      "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "where": "Overview",
+      "from": "vendor",
+      "source_name": "Slack Developer Docs, Using token rotation",
+      "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing",
+        "lockout",
+        "way_back",
+        "check"
+      ],
+      "where": "Turn on token rotation",
+      "from": "vendor",
+      "source_name": "Slack Developer Docs, Using token rotation",
+      "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Exchange the long-lived access token",
+      "from": "vendor",
+      "source_name": "Slack Developer Docs, Using token rotation",
+      "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "lockout",
+    "way_back",
+    "check",
+    "existing"
+  ]
+}

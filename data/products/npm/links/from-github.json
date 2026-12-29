@@ -1,0 +1,73 @@
+{
+  "from": "github",
+  "to": "npm",
+  "type": "workload-identity",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code"
+  ],
+  "gives": [
+    "npm/app-trusted-workflow"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "npm/staged-publishing"
+      ],
+      "limits": [
+        {
+          "thing": "npm/app-trusted-workflow",
+          "to": {
+            "smaller": "A new version waits until a maintainer approves it with a second step."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who can change the trusted GitHub workflow may publish or stage a new version of your package.",
+  "after": "The trusted workflow can still stage versions, so approve only what you checked.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Trusted publishing allows you to publish npm packages directly from your CI/CD workflows using OpenID Connect (OIDC) authentication, eliminating the need for long-lived npm tokens.",
+      "from": "vendor",
+      "source_name": "npm Docs, Trusted publishing",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/packages-and-modules/securing-your-code/trusted-publishers.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/packages-and-modules/securing-your-code/trusted-publishers.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "This ensures all CI-automated publishes go through the staged publishing flow, requiring a maintainer to review and approve each package with 2FA via the CLI or npmjs.com before it becomes publicly available.",
+      "from": "vendor",
+      "source_name": "npm Docs, Trusted publishing",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/packages-and-modules/securing-your-code/trusted-publishers.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/packages-and-modules/securing-your-code/trusted-publishers.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          250,
+          250
+        ]
+      }
+    }
+  ]
+}

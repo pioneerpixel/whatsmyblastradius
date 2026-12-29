@@ -1,0 +1,121 @@
+{
+  "name": "Require a reviewed pull request for the main branch",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-main-branch",
+      "to": {
+        "smaller": "Changes reach the main branch through a pull request that another person approves."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Require a pull request with at least one approval for the main branch. Dismiss old approvals when new changes are pushed, and don't let workflows approve. Keep the coworkers it is meant for off the bypass list.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid-for-private",
+    "note": "Public repositories: GitHub Free. Private repositories need GitHub Pro, Team or Enterprise Cloud."
+  },
+  "audience": "everyone",
+  "who": "A repository administrator",
+  "undo": "Only repository administrators, or a role with the right to edit rules, can change rulesets. This holds for a coworker without it.",
+  "existing": "Check who is on the bypass list and which other branches go live.",
+  "could_break": "Scripts that push straight to the branch are refused.",
+  "lockout": "A deploy or script that pushes straight to the branch stops. If nobody else can approve, no change reaches the branch.",
+  "way_back": "Before: find what pushes to the branch, and make sure a second person with write access can review. After: a repository administrator can disable the ruleset.",
+  "check": "Open the repository's Settings, Rulesets, and see that the ruleset is Active.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout",
+        "could_break"
+      ],
+      "quote": "If you enable required reviews, collaborators can only push changes to a branch via a pull request that is approved by the required number of reviewers with write permissions.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Available rules for rulesets",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "existing"
+      ],
+      "quote": "When you create a ruleset, you can allow certain users to bypass the rules in the ruleset.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Creating rulesets for a repository",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "who",
+        "undo",
+        "way_back"
+      ],
+      "quote": "People with admin access to a repository, or a custom role with the \"edit repository rules\" permission, can create, edit, and delete rulesets for a repository.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Creating rulesets for a repository",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "Rulesets are available in public repositories with GitHub Free and GitHub Free for organizations, and in public and private repositories with GitHub Pro, GitHub Team, and GitHub Enterprise Cloud.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About rulesets",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Optionally, you can choose to dismiss stale pull request approvals when commits are pushed that affect the diff in the pull request.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Available rules for rulesets",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Disabled: your ruleset will not be enforced.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Creating rulesets for a repository",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "In the left sidebar, under \"Code, planning, and automation\", click Rulesets, then click Rulesets.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Creating rulesets for a repository",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "Active: your ruleset will be enforced upon creation.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Creating rulesets for a repository",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break"
+  ]
+}

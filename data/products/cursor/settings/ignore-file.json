@@ -1,0 +1,68 @@
+{
+  "name": "Hide secret files from the AI agent with .cursorignore",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-project-files",
+      "to": {
+        "smaller": "Unlisted files stay open. The agent's terminal and outside tools can still read listed files."
+      }
+    }
+  ],
+  "default": "Files in .gitignore and a built-in list, such as .env files, are ignored already.",
+  "recommended": "Add a .cursorignore file to each project and list the files with passwords and keys in it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "existing": "It applies to the files it lists, and not in the terminal version, which doesn't read this file. Keys that may have been read before should be changed.",
+  "could_break": "The agent can't use a listed file, so some tasks may need you to do a step yourself.",
+  "lockout": null,
+  "way_back": "Remove the line from .cursorignore.",
+  "check": "Open .cursorignore in the project's main folder and read the list.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Use .cursorignore to block agent access to specific files.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Agent security",
+      "url": "https://docs.grok.com/build/agents-window/agent/security",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The terminal and MCP server tools used by Agent cannot block access to code governed by .cursorignore",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Ignore file",
+      "url": "https://docs.grok.com/build/agents-window/reference/ignore-file",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "default",
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Files ignored by default; Configuring .cursorignore; Ignore file: the note at the top",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Ignore file",
+      "url": "https://docs.grok.com/build/agents-window/reference/ignore-file"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

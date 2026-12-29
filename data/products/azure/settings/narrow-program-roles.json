@@ -1,0 +1,188 @@
+{
+  "name": "Give programs narrow Azure roles, only where they work",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-contributor",
+      "to": {
+        "smaller": "The program keeps what its new role allows, in the part of Azure you give it."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give each program a job role for just its resource group, and remove Contributor on the subscription.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "An Owner, User Access Administrator or Role Based Access Control Administrator",
+  "existing": "A new narrow role does not replace the old one. Remove the Contributor assignment the program has now.",
+  "could_break": "A program that lacks a right it needs is refused.",
+  "lockout": "A program or deploy that needs a right you removed fails.",
+  "way_back": "Before: note what each program does. After: add the missing role.",
+  "check": "Open Access control (IAM) and see which roles your programs hold, and where.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "If you must assign a privileged administrator role, use a narrow scope, such as resource group or resource, instead of a broader scope, such as management group or subscription.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          39,
+          39
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you assign the Contributor role to an application at the resource group scope, it can manage resources of all types in that resource group, but not other resource groups in the subscription.",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          73,
+          73
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Avoid assigning a privileged administrator role when a job function role can be used instead.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "To assign roles, you must be signed in with a user that is assigned a role that has role assignments write permission, such as Role Based Access Control Administrator at the scope you are trying to assign the role.",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          79,
+          79
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "Remove unnecessary privileged role assignments.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          37,
+          37
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "If you assign the Contributor role to an application at the resource group scope, it can manage resources of all types in that resource group, but not other resource groups in the subscription.",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          73,
+          73
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Job function roles",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Step 5: Assign role",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "In the Azure portal, role assignments using Azure RBAC appear on the Access control (IAM) page.",
+      "from": "vendor",
+      "source_name": "Azure docs, Azure roles, Microsoft Entra roles, and classic subscription administrator roles",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/rbac-and-directory-admin-roles.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          48,
+          48
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

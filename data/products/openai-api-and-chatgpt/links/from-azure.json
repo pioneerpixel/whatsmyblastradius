@@ -1,0 +1,53 @@
+{
+  "from": "azure",
+  "to": "openai-api-and-chatgpt",
+  "type": "workload-identity",
+  "needs": [
+    "azure/login-resources",
+    "azure/app-contributor",
+    "azure/staff-owners",
+    "azure/app-outside"
+  ],
+  "gives": [
+    "openai-api-and-chatgpt/app-outside"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "openai-api-and-chatgpt/name-the-outside-system"
+      ],
+      "limits": [
+        {
+          "thing": "openai-api-and-chatgpt/app-outside",
+          "to": {
+            "smaller": "Only workloads that match the mapping can use it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who controls the Azure identity you trusted may use your OpenAI API access.",
+  "after": "What the mapping names keeps its access, so whoever can change it still reaches the OpenAI API.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Azure managed identity: Exchange a Microsoft Entra ID access token issued for a managed identity for a short-lived OpenAI access token.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation for Microsoft Azure",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/microsoft-azure",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Add one Key and Value row for each claim that must match.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation for Microsoft Azure",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/microsoft-azure",
+      "read": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Replace stored OpenAI API keys with short-lived sign-ins",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-api",
+      "to": {
+        "smaller": "Keys you haven't revoked keep working, and a trusted system still gets short-lived access."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Where your system can prove its own identity, set up workload identity federation, then revoke the API keys it replaces.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "The vendor doesn't say",
+  "existing": "Old keys keep working until you revoke them.",
+  "could_break": "A program stops if you revoke its key before the new sign-in works.",
+  "lockout": "A program or deploy stops if the mapping doesn't match it and its old key is gone.",
+  "way_back": "Before: test the new sign-in while the key still exists. After: fix the mapping, or issue a new key.",
+  "check": "Open Organization Settings, Security, Workload Identity Provider.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Workload identity federation lets a trusted workload use an identity it already has instead of storing an OpenAI API key or ChatGPT credential.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The workload presents a short-lived token from your identity provider, and OpenAI exchanges it for a short-lived OpenAI access token.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "lockout",
+        "could_break",
+        "check"
+      ],
+      "where": "Use workload identity with the OpenAI API; Troubleshoot a connection",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "existing",
+        "could_break",
+        "way_back"
+      ],
+      "where": "Manage credentials through their lifecycle",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, API keys and service accounts",
+      "url": "https://developers.openai.com/api/docs/guides/api-keys"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "existing",
+    "could_break",
+    "way_back"
+  ]
+}

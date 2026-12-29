@@ -1,0 +1,4 @@
+# The old address of the picker. A redirect keeps the part after #, so old shared links still open.
+/check / 301
+/check/ / 301
+/check.html / 301

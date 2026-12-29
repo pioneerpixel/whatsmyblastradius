@@ -1,0 +1,100 @@
+{
+  "name": "Allow only named tools from Copilot's outside tool servers",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-tools",
+      "to": {
+        "smaller": "Listed tools still run without asking. GitHub's and Playwright's servers are on by default."
+      }
+    }
+  ],
+  "default": "Copilot uses a configured server's enabled tools without asking.",
+  "recommended": "In the repository's MCP settings, list specific read-only tools under tools for each server, instead of *.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "paid",
+    "note": "The cloud agent needs a paid Copilot plan"
+  },
+  "audience": "everyone",
+  "who": "A repository administrator",
+  "existing": "Edit the tools list of each server that is already configured.",
+  "could_break": "The agent can't use a tool you leave off the list.",
+  "lockout": "A task that needs a left-out tool can't finish.",
+  "way_back": "Before: note which tools are used. After: add the tool to the list and save.",
+  "check": "Open repository Settings, Copilot, MCP servers.",
+  "ours": [
+    "existing",
+    "could_break",
+    "lockout",
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "We strongly recommend that you allowlist specific read-only tools, since the agent will be able to use these tools autonomously and will not ask you for approval first.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configure MCP servers for your repository",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Once you've configured an MCP server, Copilot will be able to use the tools provided by the server autonomously, and will not ask for your approval before using them.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configure MCP servers for your repository",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "check"
+      ],
+      "quote": "In the sidebar, under \"Code, planning, and automation\", click Copilot then MCP servers.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configure MCP servers for your repository",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "Copilot cloud agent is available for all paid Copilot plans.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing GitHub Copilot policies as an individual subscriber",
+      "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "existing",
+        "could_break",
+        "lockout",
+        "way_back"
+      ],
+      "quote": "tools (string[]): The tools from the MCP server to enable.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configure MCP servers for your repository",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "As a repository administrator, you can configure MCP servers for use within your repository.",
+      "source_name": "GitHub Docs, Configure MCP servers for your repository",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

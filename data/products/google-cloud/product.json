@@ -1,0 +1,213 @@
+{
+  "id": "google-cloud",
+  "compromised": "The login that set up your Google Cloud organization and is used for everyday work: Organization Administrator, and Owner of its projects.",
+  "things": [
+    {
+      "id": "login-projects",
+      "way": "login",
+      "text": "Read, change and delete everything in the Google Cloud projects your login owns",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "For example, when a user creates a project, they're automatically granted the Owner role on that project.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Roles and permissions",
+          "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Basic roles include thousands of permissions across all Google Cloud services.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Roles and permissions",
+          "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you grant a legacy basic role to a principal, the principal gets all of the permissions in the role.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Roles and permissions",
+          "url": "https://docs.cloud.google.com/iam/docs/roles-overview",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-grant",
+      "way": "login",
+      "text": "Give any account access anywhere in the Google Cloud organization",
+      "whole": true,
+      "when": "default",
+      "restores": [
+        "login-projects"
+      ],
+      "evidence": [
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, the Google Workspace or Cloud Identity super administrator account that creates the organization resource is automatically assigned the Organization Administrator role.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Creating and managing organization resources",
+          "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Organization Administrators can grant IAM roles to team members so that they can access an organization's resources and APIs.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Access control for organization resources with IAM",
+          "url": "https://docs.cloud.google.com/resource-manager/docs/access-control-org",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Be aware that the setIamPolicy permission for organization, folder, and project resources allows the user to grant all other permissions, and so should be assigned with care.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Access control for organization resources with IAM",
+          "url": "https://docs.cloud.google.com/resource-manager/docs/access-control-org",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-service-account",
+      "way": "key",
+      "text": "A service account key does everything that program may do, with no second sign-in step",
+      "when": "if-made",
+      "when_note": "Only if somebody made a key for a service account (a login for programs).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If a user can access a valid service account key, they can use it to authenticate and access the resources the respective service account has been granted access to.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Best practices for managing service account keys",
+          "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "In contrast, authenticating by using a leaked service account key is likely to succeed as service accounts are not subject to any additional sign-in verifications.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Best practices for managing service account keys",
+          "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-api",
+      "way": "key",
+      "text": "An API key without limits works from anywhere, for every Google API that accepts it",
+      "when": "if-made",
+      "when_note": "Only if somebody made an API key without restrictions.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "API keys without API restrictions can be used with all APIs that accept keys generated by Google Cloud.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Manage API keys",
+          "url": "https://docs.cloud.google.com/docs/authentication/api-keys",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "API keys without application restrictions can be used from anywhere.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Manage API keys",
+          "url": "https://docs.cloud.google.com/docs/authentication/api-keys",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-default-editor",
+      "way": "app",
+      "text": "A program using a default service account creates and deletes resources in its project",
+      "whole": true,
+      "when": "older",
+      "when_note": "Only if the account got the Editor role. Organizations created from May 3, 2024 block that automatic grant.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The Editor role lets the service account create and delete resources for most Google Cloud services, which creates a vulnerability if the service account gets compromised.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Managing baseline constraints",
+          "url": "https://docs.cloud.google.com/resource-manager/docs/manage-baseline-constraints",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Google Cloud security baseline constraints are enforced for all organizations created on or after May 3, 2024.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Managing baseline constraints",
+          "url": "https://docs.cloud.google.com/resource-manager/docs/manage-baseline-constraints",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-outside",
+      "way": "app",
+      "text": "An outside system, such as a deploy pipeline or another cloud, uses what it was given",
+      "when": "if-made",
+      "when_note": "Only if somebody set up workload identity (sign-in for outside systems).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Workload Identity Federation lets your deployment pipelines authenticate to Google Cloud by using OpenID Connect (OIDC) tokens to obtain short-lived Google Cloud credentials.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Workload Identity Federation with deployment pipelines",
+          "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-create-projects",
+      "way": "staff",
+      "text": "Create new Google Cloud projects and billing accounts in your organization",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "When an organization resource is created, Google Cloud grants all users in your domain the Billing Account Creator and Project Creator roles by default.",
+          "from": "vendor",
+          "source_name": "Google Cloud documentation, Default access control",
+          "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

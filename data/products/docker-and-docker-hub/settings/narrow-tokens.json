@@ -1,0 +1,382 @@
+{
+  "name": "Give each Docker token only the access it needs",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-personal-token",
+      "to": {
+        "smaller": "Every repository its owner can reach, but only with the permission chosen for the token."
+      }
+    },
+    {
+      "thing": "key-org-token",
+      "to": {
+        "smaller": "Only the repositories and settings chosen for the token."
+      }
+    }
+  ],
+  "default": "A new personal token reads public images only. Tokens have no end date unless one is chosen.",
+  "recommended": "Give each token the lowest permission that does the job, and an end date. In a GitHub connection, name the repository and branch in each ruleset.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Personal tokens: Docker's page names no paid plan. Organization tokens need Docker Team or Business."
+  },
+  "audience": "everyone",
+  "who": "Each person for their own tokens. An organization or company owner for organization tokens.",
+  "existing": "Change or delete personal tokens in use, Docker Desktop's too. End dates can't be changed. Check each connection's rulesets.",
+  "could_break": "A pipeline that needs a permission the token lacks fails.",
+  "lockout": "A release job stops when its token expires or lacks a permission.",
+  "way_back": "Before: note what uses each token. After: change the token's permissions, or make a new one.",
+  "check": "Open Account settings, Personal access tokens. For organization tokens, Identity & auth, Access tokens.",
+  "ours": [
+    "existing",
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "could_break",
+        "lockout"
+      ],
+      "quote": "Choose the lowest repository permission that covers what the token needs to do.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Access token reference",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/reference.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/reference.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          42,
+          43
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "Grant only the repositories and scopes each job needs",
+      "from": "vendor",
+      "source_name": "Docker Docs, Organization access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/organization-access-tokens.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/organization-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You can't limit a token to a single repository.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Access token reference",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/reference.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/reference.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          30,
+          30
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "existing",
+        "way_back"
+      ],
+      "quote": "You can change PAT permissions at any time if the PAT is active or inactive, but not expired.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Access token reference",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/reference.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/reference.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          44,
+          45
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "The default is Repo Public Read-only.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Personal access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          61,
+          62
+        ]
+      }
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "A Docker Team or Docker Business subscription",
+      "from": "vendor",
+      "source_name": "Docker Docs, Organization access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/organization-access-tokens.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/organization-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          49,
+          49
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A subject claim is the `sub` field in a GitHub-issued JWT ID token.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Configure OIDC rulesets and subject claims",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/oidc-connections/rulesets-claims.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/oidc-connections/rulesets-claims.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "existing"
+      ],
+      "quote": "If the subject claim matches, Docker grants the resources and scopes on that ruleset.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Configure OIDC rulesets and subject claims",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/authentication/oidc-connections/rulesets-claims.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/authentication/oidc-connections/rulesets-claims.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage organization access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/organization-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "Any organization owner can see, edit, deactivate, or delete it.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/organization-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage organization access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/organization-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "Company owner, for organizations that belong to a company",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/organization-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          52,
+          52
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage personal access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "You can create several tokens and revoke one without changing your password.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage personal access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "You can't edit the expiration date on an existing PAT.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          90,
+          91
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage personal access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "Signing in to Docker Desktop creates a PAT for CLI authentication.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          116,
+          117
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage personal access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "Create a new token if you need a different expiration date.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          91,
+          92
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage personal access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "creates a token that doesn't expire.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          54,
+          54
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage organization access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/organization-access-tokens.md",
+      "read": "2026-12-28",
+      "quote": "Expired tokens can only be deleted.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/organization-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          125,
+          125
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage personal access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+      "read": "2026-12-28",
+      "where": "Update or delete a personal access token",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60"
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage organization access tokens",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/organization-access-tokens.md",
+      "read": "2026-12-28",
+      "where": "Update, deactivate, or delete",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/access-tokens/organization-access-tokens.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60"
+      }
+    }
+  ]
+}

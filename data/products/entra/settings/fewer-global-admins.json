@@ -1,0 +1,226 @@
+{
+  "name": "Keep fewer than five Global Administrators",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-global-admins",
+      "to": {
+        "smaller": "The Global Administrators you keep can still change almost every setting."
+      }
+    }
+  ],
+  "default": "The person who signs up becomes Global Administrator. More can be added.",
+  "recommended": "Keep fewer than five Global Administrators. Give the others a narrower role for their job.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A Global Administrator or Privileged Role Administrator",
+  "undo": "Only a Global Administrator or Privileged Role Administrator can give the role again, and a removed person is neither.",
+  "existing": "Azure access that a removed person turned on can stay. Check for it and remove it.",
+  "could_break": "The vendor doesn't say",
+  "lockout": "If no account can sign in as Global Administrator, nobody can manage the organization.",
+  "way_back": "Before: check that an emergency account signs in. After: another Global Administrator gives the role back.",
+  "check": "Open Roles & admins and count who holds Global Administrator.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "As a best practice, Microsoft recommends that you assign the Global Administrator role to fewer than five people in your organization.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Best practices for Microsoft Entra roles",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/best-practices.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          59,
+          59
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "The person who signs up for the Microsoft Entra organization becomes a Global Administrator.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Global Administrator",
+      "url": "https://github.com/MicrosoftDocs/entra-docs/blob/5b3ca46fb2802487785c9b34b25b6c37a13bcaba/docs/identity/role-based-access-control/includes/global-administrator.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/includes/global-administrator.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          11,
+          11
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Sign in as a user that can remove elevated access. This can be the same user that was used to elevate access or another Global Administrator with elevated access at root scope.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          136,
+          136
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "With Microsoft Entra ID, a Global Administrator can make permanent Microsoft Entra admin role assignments.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "The Microsoft Entra Privileged Identity Management (PIM) service also allows Privileged Role Administrators to make permanent admin role assignments.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "The Microsoft Entra Privileged Identity Management (PIM) service also allows Privileged Role Administrators to make permanent admin role assignments.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "When you set the toggle to No, the User Access Administrator role in Azure RBAC is removed from your user account.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          63,
+          63
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Active Global Administrators and Privileged Role Administrators are the default approvers when none are selected, but because none are active, no one can approve activation and tenant administration is effectively locked.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          27,
+          27
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Maintain at least two emergency access accounts for redundancy.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          93,
+          93
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "Navigate to Entra ID > Roles & admins > All roles.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Best practices for Microsoft Entra roles",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/best-practices.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          25,
+          25
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "check"
+  ]
+}

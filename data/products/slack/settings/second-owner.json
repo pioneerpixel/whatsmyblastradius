@@ -1,0 +1,77 @@
+{
+  "name": "Add a second Workspace Owner in Slack",
+  "effect": "recovery",
+  "limits": [],
+  "default": "A workspace has one Primary Owner. The Primary Owner can assign Workspace Owners.",
+  "recommended": "Make one more trusted person a Workspace Owner, to help with day-to-day administration. They can't transfer or delete the workspace.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Slack's page lists this role on all plans"
+  },
+  "audience": "organizations",
+  "who": "The Primary Owner",
+  "existing": "The vendor doesn't say",
+  "could_break": "A second owner is one more login with wide rights.",
+  "lockout": null,
+  "way_back": "The vendor doesn't say",
+  "check": "The vendor doesn't say",
+  "evidence": [
+    {
+      "supports": [
+        "reach",
+        "could_break",
+        "recommendation"
+      ],
+      "quote": "They have the same level of permissions as the Primary Owner, except they can’t delete or transfer ownership of a workspace.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Types of roles in Slack",
+      "url": "https://slack.com/help/articles/360018112273-Types-of-roles-in-Slack",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Promote Owners and Admins to help with day-to-day administrative tasks, like managing invitations or channels.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Understand the Primary Owner role",
+      "url": "https://slack.com/help/articles/360038161033-Understand-the-primary-owner-role",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "Workspace Primary Owner",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Types of roles in Slack",
+      "url": "https://slack.com/help/articles/360018112273-Types-of-roles-in-Slack",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default",
+        "who"
+      ],
+      "where": "Workspace Owners",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Types of roles in Slack",
+      "url": "https://slack.com/help/articles/360018112273-Types-of-roles-in-Slack",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "where": "Roles in Slack",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Types of roles in Slack",
+      "url": "https://slack.com/help/articles/360018112273-Types-of-roles-in-Slack",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break"
+  ]
+}

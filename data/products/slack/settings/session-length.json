@@ -1,0 +1,81 @@
+{
+  "name": "Limit how long members stay signed in to Slack",
+  "effect": "time",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Set a session duration, so that members have to sign in again after a set time.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Slack's page says it is available on all plans"
+  },
+  "audience": "organizations",
+  "who": "A Workspace Owner or Admin",
+  "existing": "Sessions that are open now are ended gradually over the time you choose.",
+  "could_break": "Members are signed out and have to sign in again.",
+  "lockout": "A member who can't sign in again loses access when the session ends.",
+  "way_back": "Before: check that members can sign in again. After: an owner or admin can edit the duration in Security settings.",
+  "check": "In Admin, open Workspace settings, then Security, and read Desktop session duration and Mobile session duration.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "For added security, you can set up session duration to limit how long your members are signed in to Slack.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage session duration",
+      "url": "https://slack.com/help/articles/115005223763-Manage-session-duration",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout",
+        "existing"
+      ],
+      "quote": "Changes to session duration take effect the day you make them and will end member sessions randomly over the timeframe you’ve selected.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage session duration",
+      "url": "https://slack.com/help/articles/115005223763-Manage-session-duration",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan",
+        "who"
+      ],
+      "where": "Who can use this feature?",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage session duration",
+      "url": "https://slack.com/help/articles/115005223763-Manage-session-duration",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break",
+        "lockout"
+      ],
+      "where": "How it works",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage session duration",
+      "url": "https://slack.com/help/articles/115005223763-Manage-session-duration",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back",
+        "check"
+      ],
+      "where": "Set up session duration",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage session duration",
+      "url": "https://slack.com/help/articles/115005223763-Manage-session-duration",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

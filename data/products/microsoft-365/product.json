@@ -1,0 +1,167 @@
+{
+  "id": "microsoft-365",
+  "compromised": "A Global Administrator of your company's Microsoft 365, who also has their own mail and files.",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Read your own mailbox and your files in OneDrive and SharePoint",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Once an attacker gains access to the account, they can access the associated Microsoft 365 mailbox, SharePoint folders, or files in the user's OneDrive.",
+          "from": "vendor",
+          "source_name": "Microsoft Learn, Respond to a compromised email account in Microsoft 365",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-admin",
+      "way": "login",
+      "text": "Change the organization's users and settings, and get to most of its data",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Global Administrators have almost unlimited access to your organization's settings and most of its data.",
+          "from": "vendor",
+          "source_name": "Microsoft Learn, About administrator roles in the Microsoft 365 admin center",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin-center/about-admin-roles?view=o365-worldwide",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "The person who purchased a subscription for your organization and signed up for Microsoft online services is a Global Administrator automatically.",
+          "from": "vendor",
+          "source_name": "Microsoft Learn, About administrator roles in the Microsoft 365 admin center",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin-center/about-admin-roles?view=o365-worldwide",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-user-data",
+      "way": "app",
+      "text": "An app that a person allows can reach that person's data, such as their mailbox",
+      "when": "if-made",
+      "when_note": "Only if somebody allowed an app to use their data.",
+      "evidence": [
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, all users are allowed to consent to applications for permissions that don't require administrator consent.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/enterprise-apps/configure-user-consent.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "For example, by default, a user can consent to allow an app to access their mailbox but can't consent to allow an app unfettered access to read and write to all files in your organization.",
+          "from": "vendor",
+          "source_name": "Microsoft Entra docs, Configure how users consent to applications",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "MicrosoftDocs/entra-docs",
+            "file": "docs/identity/enterprise-apps/configure-user-consent.md",
+            "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+            "lines": [
+              16,
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-all-mailboxes",
+      "way": "app",
+      "text": "A program given mail access for the whole organization can read every mailbox",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if an administrator gave a program such access.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Allows the app to read email in all mailboxes without a signed-in user.",
+          "from": "vendor",
+          "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+          "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "RBAC for Applications in Exchange Online allows admins to grant permissions to an application that's independently accessing data in Exchange Online.",
+          "from": "vendor",
+          "source_name": "Microsoft Learn, Role Based Access Control for Applications in Exchange Online",
+          "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-account",
+      "way": "staff",
+      "text": "Read that coworker's mailbox and their files in OneDrive and SharePoint",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Once an attacker gains access to the account, they can access the associated Microsoft 365 mailbox, SharePoint folders, or files in the user's OneDrive.",
+          "from": "vendor",
+          "source_name": "Microsoft Learn, Respond to a compromised email account in Microsoft 365",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-anyone-links",
+      "way": "staff",
+      "text": "Files shared by an Anyone link open for whoever has the link, without signing in",
+      "when": "if-made",
+      "when_note": "Only if somebody shared a file or folder with an Anyone link.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Allow users to share files and folders by using links that anyone who has the link can access the files or folders without authenticating.",
+          "from": "vendor",
+          "source_name": "Microsoft Learn, Manage sharing settings for SharePoint and OneDrive",
+          "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

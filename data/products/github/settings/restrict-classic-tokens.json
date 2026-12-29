@@ -1,0 +1,118 @@
+{
+  "name": "Block classic access tokens from the organization",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-classic-token",
+      "to": {
+        "smaller": "Their own repositories, other organizations, public ones, and SSH keys the token made stay within reach."
+      }
+    }
+  ],
+  "default": "Classic tokens are allowed.",
+  "recommended": "Under Personal access tokens, block classic tokens. Move scripts to fine-grained tokens, which are limited to chosen repositories and permissions.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "GitHub's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization owner",
+  "existing": "Existing classic tokens stop reaching the organization. SSH keys that such a token created keep working, so check and remove them.",
+  "could_break": "Some things still need a classic token, such as GitHub Packages or several organizations. A new fine-grained token may wait for approval.",
+  "lockout": "Scripts and tools that use a classic token stop reaching the organization. Outside collaborators can't switch to fine-grained tokens.",
+  "way_back": "Before: move those scripts to fine-grained tokens, though outside collaborators can't. After: an owner can allow classic tokens again.",
+  "check": "Open Settings, Personal access tokens, the Tokens (classic) tab.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "existing",
+        "lockout",
+        "could_break"
+      ],
+      "quote": "Restrict access via personal access tokens: Personal access tokens (classic) or fine-grained personal access tokens cannot access resources owned by the organization.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Setting a personal access token policy for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "existing"
+      ],
+      "quote": "SSH keys created by personal access tokens will continue to work.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Setting a personal access token policy for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Regardless of the chosen policy, Personal access tokens will have access to public resources within the organization.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Setting a personal access token policy for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, both Personal access tokens (classic) and fine-grained personal access tokens are enabled.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Setting a personal access token policy for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout",
+        "could_break"
+      ],
+      "quote": "Using fine-grained personal access token to access multiple organizations at once.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing your personal access tokens",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who",
+        "way_back"
+      ],
+      "quote": "Organization owners can prevent personal access tokens from accessing resources owned by the organization with the following options:\nRestrict access via personal access tokens: Personal access tokens (classic) or fine-grained personal access tokens cannot access resources owned by the organization.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Setting a personal access token policy for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "Select either the Fine-grained tokens or Tokens (classic) tab to enforce this policy based on the token type.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Setting a personal access token policy for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "Outside collaborators can only use personal access tokens (classic) to access organization repositories that they are a collaborator on.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Setting a personal access token policy for your organization",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "way_back"
+  ]
+}

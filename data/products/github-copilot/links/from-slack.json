@@ -1,0 +1,36 @@
+{
+  "from": "slack",
+  "to": "github-copilot",
+  "type": "oauth-app",
+  "needs": [
+    "slack/login-account"
+  ],
+  "gives": [
+    "github-copilot/login-agent"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your Slack login can ask GitHub's app in Slack to have Copilot change your code.",
+  "after": "This stays while your GitHub account is connected to the Slack app and has a paid Copilot plan.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "When you use Copilot in a direct message, it can take actions for you, such as creating pull requests or issues, as well as answer questions.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Integrating Copilot cloud agent with Slack",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-integrations/integrate-cloud-agent-with-slack",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "It uses the permissions of your linked GitHub personal account to take these actions.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Integrating Copilot cloud agent with Slack",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-integrations/integrate-cloud-agent-with-slack",
+      "read": "2026-12-28"
+    }
+  ]
+}

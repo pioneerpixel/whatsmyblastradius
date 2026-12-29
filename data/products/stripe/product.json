@@ -1,0 +1,217 @@
+{
+  "id": "stripe",
+  "compromised": "The owner of your Stripe account.",
+  "things": [
+    {
+      "id": "login-money",
+      "way": "login",
+      "text": "Make and refund payments, pay out money and change bank details",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "An Account Owner is a special type of Administrator that can perform all actions, including closing the account.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, User roles",
+          "url": "https://docs.stripe.com/get-started/account/teams/roles",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Add and edit bank account details",
+          "from": "vendor",
+          "source_name": "Stripe Docs, User roles",
+          "url": "https://docs.stripe.com/get-started/account/teams/roles",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "login-customers",
+      "way": "login",
+      "text": "Read, change and export your customers' data",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "An Account Owner is a special type of Administrator that can perform all actions, including closing the account.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, User roles",
+          "url": "https://docs.stripe.com/get-started/account/teams/roles",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Bulk exports of payments, customers, products, and connected accounts",
+          "from": "vendor",
+          "source_name": "Stripe Docs, User roles",
+          "url": "https://docs.stripe.com/get-started/account/teams/roles",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "login-team",
+      "way": "login",
+      "text": "Invite or remove team members and create or delete API keys",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "An Account Owner is a special type of Administrator that can perform all actions, including closing the account.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, User roles",
+          "url": "https://docs.stripe.com/get-started/account/teams/roles",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Create, view, edit, and delete API keys",
+          "from": "vendor",
+          "source_name": "Stripe Docs, User roles",
+          "url": "https://docs.stripe.com/get-started/account/teams/roles",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "key-secret",
+      "way": "key",
+      "text": "A full-access secret key can do everything in Stripe's API with your account",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody made a full-access secret key for live payments.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Full access: Every permission on the Stripe API. If you use a full-access key and accidentally expose it, your entire account is at risk.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, API keys",
+          "url": "https://docs.stripe.com/keys",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "key-restricted",
+      "way": "key",
+      "text": "A restricted key does what it was allowed, which can include sending money out",
+      "when": "if-made",
+      "when_note": "Only if somebody made a restricted key.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "A leaked key with Write access can send funds out of your account.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, Restricted API keys",
+          "url": "https://docs.stripe.com/keys/restricted-api-keys",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Full-access keys start with sk_ and keys with limited permissions start with rk_.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, API keys",
+          "url": "https://docs.stripe.com/keys",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "key-webhook",
+      "way": "key",
+      "text": "With a webhook signing secret, send your site made-up payment messages",
+      "when": "if-made",
+      "when_note": "Only if your site receives messages (webhooks) from Stripe.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Use that signing secret to verify that events are sent from Stripe before you act on them. Without verification, an attacker could send fake webhook events to your endpoint.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, API keys",
+          "url": "https://docs.stripe.com/keys",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-installed",
+      "way": "app",
+      "text": "An installed Stripe app reads or changes what you accepted when installing it",
+      "when": "if-made",
+      "when_note": "Only if somebody installed an app.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "A Stripe App needs permission to read or write user data.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, Permissions reference",
+          "url": "https://docs.stripe.com/stripe-apps/reference/permissions",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Users that install your app must accept the permissions that you list before using it.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, Permissions reference",
+          "url": "https://docs.stripe.com/stripe-apps/reference/permissions",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "staff-member",
+      "way": "staff",
+      "text": "A team member does whatever their roles allow, up to nearly everything",
+      "when": "if-made",
+      "when_note": "Only if you invited team members.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If you assign a user multiple roles, they’re assigned all the permissions of each individual role.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, User roles",
+          "url": "https://docs.stripe.com/get-started/account/teams/roles",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "This role is for anyone who needs similar access as the account owner—they can see and manage almost everything.",
+          "from": "vendor",
+          "source_name": "Stripe Docs, User roles",
+          "url": "https://docs.stripe.com/get-started/account/teams/roles",
+          "read": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "name": "Use a separate account for Global Administrator work",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-directory",
+      "to": "removed"
+    },
+    {
+      "thing": "login-azure",
+      "to": "removed"
+    }
+  ],
+  "default": "The person who signs up for the organization becomes Global Administrator.",
+  "recommended": "Give Global Administrator to a separate account. Turn off Azure elevated access on your everyday login, then remove its admin roles.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A Global Administrator or Privileged Role Administrator",
+  "undo": "Only a Global Administrator or Privileged Role Administrator can give the role back, and your everyday login is neither.",
+  "existing": "Azure access that was turned on for a login is turned off separately. Also remove other admin roles the everyday login holds.",
+  "could_break": "Admin work then needs a sign-in with the separate account.",
+  "lockout": "If no account can sign in as Global Administrator, nobody can manage the organization.",
+  "way_back": "Before: check the new account signs in, and keep emergency accounts. After: that account gives the role back.",
+  "check": "Open Roles & admins and see who holds Global Administrator.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "To help separate internet risks from administrative privileges, create dedicated accounts for each user with administrative privileges.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Securing privileged access for hybrid and cloud deployments",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-planning.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          138,
+          138
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Ensure that administrators are doing their day-to-day business as unprivileged users",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Securing privileged access for hybrid and cloud deployments",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning",
+      "read": "2026-12-26",
+      "limits": [
+        "login-directory"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-planning.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          375,
+          375
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "In Microsoft Entra ID, if another administrator or nonadministrator needs to manage Microsoft Entra resources, you assign them a Microsoft Entra role that provides the permissions they need.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Microsoft Entra built-in roles",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "read": "2026-12-26",
+      "limits": [
+        "login-directory"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/permissions-reference.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          13,
+          13
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "This toggle is only available to users who are assigned the Global Administrator role in Microsoft Entra ID.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "limits": [
+        "login-azure"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          61,
+          61
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When you set the toggle to No, the User Access Administrator role in Azure RBAC is removed from your user account.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "limits": [
+        "login-azure"
+      ],
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          63,
+          63
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "The person who signs up for the Microsoft Entra organization becomes a Global Administrator.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Global Administrator",
+      "url": "https://github.com/MicrosoftDocs/entra-docs/blob/5b3ca46fb2802487785c9b34b25b6c37a13bcaba/docs/identity/role-based-access-control/includes/global-administrator.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/includes/global-administrator.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          11,
+          11
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "With Microsoft Entra ID, a Global Administrator can make permanent Microsoft Entra admin role assignments.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "The Microsoft Entra Privileged Identity Management (PIM) service also allows Privileged Role Administrators to make permanent admin role assignments.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "The Microsoft Entra Privileged Identity Management (PIM) service also allows Privileged Role Administrators to make permanent admin role assignments.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Assign Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Active Global Administrators and Privileged Role Administrators are the default approvers when none are selected, but because none are active, no one can approve activation and tenant administration is effectively locked.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          27,
+          27
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Maintain at least two emergency access accounts for redundancy.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Manage emergency access accounts in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-emergency-access.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          93,
+          93
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "Navigate to Entra ID > Roles & admins > All roles.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Best practices for Microsoft Entra roles",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/best-practices.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          25,
+          25
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "If you're using Privileged Identity Management, deactivating your role assignment does not change the Access management for Azure resources toggle to No.",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          66,
+          66
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "Be sure to create separate accounts for users to do Global Administrator tasks.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Securing privileged access for hybrid and cloud deployments",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-planning.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          140,
+          140
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back",
+    "check",
+    "could_break"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Use a security key for your PyPI second step",
+  "effect": "entry",
+  "limits": [],
+  "default": "Required for every account since 2024.",
+  "recommended": "Two-factor sign-in is already required. Use a security device where you can, and set up at least two methods.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "PyPI's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "Each user for their own account",
+  "existing": "The vendor doesn't say",
+  "could_break": "Some older Yubico USB keys don't work with PyPI.",
+  "lockout": "If you lose every second step and the recovery codes, you have to ask PyPI for help.",
+  "way_back": "Before: save the recovery codes. After: use a recovery code, or file an account recovery request.",
+  "check": "The vendor doesn't say",
+  "evidence": [
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "To enhance the security of the Python ecosystem, PyPI has implemented mandatory two-factor authentication (2FA) for all accounts since 2024.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Where you have the choice, a WebAuthn security device is preferred over a TOTP application.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "It is highly recommended to set up at least two methods to avoid losing access to your account.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "If you have lost access to all of your 2FA devices and do not have your recovery codes, you may still be able to recover your account by following the account recovery process.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "On the login page, select the option to use a recovery code",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "could_break"
+      ],
+      "quote": "Note that some older Yubico USB keys do not follow the FIDO specification, and will therefore not work with PyPI",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Log in to your PyPI account, go to your account settings, and choose \"Add 2FA with security device (e.g. USB key)\"",
+      "source_name": "PyPI Docs, Two-Factor Authentication",
+      "url": "https://docs.pypi.org/your-account/two-factor-authentication/",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

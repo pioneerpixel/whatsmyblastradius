@@ -1,0 +1,67 @@
+{
+  "name": "Delete cloud recordings automatically",
+  "effect": "time",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Save the recordings you must keep, then have Zoom delete cloud recordings after a set number of days.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "A paid Zoom account."
+  },
+  "audience": "organizations",
+  "who": "An account owner or administrator",
+  "existing": "The vendor doesn't say",
+  "could_break": "Recordings are deleted permanently after the chosen number of days.",
+  "lockout": null,
+  "way_back": "Before: save what you need. After: turn it off. The vendor doesn't say if deleted recordings come back.",
+  "check": "The account setting for automatic deletion of cloud recordings and its number of days.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "could_break"
+      ],
+      "quote": "Allow Zoom to automatically delete recordings permanently after a specified number of days.",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, Accounts API",
+      "url": "https://developers.zoom.us/docs/api/accounts.md",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Whether cloud recordings are automatically deleted after a specific number of days.",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, Accounts API",
+      "url": "https://developers.zoom.us/docs/api/accounts.md",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "plan",
+        "who",
+        "way_back"
+      ],
+      "where": "Update account settings (Prerequisites, Scopes); Get locked settings",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, Accounts API",
+      "url": "https://developers.zoom.us/docs/api/accounts.md"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "check"
+      ],
+      "where": "Get account settings: the recording settings, auto_delete_cmr and auto_delete_cmr_days",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, Accounts API",
+      "url": "https://developers.zoom.us/docs/api/accounts.md"
+    }
+  ],
+  "ours": [
+    "way_back"
+  ]
+}

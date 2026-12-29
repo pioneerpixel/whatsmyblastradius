@@ -1,0 +1,38 @@
+{
+  "from": "github",
+  "to": "digitalocean",
+  "type": "sso",
+  "needs": [
+    "github/login-account"
+  ],
+  "gives": [
+    "digitalocean/login-resources",
+    "digitalocean/login-billing",
+    "digitalocean/login-team"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your GitHub login may sign in to DigitalOcean: servers, billing and team.",
+  "after": "They still get in, because the sign-in rule accepts a GitHub login.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "To use GitHub SSO, the email addresses on your GitHub account and your DigitalOcean account must match.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Manage DigitalOcean Personal Account Settings",
+      "url": "https://docs.digitalocean.com/platform/accounts/settings/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "This prevents team members from accessing the team until they switch to Google or GitHub or enable 2FA on their DigitalOcean account.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Require Secure Sign In for Teams",
+      "url": "https://docs.digitalocean.com/platform/teams/how-to/require-secure-sign-in/",
+      "read": "2026-12-26"
+    }
+  ]
+}

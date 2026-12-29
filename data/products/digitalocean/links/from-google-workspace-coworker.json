@@ -1,0 +1,50 @@
+{
+  "from": "google-workspace",
+  "to": "digitalocean",
+  "type": "sso",
+  "needs": [
+    "google-workspace/staff-account"
+  ],
+  "gives": [
+    "digitalocean/staff-full"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "digitalocean/narrower-roles"
+      ],
+      "limits": [
+        {
+          "thing": "digitalocean/staff-full",
+          "to": {
+            "smaller": "What the coworker's new role allows stays within reach."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with a coworker's Google login may sign in to DigitalOcean as that coworker.",
+  "after": "They still get in, with the narrower role you gave that coworker.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "For additional security, owners can require secure sign-in via Google or GitHub or DigitalOcean two-factor authentication (2FA).",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, Secure Sign-In for DigitalOcean Teams",
+      "url": "https://docs.digitalocean.com/platform/teams/settings/secure-sign-in/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A custom role is a new role you can create on a team that includes only the permissions you choose.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, Teams Custom Roles",
+      "url": "https://docs.digitalocean.com/platform/teams/roles/custom/",
+      "read": "2026-12-26"
+    }
+  ]
+}

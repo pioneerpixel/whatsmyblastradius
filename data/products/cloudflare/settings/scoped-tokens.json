@@ -1,0 +1,203 @@
+{
+  "name": "Limit what each Cloudflare API token can do",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-token",
+      "to": {
+        "smaller": "Only the permissions and resources you chose, from allowed addresses, until the end date you set."
+      }
+    }
+  ],
+  "default": "Tokens don't expire, and any network address can use them.",
+  "recommended": "Give each token only the permissions and accounts or domains it needs, an end date and, if it runs from fixed addresses, an address filter.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Cloudflare's pages name no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each person for their own tokens. A Super Administrator or a member with API Token Provisioning for account tokens.",
+  "existing": "Edit each token you already have, or delete it and make a narrower one.",
+  "could_break": "A script or release that needs more than the token allows stops.",
+  "lockout": "A release stops if its token lacks a permission, comes from another address, or has expired.",
+  "way_back": "Before: note what uses each token. After: edit the token again, or make a new one.",
+  "check": "Open API tokens in your settings and look at each token's permissions, addresses and end date.",
+  "evidence": [
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, tokens do not expire and are long lived.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Restrict tokens",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, if no filtering is applied, all IP addresses can use the token.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Restrict tokens",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Once an Is in rule is applied, the token can only be used from the defined IP addresses.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Restrict tokens",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Setting these timestamps limits the lifetime of the token to the defined period.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Restrict tokens",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation",
+        "limit"
+      ],
+      "quote": "We recommend scoping these down as much as possible to limit the access of your token.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, GitHub Actions",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/external-cicd/github-actions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/external-cicd/github-actions.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You can also edit a token after creation.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Create API token",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/get-started/create-token.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/get-started/create-token.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          46,
+          46
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "In order to create account API tokens, members either require API Token Provisioning capabilities or Super Administrator status.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Account API tokens",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/get-started/account-owned-tokens.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/get-started/account-owned-tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who",
+        "existing",
+        "way_back",
+        "check"
+      ],
+      "where": "Create API token: steps 2 (user and account tokens), 8 (token expiration and client IP address filtering) and 10 (edit a token after creation)",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Create API token",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/get-started/create-token.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/get-started/create-token.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "could_break",
+        "way_back"
+      ],
+      "where": "Client IP address range filtering; Time to live (TTL) constraints",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Restrict tokens",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    }
+  ],
+  "ours": [
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

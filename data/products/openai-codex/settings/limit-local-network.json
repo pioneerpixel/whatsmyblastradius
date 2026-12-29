@@ -1,0 +1,89 @@
+{
+  "name": "Keep Codex commands off the network, or allow named domains",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-network",
+      "to": {
+        "smaller": "Only the domains you allow, with the network proxy on. A request to go further still needs approval."
+      }
+    }
+  ],
+  "default": "Network access is off. In the desktop app an AI reviewer decides approval requests by default.",
+  "recommended": "Leave network access off, or allow only named domains with the network proxy. Select Ask for approval to decide requests yourself.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The person using Codex",
+  "existing": "Check config.toml for network_access = true, and turn on the network proxy if it stays.",
+  "could_break": "Commands that need a domain you didn't allow fail.",
+  "lockout": "A deploy started from a Codex task fails if it needs a domain you didn't allow.",
+  "way_back": "Before: list the domains your tasks need. After: add the domain to the list in config.toml.",
+  "check": "Look for network_access and network_proxy in config.toml, and at the approval setting.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Network on + network_proxy on: network stays on, and outbound traffic is constrained by the configured network policy.",
+      "from": "vendor",
+      "source_name": "Codex docs, Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "To review requests yourself, select Ask for approval beneath the composer.",
+      "from": "vendor",
+      "source_name": "Codex docs, Sandbox",
+      "url": "https://learn.chatgpt.com/docs/sandboxing",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default",
+        "who"
+      ],
+      "where": "Network access",
+      "from": "vendor",
+      "source_name": "Codex docs, Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "ChatGPT desktop app",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Sandbox",
+      "url": "https://learn.chatgpt.com/docs/sandboxing",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing",
+        "lockout",
+        "way_back",
+        "could_break",
+        "check"
+      ],
+      "where": "Network isolation",
+      "from": "vendor",
+      "source_name": "Codex docs, Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

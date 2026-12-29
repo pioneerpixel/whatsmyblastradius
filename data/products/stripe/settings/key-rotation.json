@@ -1,0 +1,69 @@
+{
+  "name": "Replace (rotate) Stripe secret keys regularly",
+  "effect": "time",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Rotate secret keys on a schedule, and at once when a key may have leaked or a person with access leaves.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Stripe's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "A team member who can manage API keys",
+  "existing": "A rotated key can keep working for up to 7 days if you choose to delay its end.",
+  "could_break": "Code that still uses an expired key can no longer call Stripe.",
+  "lockout": "A deploy or payment that uses the old key fails once it expires.",
+  "way_back": "Before: note where each key is used and keep the grace period. After: put the new key in the code.",
+  "check": "Open the API keys page and view each key's request logs.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Rotate secret API keys periodically: Define and practice a process for rotating your Stripe API keys.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, Best practices for managing secret API keys",
+      "url": "https://docs.stripe.com/keys-best-practices",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Use the grace period: When you rotate a key in the Dashboard, both the old and new keys work for up to 7 days.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, API keys",
+      "url": "https://docs.stripe.com/keys",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "existing",
+        "way_back",
+        "could_break",
+        "check",
+        "lockout"
+      ],
+      "where": "Rotate an API key; Expire an API key; View API request logs for a key",
+      "from": "vendor",
+      "source_name": "Stripe Docs, API keys",
+      "url": "https://docs.stripe.com/keys"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who"
+      ],
+      "where": "User roles: Administrator and Developer roles, the permission to create, view, edit and delete API keys",
+      "from": "vendor",
+      "source_name": "Stripe Docs, User roles",
+      "url": "https://docs.stripe.com/get-started/account/teams/roles"
+    }
+  ],
+  "ours": [
+    "way_back",
+    "could_break"
+  ]
+}

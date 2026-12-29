@@ -1,0 +1,170 @@
+{
+  "id": "openai-api-and-chatgpt",
+  "compromised": "An owner of the organization that pays for the OpenAI API, who also uses ChatGPT.",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Read your ChatGPT projects and chats, and use the apps you connected",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Each project has a Chats section that lists project chats and a Sources section for uploaded files and connected context.",
+          "from": "vendor",
+          "source_name": "ChatGPT Learn, Projects and chats",
+          "url": "https://learn.chatgpt.com/docs/projects",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Connected apps use the permissions of the authorized account, which can be an individual, shared, or agent-owned account.",
+          "from": "vendor",
+          "source_name": "ChatGPT Learn, ChatGPT cloud security",
+          "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-org",
+      "way": "login",
+      "text": "Manage the OpenAI API organization: users, projects, admin keys, usage and billing",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Manage organization users, projects, invites, admin API keys, and rate limits",
+          "from": "vendor",
+          "source_name": "OpenAI API docs, Manage permissions in the OpenAI platform",
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Organization and project membership, API keys, model access, usage, and billing for API-authenticated work",
+          "from": "vendor",
+          "source_name": "ChatGPT Learn, Roles and workspace permissions",
+          "url": "https://learn.chatgpt.com/docs/enterprise/roles-and-workspace-permissions.md",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-api",
+      "way": "key",
+      "text": "A stolen OpenAI API key acts with its owner's access, on your bill",
+      "when": "if-made",
+      "when_note": "Only if somebody made an API key (a long password for programs).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "A user-owned key acts with its owner’s access.",
+          "from": "vendor",
+          "source_name": "OpenAI API docs, API keys and service accounts",
+          "url": "https://developers.openai.com/api/docs/guides/api-keys",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "OpenAI bills API key usage through your OpenAI Platform account at standard API rates.",
+          "from": "vendor",
+          "source_name": "ChatGPT Learn, Authentication",
+          "url": "https://learn.chatgpt.com/docs/auth",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-admin",
+      "way": "key",
+      "text": "A stolen OpenAI admin key manages users, projects, API keys and spend limits",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody made an Admin API key (a long password for managing the organization).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Admin APIs let you automate organization management workflows such as user invitations, audit log review, project administration, API key management, spend limits and alerts, data retention, and rate limit operations.",
+          "from": "vendor",
+          "source_name": "OpenAI API docs, Admin APIs",
+          "url": "https://developers.openai.com/api/docs/guides/admin-apis",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-outside",
+      "way": "app",
+      "text": "An outside system uses the OpenAI API access you gave it, without a stored key",
+      "when": "if-made",
+      "when_note": "Only if somebody set up workload identity federation (trust in another system's sign-in).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "An access rule describes which token attributes OpenAI accepts and which OpenAI identity the workload may act as.",
+          "from": "vendor",
+          "source_name": "OpenAI API docs, Workload identity federation",
+          "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "For the OpenAI API, the principal is a Platform service account.",
+          "from": "vendor",
+          "source_name": "OpenAI API docs, Workload identity federation",
+          "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-keys",
+      "way": "staff",
+      "text": "A coworker's login makes OpenAI API keys and uses what their roles allow",
+      "when": "if-made",
+      "when_note": "Only if the coworker was invited to your organization. Using a key also needs a project role that allows it.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Permission for a user to manage their own API keys",
+          "from": "vendor",
+          "source_name": "OpenAI API docs, Manage permissions in the OpenAI platform",
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Organization roles can grant access across all projects.",
+          "from": "vendor",
+          "source_name": "OpenAI API docs, Manage permissions in the OpenAI platform",
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

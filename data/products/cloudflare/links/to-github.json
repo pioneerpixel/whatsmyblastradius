@@ -1,0 +1,109 @@
+{
+  "from": "cloudflare",
+  "to": "github",
+  "type": "oauth-app",
+  "needs": [
+    "cloudflare/login-everything",
+    "cloudflare/staff-admin",
+    "cloudflare/key-global",
+    "cloudflare/key-token"
+  ],
+  "gives": [
+    "github/app-read-code"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "github/selected-repositories"
+      ],
+      "limits": [
+        {
+          "thing": "github/app-read-code",
+          "to": {
+            "smaller": "The repositories you selected for Cloudflare's app."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your account, Global API key or a token allowed to edit builds may change how repositories are built, and so reach their code.",
+  "after": "Only the repositories Cloudflare's GitHub app was given stay within its reach.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Gives Cloudflare access to repositories on a GitHub account or organization.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, GitHub integration (Workers Builds)",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          61,
+          61
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "When connecting your Git repository to your Worker, you can customize the configurations needed to build and deploy your Worker.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Builds configuration",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/builds/configuration.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/builds/configuration.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you are setting up Cloudflare with GitHub for your organization, Cloudflare recommends that you limit the scope of the application to only the repositories you intend to build with Workers.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, GitHub integration (Workers Builds)",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          93,
+          93
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The Workers Builds API requires requests to act on behalf of a Cloudflare user.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Builds API reference",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/builds/api-reference.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/builds/api-reference.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    }
+  ]
+}

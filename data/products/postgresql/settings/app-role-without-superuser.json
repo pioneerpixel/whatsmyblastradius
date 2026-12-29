@@ -1,0 +1,94 @@
+{
+  "name": "Give each program its own database user without superuser",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-app-password",
+      "to": {
+        "smaller": "Stays: whatever that program's own database user was granted, such as the data it works with."
+      }
+    }
+  ],
+  "default": "A new role is not a superuser unless you ask for it. The role that the server starts with is one.",
+  "recommended": "Make a role for each program without SUPERUSER, grant only what it needs, and move the program to it. Then set a new password for any superuser it used before.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "A superuser, or a role with CREATEROLE",
+  "existing": "The vendor doesn't say",
+  "could_break": "The vendor doesn't say",
+  "lockout": "A program that needs a right its new role lacks gets a permission error.",
+  "way_back": "Before: note the old connection settings. After: a superuser grants the missing right, or points the program back.",
+  "check": "In the view pg_roles, the column rolsuper shows which roles are superusers.",
+  "ours": [
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "This is a dangerous privilege and should not be used carelessly; it is best to do most of your work as a role that is not a superuser.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, Role Attributes",
+      "url": "https://www.postgresql.org/docs/current/role-attributes.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "If not specified, NOSUPERUSER is the default.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, CREATE ROLE",
+      "url": "https://www.postgresql.org/docs/current/sql-createrole.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "This role is always a “superuser”, and it will have the same name as the operating system user that initialized the database cluster with initdb unless a different name is specified.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, Database Roles",
+      "url": "https://www.postgresql.org/docs/current/database-roles.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "lockout",
+        "way_back"
+      ],
+      "quote": "For most kinds of objects, the initial state is that only the owner (or a superuser) can do anything with the object. To allow other roles to use it, privileges must be granted.",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, Privileges",
+      "url": "https://www.postgresql.org/docs/current/ddl-priv.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach",
+        "check"
+      ],
+      "quote": "Role has superuser privileges",
+      "from": "vendor",
+      "source_name": "PostgreSQL Documentation, pg_roles",
+      "url": "https://www.postgresql.org/docs/current/view-pg-roles.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "A role must be explicitly given permission to create more roles (except for superusers, since those bypass all permission checks).",
+      "source_name": "PostgreSQL Documentation, Role Attributes",
+      "url": "https://www.postgresql.org/docs/current/role-attributes.html",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

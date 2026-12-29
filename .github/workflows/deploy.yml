@@ -1,0 +1,55 @@
+name: Deploy
+
+# The repository is public, so anyone can read these logs. The token is passed
+# only to the step that needs it, never to installs, tests or builds.
+on:
+  push:
+    branches: [main]
+    # Files that neither the site nor a test reads.
+    paths-ignore: [GAPS.md, SECURITY.md]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ">=22.23.4 <23"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: bash .github/wrangler/install.sh
+
+      # The analytics token is public: it is in the page. Without it, no analytics is added.
+      - name: Build the site
+        env:
+          PUBLIC_SITE_URL: https://whatsmyblastradius.pages.dev
+          PUBLIC_ANALYTICS_TOKEN: ${{ vars.PUBLIC_ANALYTICS_TOKEN }}
+        run: npm run build
+
+      # The project already exists. Always the production branch, so there are no preview deployments.
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: npm
+          command: pages deploy dist --project-name=whatsmyblastradius --branch=main
+
+      - name: Compare the live site with the build
+        run: node scripts/compare-live.mjs

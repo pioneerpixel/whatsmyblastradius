@@ -1,0 +1,76 @@
+{
+  "from": "google-workspace",
+  "to": "npm",
+  "type": "email-reset",
+  "needs": [
+    "google-workspace/login-account"
+  ],
+  "gives": [
+    "npm/login-publish",
+    "npm/login-account"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "npm/require-2fa"
+      ],
+      "limits": [
+        {
+          "thing": "npm/login-publish",
+          "to": {
+            "smaller": "With two-factor authentication on, only someone with your second step, or help from npm support, gets in."
+          }
+        },
+        {
+          "thing": "npm/login-account",
+          "to": {
+            "smaller": "With two-factor authentication on, only someone with your second step, or help from npm support, gets in."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by using this mailbox for your npm account, an attacker who reads it may reset your npm password.",
+  "after": "With two-factor authentication on, the reset isn't enough, going by npm's page. npm support can also reset the second step after a request, so keep your mailbox protected.",
+  "evidence": [
+    {
+      "supports": [
+        "link",
+        "limit"
+      ],
+      "quote": "With access to an account's registered email address an attacker could take over an account not protected by 2FA via a password reset.",
+      "from": "vendor",
+      "source_name": "npm Docs, Threats and mitigations",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/threats-and-mitigations/index.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/threats-and-mitigations/index.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you have access to your registered email, enter the one-time password sent to your email in the One-Time Password field, then click Verify Email Address.",
+      "from": "vendor",
+      "source_name": "npm Docs, Recovering your 2FA-enabled account",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          95,
+          95
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Require approval for apps added to Slack",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-installed",
+      "to": {
+        "smaller": "Apps already installed or pre-approved still see and do what their permissions allow."
+      }
+    }
+  ],
+  "default": "Members can install apps without a Workspace Owner's approval.",
+  "recommended": "Turn on app approval so members can only add pre-approved apps. Then look at the installed apps and uninstall the ones you don't want.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Slack's page says it is available on all plans"
+  },
+  "audience": "organizations",
+  "who": "A Workspace Owner",
+  "existing": "Apps installed earlier keep working, even ones you restrict. Uninstall those you don't want.",
+  "could_break": "Members can install only pre-approved apps. They can ask for others if you allow requests. Uninstalling an app stops what it did.",
+  "lockout": "An app you uninstall stops working for the people who used it.",
+  "way_back": "Click Approve on the app's page, then install it again. Before you uninstall one, find out who uses it.",
+  "check": "Open Admin, then Apps and workflows, then App Management Settings, and look at Require approved apps.",
+  "evidence": [
+    {
+      "supports": [
+        "default",
+        "limit",
+        "who"
+      ],
+      "quote": "Apps connect third-party services to Slack, and by default, members can install them without approval from a Workspace Owner. If they'd like, Workspace Owners can enable app approval to pre-approve or restrict certain apps for their workspace.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage app approval for your workspace",
+      "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "existing",
+        "could_break",
+        "lockout",
+        "way_back"
+      ],
+      "where": "Pre-approve or restrict apps",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage app approval for your workspace",
+      "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan",
+        "who"
+      ],
+      "where": "Who can use this feature?",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage app approval for your workspace",
+      "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Manage app approval",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Manage app approval for your workspace",
+      "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "could_break",
+    "way_back",
+    "existing",
+    "check"
+  ]
+}

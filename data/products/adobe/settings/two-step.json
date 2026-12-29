@@ -1,0 +1,59 @@
+{
+  "name": "Require two-step verification",
+  "effect": "entry",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Enforce two-step verification for the organization. For company sign-in (Federated ID), require it at your identity provider.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "paid",
+    "note": "The vendor doesn't say."
+  },
+  "audience": "organizations",
+  "who": "A System Administrator",
+  "existing": "People who already set it up keep their setup and can't switch it off. It can take up to 24 hours to reach everyone.",
+  "could_break": "The vendor doesn't say",
+  "lockout": "People need a verification code besides the password at sign-in. Somebody who can't get the code may be kept out.",
+  "way_back": "Before: give the recovery phone number when asked, and have a second System Administrator. After: an administrator can change the Authentication Settings.",
+  "check": "Settings, Privacy and Security, Authentication Settings shows two-step verification enforced.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Adobe recommends enforcing two-step verification in your organization.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage authentication settings in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/set-up-identity/manage-authentication-settings.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "As a System Admin, you can enforce this requirement organization-wide, preventing users from turning it off.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage authentication settings in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/set-up-identity/manage-authentication-settings.html",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "existing",
+        "lockout",
+        "way_back",
+        "check"
+      ],
+      "where": "Manage authentication settings: 2-step verification",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage authentication settings in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/set-up-identity/manage-authentication-settings.html"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "way_back"
+  ]
+}

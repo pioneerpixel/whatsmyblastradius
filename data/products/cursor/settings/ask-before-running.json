@@ -1,0 +1,69 @@
+{
+  "name": "Make the AI agent ask before it runs commands",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-commands",
+      "to": {
+        "smaller": "Commands you approve or allowlist still run, and so may commands in the sandbox. The vendor calls this no hard security boundary."
+      }
+    }
+  ],
+  "default": "The vendor's pages disagree. One says that terminal commands need your approval, another that Auto-review, which asks less often, is the default.",
+  "recommended": "Turn off Run Everything. Pick Allowlist with a very short list and without sandboxing. The vendor calls Auto-review the best start for most people: it asks less often.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each user, or a team admin for everyone",
+  "existing": "Commands already on your allowlist keep running without asking. Remove the ones you don't need.",
+  "could_break": "The agent stops to ask you more often.",
+  "lockout": null,
+  "way_back": "Change the mode back in the same settings.",
+  "check": "Open Settings > Agents > Approvals & Execution and read the mode and the allowlist.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "default"
+      ],
+      "quote": "By default, terminal commands need your approval.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Agent security",
+      "url": "https://docs.grok.com/build/agents-window/agent/security",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "They range from a simple allowlist to the Auto-review classifier, and they're best-effort guardrails rather than a hard security boundary.",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Agent security",
+      "url": "https://docs.grok.com/build/agents-window/agent/security",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Pick a mode; Team controls",
+      "from": "vendor",
+      "source_name": "Grok Build docs, Run modes",
+      "url": "https://docs.grok.com/build/agents-window/agent/security/run-modes"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

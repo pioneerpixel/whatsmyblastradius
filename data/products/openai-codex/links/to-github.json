@@ -1,0 +1,51 @@
+{
+  "from": "openai-codex",
+  "to": "github",
+  "type": "oauth-app",
+  "needs": [
+    "openai-codex/login-cloud"
+  ],
+  "gives": [
+    "github/app-propose-code"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "github/selected-repositories"
+      ],
+      "limits": [
+        {
+          "thing": "github/app-propose-code",
+          "to": {
+            "smaller": "The repositories you selected for the GitHub app, and any the app creates later."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your Codex cloud access may read and change code in the repositories the GitHub app was given.",
+  "after": "The repositories selected for the GitHub app stay within reach.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Review changes and test results before committing or opening a pull request.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Cloud environments",
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environments",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link",
+        "limit"
+      ],
+      "quote": "If the repository doesn’t appear, check which repositories the GitHub app can access under Configure access.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Set up Daybreak Defense Factory",
+      "url": "https://learn.chatgpt.com/docs/security/setup",
+      "read": "2026-12-26"
+    }
+  ]
+}

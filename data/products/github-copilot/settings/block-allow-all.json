@@ -1,0 +1,97 @@
+{
+  "name": "Block Copilot CLI's allow-everything options",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-commands",
+      "to": {
+        "smaller": "Actions you approve or a rule allows still run. Assisted approval can still approve some."
+      }
+    }
+  ],
+  "default": "Allow-all options such as --allow-all and /yolo can be used.",
+  "recommended": "Set permissions.disableBypassPermissionsMode to \"disable\" in ~/.copilot/settings.json, or by managed policy on company devices.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "You, or whoever manages your company's devices or Copilot policy",
+  "existing": "The vendor doesn't say",
+  "could_break": "Commands that used to run unasked now need approval.",
+  "lockout": "A script that uses --allow-all or --yolo loses those rights and can stop.",
+  "way_back": "Before: check scripts for those options. After: whoever set the key removes it.",
+  "check": "Type /allow-all and see that it is refused.",
+  "ours": [
+    "could_break",
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When the value of permissions.disableBypassPermissionsMode is disable, the command line options that grant all permissions have no effect.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, GitHub Copilot CLI command reference",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "who",
+        "way_back"
+      ],
+      "quote": "Three sources can set permissions.disableBypassPermissionsMode.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, GitHub Copilot CLI command reference",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Within an interactive session, you can use the /permissions allow-all or /yolo slash commands to allow all tools without needing to restart the session.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Allowing tools in Copilot CLI",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "limit",
+        "could_break"
+      ],
+      "quote": "When permissions.disableBypassPermissionsMode is set to \"disable\", all of the command line options that allow all permissions (--allow-all-tools, --allow-all-paths, --allow-all-urls, --allow-all, --yolo) are suppressed at startup and cannot be used to grant elevated permissions.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, GitHub Copilot CLI command reference",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Slash commands that would turn on the allow-all mode are still available but are refused with an explanatory message.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, GitHub Copilot CLI command reference",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who",
+        "check"
+      ],
+      "quote": "A restriction from your own settings reports \"Bypass permissions mode has been disabled in your settings.\" A restriction from managed or MDM policy reports \"Bypass permissions mode has been disabled by policy. Contact your administrator for more information.\"",
+      "from": "vendor",
+      "source_name": "GitHub Docs, GitHub Copilot CLI command reference",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "read": "2026-12-28"
+    }
+  ]
+}

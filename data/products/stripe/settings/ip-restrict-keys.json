@@ -1,0 +1,71 @@
+{
+  "name": "Allow Stripe keys only from your own IP addresses",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-secret",
+      "to": {
+        "smaller": "Stays: use of the key from an allowed address, such as from your own server."
+      }
+    },
+    {
+      "thing": "key-restricted",
+      "to": {
+        "smaller": "Stays: use of the key from an allowed address, such as from your own server."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "If your servers have fixed addresses, add an access policy to each live key that allows only those addresses.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Stripe's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "existing": "A policy covers the keys you pick and replaces any IP allowlist on them. New keys get one only if you set a default policy.",
+  "could_break": "Requests from a new or changed address are blocked.",
+  "lockout": "A server whose address changes can't use the key, so payments or a deploy can stop.",
+  "way_back": "Before: list every address that uses the key. After: change the key's access policy in the Dashboard.",
+  "check": "The vendor doesn't say",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Configure access policies on all live-mode keys.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, API keys",
+      "url": "https://docs.stripe.com/keys",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "If someone attempts a request using a key they can’t access, Stripe blocks the request and notifies you.",
+      "from": "vendor",
+      "source_name": "Stripe Docs, API keys",
+      "url": "https://docs.stripe.com/keys",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "existing",
+        "way_back",
+        "could_break"
+      ],
+      "where": "Access policies: Create an access policy; Apply or remove an access policy",
+      "from": "vendor",
+      "source_name": "Stripe Docs, API keys",
+      "url": "https://docs.stripe.com/keys"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "way_back"
+  ]
+}

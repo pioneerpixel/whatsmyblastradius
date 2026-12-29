@@ -1,0 +1,154 @@
+{
+  "from": [
+    "google-workspace",
+    "entra"
+  ],
+  "to": "cloudflare",
+  "type": "sso",
+  "needs": [
+    "google-workspace/staff-account",
+    "entra/staff-account"
+  ],
+  "gives": [
+    "cloudflare/staff-admin",
+    "cloudflare/staff-transfer"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "cloudflare/scoped-roles"
+      ],
+      "limits": [
+        {
+          "thing": "cloudflare/staff-admin",
+          "to": {
+            "smaller": "What their narrower role covers. Some roles still cover parts of the whole account."
+          }
+        }
+      ]
+    },
+    {
+      "settings": [
+        "cloudflare/scoped-roles"
+      ],
+      "limits": [
+        {
+          "thing": "cloudflare/staff-transfer",
+          "to": {
+            "smaller": "A coworker who keeps an admin role for a domain can still move it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them with single sign-on, an attacker with a coworker's Google or Entra login may sign in to Cloudflare as that coworker.",
+  "after": "With single sign-on, that login is enough to get in.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "By creating a Cloudflare SSO connector, you can enforce SSO to the Cloudflare dashboard with the identity provider (IdP) of your choice.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Set up dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-26",
+      "for": "google-workspace",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "By creating a Cloudflare SSO connector, you can enforce SSO to the Cloudflare dashboard with the identity provider (IdP) of your choice.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Set up dashboard SSO",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+      "read": "2026-12-26",
+      "for": "entra",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/dashboard-sso.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Domain-scoped roles apply for a given domain within an account.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Roles",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/roles.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/roles.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          156,
+          156
+        ]
+      },
+      "limits": [
+        "cloudflare/staff-admin"
+      ]
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Grants full access to zones in an account, as well as account-wide Firewall, Access, and Worker resources.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Roles",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/roles.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/roles.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          39,
+          39
+        ]
+      },
+      "limits": [
+        "cloudflare/staff-admin"
+      ]
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "This means these users can also unlock domains or obtain authorization codes to transfer domains to other registrars.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Transfer your domain from Cloudflare",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/registrar/account-options/transfer-out-from-cloudflare.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/registrar/account-options/transfer-out-from-cloudflare.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          24,
+          24
+        ]
+      },
+      "limits": [
+        "cloudflare/staff-transfer"
+      ]
+    }
+  ]
+}

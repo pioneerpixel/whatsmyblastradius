@@ -1,0 +1,181 @@
+{
+  "name": "Use a separate account for super administrator work",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-admin",
+      "to": "removed"
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give each super administrator two accounts. Use the super admin one only for admin tasks, and remove admin roles from the everyday one. Our addition: don't use the everyday mailbox to recover it.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Google's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A super administrator",
+  "undo": "Only a super administrator can assign administrator roles, and the everyday account is no longer one.",
+  "existing": "Remove the admin roles that the everyday account holds now.",
+  "could_break": "Admin tasks then need a sign-in with the separate account.",
+  "lockout": "The new admin account needs 2-Step Verification at once. If nobody can sign in to it, nobody can do super admin tasks.",
+  "way_back": "Before: add recovery options to the new super admin account and sign in with it. After: it can assign the role again, or use Google's admin recovery.",
+  "check": "Look at the admin roles of your everyday account and confirm that it has none.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Super administrators should use a separate, non-admin account for day-to-day activities.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+      "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Assigning a role grants the user access to your Google Admin console.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, About administrator roles",
+      "url": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles",
+      "read": "2026-12-26",
+      "limits": [
+        "login-admin"
+      ]
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Users should only sign in to a super admin account to perform super admin tasks, such as setting up 2-Step Verification (2SV), managing billing and user licenses, or helping another admin recover their account.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+      "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
+      "read": "2026-12-26",
+      "limits": [
+        "login-admin"
+      ]
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A User Management admin can't assign administrator privileges, reset an administrator's password, or make other changes to an administrator account. Only a super administrator can perform those tasks.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Prebuilt administrator roles",
+      "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
+      "read": "2026-12-26",
+      "limits": [
+        "login-admin"
+      ]
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "2SV enforcement is applied immediately when a user is made an admin.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, About 2SV enforcement for admins",
+      "url": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "Important: Have the new administrator add recovery options to their account.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Make a user an admin",
+      "url": "https://knowledge.workspace.google.com/admin/users/make-a-user-an-admin",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If super admin account self-recovery is turned on, super admins who added recovery options to their accounts can reset their password using email or phone recovery options.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+      "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "If you're a super administrator for a domain-verified Google Workspace account, you can make someone else in your organization an administrator to help you perform management tasks.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Make a user an admin",
+      "url": "https://knowledge.workspace.google.com/admin/users/make-a-user-an-admin",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "A User Management admin can't assign administrator privileges, reset an administrator's password, or make other changes to an administrator account. Only a super administrator can perform those tasks.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Prebuilt administrator roles",
+      "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "Super administrators should use a separate, non-admin account for day-to-day activities.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+      "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "Users should only sign in to a super admin account to perform super admin tasks, such as setting up 2-Step Verification (2SV), managing billing and user licenses, or helping another admin recover their account.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+      "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Admins should add recovery options to their admin account.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Security best practices for administrator accounts",
+      "url": "https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Make a user a super admin",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Make a user an admin",
+      "url": "https://knowledge.workspace.google.com/admin/users/make-a-user-an-admin",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "View which users have admin roles.",
+      "from": "vendor",
+      "source_name": "Google Workspace Help, Prebuilt administrator roles",
+      "url": "https://knowledge.workspace.google.com/admin/users/prebuilt-administrator-roles",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back"
+  ]
+}

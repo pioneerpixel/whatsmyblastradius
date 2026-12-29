@@ -1,0 +1,168 @@
+{
+  "id": "zoom",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "View, manage and share your own meeting recordings",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Click the host link in your email to view and manage your recording, or share it with others using the “Share recording with viewers” link.",
+          "from": "vendor",
+          "source_name": "So You’ve Made a Zoom Recording…Now What?, Zoom",
+          "url": "https://www.zoom.com/en/blog/so-youve-made-a-zoom-recordingnow-what/?cms_guid=false",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "You can also find links to all your recordings on the Zoom desktop client by clicking the Meetings tab, then the Recorded tab at the top of the left panel.",
+          "from": "vendor",
+          "source_name": "So You’ve Made a Zoom Recording…Now What?, Zoom",
+          "url": "https://www.zoom.com/en/blog/so-youve-made-a-zoom-recordingnow-what/?cms_guid=false",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "login-admin",
+      "way": "login",
+      "text": "Change settings for all users, and reach other people's cloud recordings",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Only the admins who have recording management privilege can access them.",
+          "from": "vendor",
+          "source_name": "Zoom Developer Docs, Accounts API",
+          "url": "https://developers.zoom.us/docs/api/accounts.md",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "allows account admins and account owners to toggle settings on or off for all users in your account.",
+          "from": "vendor",
+          "source_name": "Zoom Developer Docs, Accounts API",
+          "url": "https://developers.zoom.us/docs/api/accounts.md",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "key-app",
+      "way": "key",
+      "text": "With your own server app's secret: get the owner's access token, within what it was given",
+      "when_note": "Only if somebody built such an app.",
+      "when": "if-made",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "securely integrate with Zoom APIs and get your account owner access token without user interaction.",
+          "from": "vendor",
+          "source_name": "Zoom Developer Docs, Internal apps (Server-to-server)",
+          "url": "https://developers.zoom.us/docs/internal-apps/",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-installed",
+      "way": "app",
+      "text": "An app a person added can manage that person's content, as far as they allowed",
+      "when_note": "Only if somebody added an app.",
+      "when": "if-made",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Individual users can add and manage these apps, which require authentication for each user.",
+          "from": "vendor",
+          "source_name": "Zoom Developer Docs, App management",
+          "url": "https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt/",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "These apps can access Zoom APIs to manage a user's content.",
+          "from": "vendor",
+          "source_name": "Zoom Developer Docs, App management",
+          "url": "https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt/",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "staff-account",
+      "way": "staff",
+      "text": "View, manage and share that coworker's meeting recordings",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Click the host link in your email to view and manage your recording, or share it with others using the “Share recording with viewers” link.",
+          "from": "vendor",
+          "source_name": "So You’ve Made a Zoom Recording…Now What?, Zoom",
+          "url": "https://www.zoom.com/en/blog/so-youve-made-a-zoom-recordingnow-what/?cms_guid=false",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "You can also find links to all your recordings on the Zoom desktop client by clicking the Meetings tab, then the Recorded tab at the top of the left panel.",
+          "from": "vendor",
+          "source_name": "So You’ve Made a Zoom Recording…Now What?, Zoom",
+          "url": "https://www.zoom.com/en/blog/so-youve-made-a-zoom-recordingnow-what/?cms_guid=false",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "staff-share",
+      "way": "staff",
+      "text": "Open a coworker's cloud recordings to others by sending a link",
+      "when_note": "Only for cloud recordings, which the vendor says paid accounts have.",
+      "when": "if-made",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "If you want to share with only a select audience, you can send a link to the cloud recording.",
+          "from": "vendor",
+          "source_name": "So You’ve Made a Zoom Recording…Now What?, Zoom",
+          "url": "https://www.zoom.com/en/blog/so-youve-made-a-zoom-recordingnow-what/?cms_guid=false",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "All you need to do is copy and paste the link from the original email you received, or click the Share button on your recording management page for a sharable link.",
+          "from": "vendor",
+          "source_name": "So You’ve Made a Zoom Recording…Now What?, Zoom",
+          "url": "https://www.zoom.com/en/blog/so-youve-made-a-zoom-recordingnow-what/?cms_guid=false",
+          "read": "2026-12-28"
+        }
+      ]
+    }
+  ],
+  "settings_note": "Zoom's help center pages need JavaScript, so this list uses its other pages and may leave settings out."
+}

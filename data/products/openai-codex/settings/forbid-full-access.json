@@ -1,0 +1,114 @@
+{
+  "name": "Block Codex full access with managed requirements",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-full-access",
+      "to": {
+        "smaller": "Clients that don't get the requirement can still use it. Work inside the project stays."
+      }
+    }
+  ],
+  "default": "Leaving a requirement unset imposes no limit under that policy.",
+  "recommended": "In managed requirements, allow only the read-only and workspace choices, so that Full access is left out.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "OpenAI's page describes this for enterprise admins"
+  },
+  "audience": "organizations",
+  "who": "Workspace owners, workspace admins, and members with Codex admin permissions",
+  "existing": "A local setting that conflicts falls back to an allowed value, and the person is told.",
+  "could_break": "Tasks that relied on full access stop or need approval.",
+  "lockout": "Automated Codex jobs that rely on full access can stop working.",
+  "way_back": "Before: list the jobs that use full access. After: an admin can allow that choice again.",
+  "check": "Open Agent security in the Admin Console and look at the allowed sandbox modes or permission profiles.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "This example blocks --ask-for-approval never and --sandbox danger-full-access (including --yolo):",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "When resolving configuration (for example from config.toml, profile files, or CLI config overrides), if a value conflicts with an enforced rule, the local client falls back to a compatible value and notifies the user.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "Set approval, sandbox, and web search guardrails",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "where": "Managed configuration",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Configure a policy in Agent security",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing",
+        "could_break"
+      ],
+      "where": "Admin-enforced requirements (requirements.toml)",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Configure a policy in Agent security",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Set approval, sandbox, and web search guardrails",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Managed configuration",
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

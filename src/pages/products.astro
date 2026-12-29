@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { data, newestRead, products } from "../lib/build.ts";
+
+const groups = [...new Set(data.categories.map((c) => c.group))]
+  .map((group) => ({ group, products: products.filter((p) => data.categories.find((c) => c.id === p.category)!.group === group) }))
+  .filter((g) => g.products.length);
+const title = `Products: ${products.length} so far`;
+const description = `The ${products.length} products whose reach this site shows: what an attacker could get through each, and what shrinks it.`;
+const url = new URL("/products", Astro.site).href;
+const jsonLd = [{ "@context": "https://schema.org", "@type": "WebPage", name: "Products", url, dateModified: newestRead }];
+---
+<Base {title} {description} path="/products" kind="products" {jsonLd}>
+  <h1>Products</h1>
+  <p>{products.length} products so far. More are added in batches.</p>
+  {groups.map(({ group, products }) => (
+    <section>
+      <h2>{group}</h2>
+      <ul class="links">
+        {products.map((p) => <li><a href={`/products/${p.id}`}>{p.name}</a></li>)}
+      </ul>
+    </section>
+  ))}
+</Base>
+<script>
+  import "../scripts/site.ts";
+</script>

@@ -1,0 +1,84 @@
+{
+  "from": "google-workspace",
+  "to": "github",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account"
+  ],
+  "gives": [
+    "github/login-account",
+    "github/login-code",
+    "github/login-people"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "github/require-2fa"
+      ],
+      "limits": [
+        {
+          "thing": "github/login-account",
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
+        },
+        {
+          "thing": "github/login-code",
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
+        },
+        {
+          "thing": "github/login-people",
+          "to": {
+            "smaller": "Whoever also has your second step, for example a GitHub passkey saved in that Google account, still gets in."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your Google login may sign in to GitHub as you: repositories, members and settings.",
+  "after": "With two-factor authentication on, GitHub asks for its own second step too. The Google login alone then isn't enough, going by GitHub's page.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "You'll authenticate with Google or Apple, which are the supported social login providers when you create your account on GitHub.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About authentication to GitHub",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If you have an existing account created with a password, you can add your social login email to the account.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About authentication to GitHub",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you enable two-factor authentication (2FA), after you sign in with social login or your username and password, you'll be prompted to enter a code from a time-based one-time password (TOTP) application on your mobile device or sent as a text message (SMS).",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About authentication to GitHub",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Cloud-backed passkey services allow passkeys to be synced across devices (such as Apple devices, Android devices, or password managers) so they can be used from more places and are less easily lost.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, About passkeys",
+      "url": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
+      "read": "2026-12-26"
+    }
+  ]
+}

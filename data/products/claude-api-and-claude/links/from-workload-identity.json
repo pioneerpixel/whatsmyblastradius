@@ -1,0 +1,107 @@
+{
+  "from": [
+    "github",
+    "aws",
+    "azure",
+    "google-cloud"
+  ],
+  "to": "claude-api-and-claude",
+  "type": "workload-identity",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code",
+    "aws/login-everything",
+    "aws/staff-admin",
+    "aws/login-assigned",
+    "aws/key-root",
+    "aws/key-long-lived",
+    "aws/app-role",
+    "azure/login-resources",
+    "azure/app-contributor",
+    "azure/staff-owners",
+    "azure/app-outside",
+    "google-cloud/login-projects",
+    "google-cloud/app-default-editor",
+    "google-cloud/app-outside"
+  ],
+  "gives": [
+    "claude-api-and-claude/app-outside"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "claude-api-and-claude/name-the-outside-system"
+      ],
+      "limits": [
+        {
+          "thing": "claude-api-and-claude/app-outside",
+          "to": {
+            "smaller": "Only workloads that match the rule can use it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who controls the GitHub, AWS, Azure or Google Cloud workload you trusted may use your Claude API access.",
+  "after": "The named workload keeps its access, so whoever can change it still reaches the Claude API.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The tokens come from an identity provider (IdP) you already operate: AWS IAM, Google Cloud, or any standards-compliant OIDC issuer such as GitHub Actions, Kubernetes, SPIFFE, Microsoft Entra ID, or Okta.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workload Identity Federation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+      "read": "2026-12-26",
+      "for": "github"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The tokens come from an identity provider (IdP) you already operate: AWS IAM, Google Cloud, or any standards-compliant OIDC issuer such as GitHub Actions, Kubernetes, SPIFFE, Microsoft Entra ID, or Okta.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workload Identity Federation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+      "read": "2026-12-26",
+      "for": "aws"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The tokens come from an identity provider (IdP) you already operate: AWS IAM, Google Cloud, or any standards-compliant OIDC issuer such as GitHub Actions, Kubernetes, SPIFFE, Microsoft Entra ID, or Okta.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workload Identity Federation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+      "read": "2026-12-26",
+      "for": "azure"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "The tokens come from an identity provider (IdP) you already operate: AWS IAM, Google Cloud, or any standards-compliant OIDC issuer such as GitHub Actions, Kubernetes, SPIFFE, Microsoft Entra ID, or Okta.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workload Identity Federation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+      "read": "2026-12-26",
+      "for": "google-cloud"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "All configured matchers must pass for Anthropic to accept the JWT.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workload Identity Federation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+      "read": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "id": "cloudflare",
+  "compromised": "A Super Administrator of a Cloudflare account.",
+  "things": [
+    {
+      "id": "login-everything",
+      "way": "login",
+      "text": "Change every domain, site and setting in your Cloudflare account",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Can edit any Cloudflare setting, make purchases, update billing, manage members, create account-owned API tokens, and manage all account-owned API tokens.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Roles",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/roles.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/fundamentals/manage-members/roles.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              57,
+              57
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-members",
+      "way": "login",
+      "text": "Invite and remove members, other administrators included, and change billing",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Can edit any Cloudflare setting, make purchases, update billing, manage members, create account-owned API tokens, and manage all account-owned API tokens.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Roles",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/roles.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/fundamentals/manage-members/roles.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              57,
+              57
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Super Administrators can revoke the access of other Super Administrators.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Roles",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/roles.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/fundamentals/manage-members/roles.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              21,
+              21
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-transfer",
+      "way": "login",
+      "text": "Move your domains to another registrar",
+      "when": "if-made",
+      "when_note": "Only for domains registered through Cloudflare.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Anyone with super-admin and admin permissions for a zone can also manage your domains. This means these users can also unlock domains or obtain authorization codes to transfer domains to other registrars.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Transfer your domain from Cloudflare",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/registrar/account-options/transfer-out-from-cloudflare.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/registrar/account-options/transfer-out-from-cloudflare.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              24,
+              24
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-global",
+      "way": "key",
+      "text": "The old Global API key does everything its user can do",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Global API key has access to all of a user's resources.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Get Global API key (legacy)",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/get-started/keys.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/fundamentals/api/get-started/keys.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              28,
+              28
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Similarly, Global API key has the exact same permissions as the user, which means if the user can delete zones or change DNS records, so can the Global API key.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Get Global API key (legacy)",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/get-started/keys.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/fundamentals/api/get-started/keys.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              30,
+              30
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-token",
+      "way": "key",
+      "text": "A stolen API token does what its permissions allow, with no end date unless one was set",
+      "when": "if-made",
+      "when_note": "Only if somebody made an API token (a long password for programs).",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Anyone with this token can perform the authorized actions against the resources that the token has access to.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Create API token (warning)",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/partials/fundamentals/new-token-warning.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/partials/fundamentals/new-token-warning.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "By default, tokens do not expire and are long lived.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Restrict tokens",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/fundamentals/api/how-to/restrict-tokens.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              32,
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-storage",
+      "way": "key",
+      "text": "An R2 storage key reads and changes files in your Cloudflare storage",
+      "when": "if-made",
+      "when_note": "Only if somebody made a key for R2, Cloudflare's file storage.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Allows the ability to read, write, and list objects in specific buckets.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, R2 authentication",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/r2/api/tokens.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/r2/api/tokens.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              65,
+              65
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Allows the ability to create, list, and delete buckets, edit bucket configuration, read, write, and list objects, and read and write to data catalog tables and associated metadata.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, R2 authentication",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/r2/api/tokens.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/r2/api/tokens.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              63,
+              63
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-deploy",
+      "way": "app",
+      "text": "A connected repository publishes new versions of your site",
+      "when": "if-made",
+      "when_note": "Only if a site is connected to a GitHub repository.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Cloudflare supports connecting your GitHub repository to your Cloudflare Worker, and will automatically deploy your code every time you push a change.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, GitHub integration (Workers Builds)",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              11,
+              11
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-admin",
+      "way": "staff",
+      "text": "A coworker with the Administrator role opens the account, though not members or billing",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody gave a coworker that role.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Can access the full account and edit subscriptions. Cannot manage members nor billing profile.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Roles",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/roles.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/fundamentals/manage-members/roles.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              56,
+              56
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-transfer",
+      "way": "staff",
+      "text": "A coworker with an admin role moves your domains to another registrar",
+      "when": "if-made",
+      "when_note": "Only for domains registered through Cloudflare, and coworkers with an admin role.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Anyone with super-admin and admin permissions for a zone can also manage your domains. This means these users can also unlock domains or obtain authorization codes to transfer domains to other registrars.",
+          "from": "vendor",
+          "source_name": "Cloudflare Docs, Transfer your domain from Cloudflare",
+          "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/registrar/account-options/transfer-out-from-cloudflare.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "cloudflare/cloudflare-docs",
+            "file": "src/content/docs/registrar/account-options/transfer-out-from-cloudflare.mdx",
+            "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+            "lines": [
+              24,
+              24
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

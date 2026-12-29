@@ -1,0 +1,94 @@
+{
+  "from": "google-workspace",
+  "to": "docker-and-docker-hub",
+  "type": "sso",
+  "needs": [
+    "google-workspace/staff-account"
+  ],
+  "gives": [
+    "docker-and-docker-hub/staff-repos"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "docker-and-docker-hub/limit-member-roles"
+      ],
+      "limits": [
+        {
+          "thing": "docker-and-docker-hub/staff-repos",
+          "to": {
+            "smaller": "A Member pulls images. A team they are in can still give push or delete rights to single repositories."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, or a coworker's Docker account uses their Google email address, an attacker with their Google login may sign in to Docker as them.",
+  "after": "Docker's pages don't say whether two-factor authentication applies to this sign-in.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Choose a Google or GitHub account that uses the same email address as your Docker account, then finish the provider sign-in.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Manage your account",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/accounts/individual/manage-account.md",
+      "read": "2026-12-26",
+      "for": "github",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/accounts/individual/manage-account.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          91,
+          92
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Docker core roles and permissions",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/roles-and-permissions/core-roles.md",
+      "read": "2026-12-28",
+      "quote": "Members can view other organization members and pull images from repositories they have access to.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/security/roles-and-permissions/core-roles.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          33,
+          35
+        ]
+      },
+      "limits": [
+        "docker-and-docker-hub/staff-repos"
+      ]
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "from": "vendor",
+      "source_name": "Docker Docs, Create and manage a team",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/accounts/organization/manage/manage-a-team.md",
+      "read": "2026-12-28",
+      "quote": "`Read & Write` access lets users pull, push, and view a repository.",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/accounts/organization/manage/manage-a-team.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          99,
+          99
+        ]
+      },
+      "limits": [
+        "docker-and-docker-hub/staff-repos"
+      ]
+    }
+  ]
+}

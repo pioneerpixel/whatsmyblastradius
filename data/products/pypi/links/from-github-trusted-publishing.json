@@ -1,0 +1,55 @@
+{
+  "from": "github",
+  "to": "pypi",
+  "type": "workload-identity",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code"
+  ],
+  "gives": [
+    "pypi/app-trusted-publisher"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "pypi/publisher-environment"
+      ],
+      "limits": [
+        {
+          "thing": "pypi/app-trusted-publisher",
+          "to": {
+            "smaller": "A release waits until an approver of the environment lets it through."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them with Trusted Publishing, an attacker who can change the trusted GitHub workflow may publish a new version of your package.",
+  "after": "With an approval required, releases that an approver lets through still go out.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "For GitHub Actions, you must provide the repository owner's name, the repository's name, and the filename of the GitHub Actions workflow that's authorized to upload to PyPI.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Adding a Trusted Publisher to an existing PyPI project",
+      "url": "https://docs.pypi.org/trusted-publishers/adding-a-publisher/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "This particular risk can be mitigated by using a dedicated environment with manual approvers, as described below.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Security model and considerations",
+      "url": "https://docs.pypi.org/trusted-publishers/security-model/",
+      "read": "2026-12-28"
+    }
+  ]
+}

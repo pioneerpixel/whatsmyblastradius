@@ -1,0 +1,154 @@
+{
+  "name": "Give coworkers narrow Cloudflare roles",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-admin",
+      "to": {
+        "smaller": "What their narrower role covers. Some roles still cover parts of the whole account."
+      }
+    },
+    {
+      "thing": "staff-transfer",
+      "to": {
+        "smaller": "A coworker who keeps an admin role for a domain can still move it."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give each coworker a role for their job and only the domains they need. Keep Administrator for the few who need it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Cloudflare's pages name no paid plan"
+  },
+  "audience": "organizations",
+  "who": "A Super Administrator",
+  "undo": "Only a Super Administrator can change members' roles.",
+  "existing": "Old policies stay until you edit or delete them. A member's permissions add up across policies, so remove the broad one.",
+  "could_break": "A coworker can no longer do tasks the new role leaves out.",
+  "lockout": "A coworker loses access to what the new role leaves out.",
+  "way_back": "Before: ask what each person does. After: a Super Administrator edits their permissions again.",
+  "check": "Open the Members page and look at each member's permission policies.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Domain-scoped roles apply for a given domain within an account.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Roles",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/roles.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/roles.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          156,
+          156
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "recommendation"
+      ],
+      "quote": "Be careful who you give these account roles to.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Transfer your domain from Cloudflare",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/registrar/account-options/transfer-out-from-cloudflare.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/registrar/account-options/transfer-out-from-cloudflare.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "who",
+        "undo"
+      ],
+      "quote": "To manage account members, you must have a role of Super Administrator and have a verified email address.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Manage account members",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/partials/fundamentals/account-member-manage-limitation.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/partials/fundamentals/account-member-manage-limitation.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "To add a policy, select Create a policy, choose the scope and roles, then select Create policy.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Edit member permissions",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/partials/fundamentals/edit-member-permissions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/partials/fundamentals/edit-member-permissions.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing",
+        "check"
+      ],
+      "where": "Policies; Viewing Effective Permissions",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Policies",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/policies.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/policies.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    },
+    {
+      "supports": [
+        "existing",
+        "lockout",
+        "could_break",
+        "way_back"
+      ],
+      "where": "Edit member permissions",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Manage account members",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/manage-members/manage.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/manage-members/manage.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "could_break",
+    "way_back"
+  ]
+}

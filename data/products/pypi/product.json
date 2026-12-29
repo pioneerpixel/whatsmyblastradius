@@ -1,0 +1,150 @@
+{
+  "id": "pypi",
+  "compromised": "An Owner of the projects you publish on PyPI.",
+  "things": [
+    {
+      "id": "login-publish",
+      "way": "login",
+      "text": "Release new versions of your projects, or delete releases, files and whole projects",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Owner: An owner possesses full administrative control over a project. They can upload releases, add or remove other owners and maintainers, and have the authority to delete project files, releases, or the project itself.",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Managing Project Collaborators",
+          "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Add or remove owners and maintainers, make API tokens and add trusted publishers",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Only current project owners have the ability to manage collaborators.",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Managing Project Collaborators",
+          "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "In your account settings, go to the API tokens section and select \"Add API token\"",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Publishing to PyPI",
+          "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Adding a Trusted Publisher to a PyPI project only requires a single setup step.",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Adding a Trusted Publisher to an existing PyPI project",
+          "url": "https://docs.pypi.org/trusted-publishers/adding-a-publisher/",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "key-token",
+      "way": "key",
+      "text": "An upload token releases new versions of the projects it covers until it is revoked",
+      "when": "if-made",
+      "when_note": "Only if somebody made an API token.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "PyPI's normal API tokens are long-lived, meaning that an attacker who compromises a package's release token can use it until its legitimate user notices and manually revokes it.",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Publishing to PyPI with a Trusted Publisher",
+          "url": "https://docs.pypi.org/trusted-publishers/",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "You can create a token for an entire PyPI account, in which case, the token will work for all projects associated with that account.",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Publishing to PyPI",
+          "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-trusted-publisher",
+      "way": "app",
+      "text": "A trusted CI workflow releases new versions of the project that trusts it",
+      "when": "if-made",
+      "when_note": "Only if somebody set up a trusted publisher.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Projects on PyPI can be configured to trust a particular configuration on a particular CI service, making that configuration an OIDC publisher for that project;",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Publishing to PyPI with a Trusted Publisher",
+          "url": "https://docs.pypi.org/trusted-publishers/",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "In summary: treat your Trusted Publishers as if they are API tokens.",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Security model and considerations",
+          "url": "https://docs.pypi.org/trusted-publishers/security-model/",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "staff-publish",
+      "way": "staff",
+      "text": "A project coworker releases versions, and as Owner also removes people or deletes it",
+      "when": "if-made",
+      "when_note": "Only if somebody added another maintainer or owner.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Maintainer: A maintainer can upload new releases for a package. However, they are not permitted to add or remove other collaborators, nor can they delete project files, releases, or the entire project.",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Managing Project Collaborators",
+          "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Owner: An owner possesses full administrative control over a project. They can upload releases, add or remove other owners and maintainers, and have the authority to delete project files, releases, or the project itself.",
+          "from": "vendor",
+          "source_name": "PyPI Docs, Managing Project Collaborators",
+          "url": "https://docs.pypi.org/project-management/managing-collaborators/",
+          "read": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

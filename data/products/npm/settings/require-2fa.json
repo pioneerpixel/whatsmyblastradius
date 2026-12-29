@@ -1,0 +1,221 @@
+{
+  "name": "Turn on two-factor authentication on npm",
+  "effect": "entry",
+  "limits": [],
+  "default": "Each person decides for their own account until an owner requires it.",
+  "recommended": "Turn it on for your own account and keep the recovery codes. In an organization, ask members to do the same, then require it.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "npm's pages name no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each person for their own account. An organization owner can require it.",
+  "existing": "Members without it are removed. Tokens allowed to skip the second step keep publishing: check them separately.",
+  "could_break": "Members without it are removed. Members with it can't turn it off until they leave.",
+  "lockout": "Without your device and recovery codes you may not get back in. Where it is required, members without it are removed and lose access.",
+  "way_back": "Before: save your recovery codes and tell members. After: use a recovery code, which starts a 72-hour hold on changes. Removed members turn it on and are added back.",
+  "check": "The organization's members page shows who uses two-factor authentication.",
+  "ours": [
+    "existing",
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "lockout",
+        "existing",
+        "could_break"
+      ],
+      "quote": "When you require use of two-factor authentication for your organization, members who do not use 2FA will be removed from the organization and lose access to its packages.",
+      "from": "vendor",
+      "source_name": "npm Docs, Requiring two-factor authentication in your organization",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          28,
+          28
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Before you require use of two-factor authentication, we recommend notifying organization members and asking them to set up 2FA for their accounts.",
+      "from": "vendor",
+      "source_name": "npm Docs, Requiring two-factor authentication in your organization",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation",
+        "who"
+      ],
+      "quote": "We strongly recommend enabling 2FA on your account as soon as possible after you sign up.",
+      "from": "vendor",
+      "source_name": "npm Docs, About two-factor authentication",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/about-two-factor-authentication.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/about-two-factor-authentication.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default",
+        "existing"
+      ],
+      "quote": "When bypass 2FA is enabled: The token will bypass 2FA requirements for publishing, regardless of account-level or package-level 2FA settings",
+      "from": "vendor",
+      "source_name": "npm Docs, Requiring 2FA for package publishing",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/packages-and-modules/securing-your-code/requiring-2fa-for-package-publishing-and-settings-modification.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/packages-and-modules/securing-your-code/requiring-2fa-for-package-publishing-and-settings-modification.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "Recovery codes are the only way to ensure you can recover your account if you lose access to your second factor device.",
+      "from": "vendor",
+      "source_name": "npm Docs, Configuring two-factor authentication",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/configuring-two-factor-authentication.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who",
+        "default"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Requiring two-factor authentication in your organization",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+      "read": "2026-12-28",
+      "quote": "Organization owners can require organization members to enable two-factor authentication for their personal accounts, making it harder for malicious actors to access an organization's packages and settings.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Requiring two-factor authentication in your organization",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+      "read": "2026-12-28",
+      "quote": "If you are the member of an organization that requires 2FA you will not be able to disable 2FA until you leave that organization.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          30,
+          30
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Requiring two-factor authentication in your organization",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+      "read": "2026-12-28",
+      "quote": "You can add them back to the organization if they enable two-factor authentication.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          28,
+          28
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Recovering your 2FA-enabled account",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+      "read": "2026-12-28",
+      "quote": "Change organization or team membership.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/getting-started/setting-up-your-npm-user-account/recovering-your-2fa-enabled-account.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          23,
+          23
+        ]
+      }
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Requiring two-factor authentication in your organization",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+      "read": "2026-12-28",
+      "quote": "You can see if members already use 2FA in the organization's members page.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/organizations/creating-and-managing-organizations/requiring-two-factor-authentication-in-your-organization.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          38,
+          38
+        ]
+      }
+    }
+  ]
+}

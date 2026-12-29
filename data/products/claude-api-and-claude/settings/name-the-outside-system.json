@@ -1,0 +1,76 @@
+{
+  "name": "Name the exact outside system that may use the Claude API",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-outside",
+      "to": {
+        "smaller": "Only workloads that match the rule can use it."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "In each trust rule, match the exact repository, branch, role or account. Remove rules you no longer use.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "Anthropic's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization admin",
+  "existing": "The vendor doesn't say",
+  "could_break": "Jobs that don't match the narrower rule can no longer sign in.",
+  "lockout": "A deploy stops if it doesn't match the rule.",
+  "way_back": "Before: note which jobs use each rule. After: an admin edits the rule's match conditions.",
+  "check": "Open Workload identity in the Claude Console and read each rule's match conditions.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Match only the workflow runs you intend to trust.",
+      "from": "vendor",
+      "source_name": "Claude Docs, WIF with GitHub Actions",
+      "url": "https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "All configured matchers must pass for Anthropic to accept the JWT.",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workload Identity Federation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "could_break",
+        "check"
+      ],
+      "where": "Federation rules; Set up federation",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workload Identity Federation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "way_back"
+      ],
+      "where": "Federation rules",
+      "from": "vendor",
+      "source_name": "Claude Docs, Manage WIF with the Admin API",
+      "url": "https://platform.claude.com/docs/en/manage-claude/wif-admin-api"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

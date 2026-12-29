@@ -1,0 +1,71 @@
+{
+  "name": "Require an approval before a workflow can publish to PyPI",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-trusted-publisher",
+      "to": {
+        "smaller": "Stays: releases that an approver lets through."
+      }
+    }
+  ],
+  "default": "An environment is optional when you add a publisher.",
+  "recommended": "Name an environment in the trusted publisher and in the workflow, and set it to need manual approval from a few trusted maintainers.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "paid-for-private",
+    "note": "PyPI's pages name no plan. By GitHub's page, required reviewers on private repositories need GitHub Enterprise."
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "existing": "A publisher added without an environment isn't limited by one. Replace it with one that names the environment.",
+  "could_break": "Releases wait until an approver agrees.",
+  "lockout": "A release can't run until somebody approves it.",
+  "way_back": "Before: name more than one approver. After: change the environment's rule, or add a publisher without the environment.",
+  "check": "The vendor doesn't say",
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "recommendation",
+        "limit",
+        "default",
+        "lockout",
+        "existing",
+        "could_break",
+        "way_back"
+      ],
+      "quote": "Configuring an environment is optional, but strongly recommended: with a GitHub environment, you can apply additional restrictions to your trusted workflow, such as requiring manual approval on each run by a trusted subset of repository maintainers.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Adding a Trusted Publisher to an existing PyPI project",
+      "url": "https://docs.pypi.org/trusted-publishers/adding-a-publisher/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "could_break",
+        "way_back"
+      ],
+      "quote": "Dedicated environments allow for additional protections like required reviewers, which can be used to require manual approval for a workflow using the environment.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Security model and considerations",
+      "url": "https://docs.pypi.org/trusted-publishers/security-model/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "If you are on a GitHub Free, GitHub Pro, or GitHub Team plan, other deployment protection rules, such as a wait timer or required reviewers, are only available for public repositories.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing environments for deployment",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "read": "2026-12-28"
+    }
+  ]
+}

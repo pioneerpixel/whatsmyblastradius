@@ -1,0 +1,98 @@
+{
+  "from": "entra",
+  "to": "microsoft-365",
+  "type": "same-account",
+  "needs": [
+    "entra/login-directory"
+  ],
+  "gives": [
+    "microsoft-365/login-admin"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "entra/separate-admin-account"
+      ],
+      "limits": [
+        {
+          "thing": "microsoft-365/login-admin",
+          "to": "removed"
+        }
+      ]
+    },
+    {
+      "settings": [
+        "entra/just-in-time"
+      ],
+      "limits": [
+        {
+          "thing": "microsoft-365/login-admin",
+          "to": {
+            "smaller": "Only after the Global Administrator role is activated with another person's approval."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker with your Global Administrator login has the same rights in Microsoft 365.",
+  "after": "Whoever signs in as a Global Administrator still has these rights in Microsoft 365.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Start with the Global Administrator role because a Global Administrator has the same permissions across all cloud services for which your organization has subscribed.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Securing privileged access for hybrid and cloud deployments",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-planning.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          88,
+          88
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Ensure that administrators are doing their day-to-day business as unprivileged users",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Securing privileged access for hybrid and cloud deployments",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-planning.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          375,
+          375
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Approvers aren't able to approve their own role activation requests.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Approve or deny requests for Microsoft Entra roles in PIM",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-approval-workflow",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/id-governance/privileged-identity-management/pim-approval-workflow.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          98,
+          98
+        ]
+      }
+    }
+  ]
+}

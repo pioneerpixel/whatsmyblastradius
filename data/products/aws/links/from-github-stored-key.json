@@ -1,0 +1,64 @@
+{
+  "from": "github",
+  "to": "aws",
+  "type": "token",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code",
+    "github/staff-workflow-secrets"
+  ],
+  "gives": [
+    "aws/key-long-lived"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "aws/temporary-credentials"
+      ],
+      "limits": [
+        {
+          "thing": "aws/key-long-lived",
+          "to": "removed"
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by storing an AWS access key in GitHub, an attacker who can change the code that a workflow runs may get that key.",
+  "after": "The old key no longer works. Workflows then sign in without a stored key, and that way in stays within reach.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "OpenID Connect (OIDC) allows your GitHub Actions workflows to access resources in Amazon Web Services (AWS), without needing to store the AWS credentials as long-lived GitHub secrets.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Configuring OpenID Connect in Amazon Web Services",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Any user with write access to your repository has read access to all secrets configured in your repository.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Any applications and tools that still use the original access key will stop working at this point because they no longer have access to AWS resources.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Update access keys",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html",
+      "read": "2026-12-26"
+    }
+  ]
+}

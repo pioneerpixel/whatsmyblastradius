@@ -1,0 +1,169 @@
+{
+  "name": "Name which outside repository or system may use Azure",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-outside",
+      "to": {
+        "smaller": "The repository, account or system you name can still use what it was given."
+      }
+    }
+  ],
+  "default": "Each federated credential names an issuer and a subject (who may sign in). Wildcards aren't supported.",
+  "recommended": "Azure already asks for an exact name in each federated credential. So check every one, make sure it names one repository with a branch or environment, or one account, and delete those you don't use.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Microsoft's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The app's owner or an Application Administrator",
+  "existing": "Each app or managed identity has its own credentials. Review them all.",
+  "could_break": "A sign-in whose values don't match is refused, and the error shows only when it is tried.",
+  "lockout": "If the subject doesn't match your pipeline, its deploys fail.",
+  "way_back": "Before: note the values your pipeline sends. After: correct the credential's subject.",
+  "check": "Open each app's Certificates & secrets and read its Federated credentials.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Before Azure grants an access token, the request must match the conditions defined here.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure an app to trust an external identity provider",
+      "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/workload-id/workload-identity-federation-create-trust.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "default"
+      ],
+      "quote": "Wildcard characters aren't supported in any federated identity credential property value.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Workload identity federation for app considerations",
+      "url": "https://github.com/MicrosoftDocs/entra-docs/blob/5b3ca46fb2802487785c9b34b25b6c37a13bcaba/docs/workload-id/includes/federated-credential-configuration-considerations.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/workload-id/includes/federated-credential-configuration-considerations.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          33,
+          33
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "If you accidentally add the incorrect external workload information in the subject setting the federated identity credential is created successfully without error.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Workload identity federation for app considerations",
+      "url": "https://github.com/MicrosoftDocs/entra-docs/blob/5b3ca46fb2802487785c9b34b25b6c37a13bcaba/docs/workload-id/includes/federated-credential-configuration-considerations.md",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/workload-id/includes/federated-credential-configuration-considerations.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          25,
+          25
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "To create, update, or delete a federated identity credential, the account performing the action must be the owner of the application, or have one of these Entra roles",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure an app to trust an external identity provider",
+      "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/workload-id/workload-identity-federation-create-trust.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          23,
+          23
+        ]
+      }
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Delete a federated identity credential from an app",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure an app to trust an external identity provider",
+      "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Delete a federated identity credential from an app",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure an app to trust an external identity provider",
+      "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "quote": "Select Certificates & secrets in the left nav pane, select the Federated credentials tab",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure an app to trust an external identity provider",
+      "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/workload-id/workload-identity-federation-create-trust.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "quote": "Before Azure grants an access token, the request must match the conditions defined here.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Configure an app to trust an external identity provider",
+      "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/workload-id/workload-identity-federation-create-trust.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          200,
+          200
+        ]
+      }
+    }
+  ],
+  "ours": [
+    "existing",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

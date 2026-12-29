@@ -1,0 +1,192 @@
+{
+  "id": "aws",
+  "compromised": "The root user, the login the account was opened with.",
+  "things": [
+    {
+      "id": "login-everything",
+      "way": "login",
+      "text": "Read, change and delete everything in the account",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "When you first create an AWS account, you begin with a default set of credentials with complete access to all AWS resources in your account.",
+          "from": "vendor",
+          "source_name": "AWS documentation, Root user best practices for your AWS account",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-root-only",
+      "way": "login",
+      "text": "On a single account: close it and change its root email and password",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Standalone AWS accounts that are not part of AWS Organizations require root credentials to update the email address, root user password, and root user access keys.",
+          "from": "vendor",
+          "source_name": "AWS documentation, AWS account root user",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Standalone AWS accounts that are not part of AWS Organizations require root credentials to close the account.",
+          "from": "vendor",
+          "source_name": "AWS documentation, AWS account root user",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "login-assigned",
+      "way": "login",
+      "text": "Use the AWS rights your company sign-in opens",
+      "when": "if-made",
+      "when_note": "Only if you connected a company sign-in to AWS.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Permission sets define the level of access that users and groups have to an AWS account.",
+          "from": "vendor",
+          "source_name": "AWS documentation, Setting up SCIM and SAML with Google Workspace and IAM Identity Center",
+          "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.html",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-root",
+      "way": "key",
+      "text": "A root access key reaches every service and file, and billing",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if somebody made an access key (a long password for programs) for the root user.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "We strongly recommend that you do not create access keys for your root user because the root user has full access to all AWS services and resources in the account, including billing information.",
+          "from": "vendor",
+          "source_name": "AWS documentation, Root user best practices for your AWS account",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "key-long-lived",
+      "way": "key",
+      "text": "A long-lived access key does what its user may do",
+      "when": "if-made",
+      "when_note": "Only if somebody made an access key for an IAM user.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Access keys are long-term credentials for an IAM user or the AWS account root user.",
+          "from": "vendor",
+          "source_name": "AWS documentation, Manage access keys for IAM users",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "By doing this, you might give someone permanent access to your account.",
+          "from": "vendor",
+          "source_name": "AWS documentation, Manage access keys for IAM users",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "app-role",
+      "way": "app",
+      "text": "Do what the AWS role given to an outside system may do",
+      "when": "if-made",
+      "when_note": "Only if somebody set up a role that another system may use.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "You can call the AWS STS AssumeRoleWithWebIdentity API to request temporary AWS credentials for your workload using a JSON web token (JWT) from an IdP that is configured within your AWS account.",
+          "from": "vendor",
+          "source_name": "AWS documentation, Security best practices in IAM",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "read": "2026-12-26"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The other is the permissions policy that specifies the AWS actions and resources that the mobile app is allowed or denied access to.",
+          "from": "vendor",
+          "source_name": "AWS documentation, Create a role for OpenID Connect federation",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-admin",
+      "way": "staff",
+      "text": "A coworker with AdministratorAccess uses every AWS service",
+      "whole": true,
+      "when": "if-made",
+      "when_note": "Only if a coworker was given the AdministratorAccess policy.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Provides full access to AWS services and resources.",
+          "from": "vendor",
+          "source_name": "AWS documentation, AdministratorAccess",
+          "url": "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AdministratorAccess.html",
+          "read": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "staff-public-files",
+      "way": "staff",
+      "text": "Open files in S3 storage to everybody on the internet",
+      "when": "if-made",
+      "when_note": "Only if a coworker may change storage settings and public access isn't blocked.",
+      "evidence": [
+        {
+          "supports": [
+            "reach",
+            "default"
+          ],
+          "quote": "However, users can modify bucket policies, access point policies, or object permissions to allow public access.",
+          "from": "vendor",
+          "source_name": "AWS documentation, Blocking public access to your Amazon S3 storage",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+          "read": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

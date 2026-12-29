@@ -1,0 +1,87 @@
+{
+  "name": "Require admin approval for Slack invitations",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-invite",
+      "to": {
+        "smaller": "Members can still ask to invite people, and an owner or admin decides."
+      }
+    }
+  ],
+  "default": "Members, but not guests or Frontline Members, can invite new members.",
+  "recommended": "Turn on Require admin approval for invitations.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Slack's page says it is available on all plans"
+  },
+  "audience": "organizations",
+  "who": "A Workspace Owner or Admin",
+  "undo": "Only a Workspace Owner or Admin can change this setting.",
+  "existing": "The vendor doesn't say",
+  "could_break": "New people wait until an owner or admin approves the request.",
+  "lockout": null,
+  "way_back": "A Workspace Owner or Admin can uncheck Require admin approval.",
+  "check": "In Admin, open Workspace settings, then Permissions. Next to Invitations, click Expand and see whether Require admin approval is checked.",
+  "evidence": [
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, members (but not guests or Frontline Members) can invite new members to your workspace.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Require admin approval for invitations to Slack",
+      "url": "https://slack.com/help/articles/115004854783-Require-admin-approval-for-invitations-to-Slack",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "If you’d like, you can change this so that invitations must be requested and approved.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Require admin approval for invitations to Slack",
+      "url": "https://slack.com/help/articles/115004854783-Require-admin-approval-for-invitations-to-Slack",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan",
+        "who",
+        "undo"
+      ],
+      "where": "Who can use this feature?",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Require admin approval for invitations to Slack",
+      "url": "https://slack.com/help/articles/115004854783-Require-admin-approval-for-invitations-to-Slack",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Require admin approval for invitations to Slack",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Require admin approval for invitations to Slack",
+      "url": "https://slack.com/help/articles/115004854783-Require-admin-approval-for-invitations-to-Slack",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back",
+        "check"
+      ],
+      "where": "Manage invitation permissions",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Require admin approval for invitations to Slack",
+      "url": "https://slack.com/help/articles/115004854783-Require-admin-approval-for-invitations-to-Slack",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

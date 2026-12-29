@@ -1,0 +1,158 @@
+{
+  "id": "adobe",
+  "compromised": "A System Administrator of a company account, who also has files of their own.",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Open and share your own files, such as PDFs and libraries in Adobe's cloud",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The shared document opens on any device and is stored securely in Adobe Cloud.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Share PDF links in Acrobat extension",
+          "url": "https://helpx.adobe.com/acrobat/web/use-acrobat-extensions/share-pdf-links.html",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Manage who can access your library, assign member roles, and copy a shareable link.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Remove shared links in Creative Cloud desktop app",
+          "url": "https://helpx.adobe.com/creative-cloud/apps/create-and-manage-libraries/manage-libraries/remove-shared-links.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "login-admin",
+      "way": "login",
+      "text": "Manage the whole organization: users, licences, sign-in set-up and admin roles",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Manage the organization as a superuser with unrestricted admin console access to assign roles and responsibilities to others, including identity configuration, user provisioning, product assignment, and all admin role assignments.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Admin roles and hierarchy",
+          "url": "https://helpx.adobe.com/business/enterprise/users/manage-admins/admin-roles-hierarchy.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "key-api",
+      "way": "key",
+      "text": "With an API credential: call Adobe's programming interfaces with its profiles' permissions",
+      "when_note": "Only if a developer made such a credential.",
+      "when": "if-made",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "These API credentials are a pipeline from external apps and services to the Adobe API.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Manage developers",
+          "url": "https://helpx.adobe.com/business/enterprise/users/users-and-groups/manage-developers.html",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "API calls then run with the permissions of the associated product profiles.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Manage developers",
+          "url": "https://helpx.adobe.com/business/enterprise/users/users-and-groups/manage-developers.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "app-user-data",
+      "way": "app",
+      "text": "An outside app a person let in can reach their Adobe account information and files",
+      "when_note": "Only if somebody let an app in.",
+      "when": "if-made",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you sign in to third-party apps using your Adobe account or grant permissions to external services, these apps can connect to your account and access your account information and assets.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Revoke third-party app access to Adobe account",
+          "url": "https://helpx.adobe.com/account/individual/manage-your-account/revoke-third-party-app-access-adobe-account.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "staff-account",
+      "way": "staff",
+      "text": "Open and share that coworker's files, such as PDFs and libraries",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The shared document opens on any device and is stored securely in Adobe Cloud.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Share PDF links in Acrobat extension",
+          "url": "https://helpx.adobe.com/acrobat/web/use-acrobat-extensions/share-pdf-links.html",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Manage who can access your library, assign member roles, and copy a shareable link.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Remove shared links in Creative Cloud desktop app",
+          "url": "https://helpx.adobe.com/creative-cloud/apps/create-and-manage-libraries/manage-libraries/remove-shared-links.html",
+          "read": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "staff-public-links",
+      "way": "staff",
+      "text": "Files shared by public link can be opened by whoever has the link",
+      "when_note": "Only if somebody shared a file that way.",
+      "when": "if-made",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Anyone with the link: Anyone who has the link can access the file.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Share PDF links in Acrobat extension",
+          "url": "https://helpx.adobe.com/acrobat/web/use-acrobat-extensions/share-pdf-links.html",
+          "read": "2026-12-28"
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Users can share public links, publish posts to social media, and collaborate on shared folders with anyone inside or outside the organization.",
+          "from": "vendor",
+          "source_name": "Adobe Help Center, Configure sharing restrictions in Admin Console",
+          "url": "https://helpx.adobe.com/business/enterprise/settings/asset-settings/configure-sharing-options.html",
+          "read": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

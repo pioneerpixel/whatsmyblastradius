@@ -1,0 +1,306 @@
+{
+  "id": "docker-and-docker-hub",
+  "compromised": "An owner of an organization on Docker Hub, on their own computer.",
+  "things": [
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Change and delete your own image repositories on Docker Hub",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "You can choose to locate it under your own user account, or under any organization where you are an owner or editor.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Create a repository",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/docker-hub/repos/create.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/docker-hub/repos/create.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              15,
+              16
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Collaborators aren't able to perform any administrative tasks such as deleting the repository or changing its visibility from private to public.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Repository access",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/docker-hub/repos/manage/access.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/docker-hub/repos/manage/access.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              63,
+              65
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-org",
+      "way": "login",
+      "text": "Manage a Docker organization: its members, repositories, billing and security settings",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Owners can manage all organization settings, including repositories, teams, members, billing, and security features.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Core roles",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/roles-and-permissions/core-roles.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/security/roles-and-permissions/core-roles.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              27,
+              29
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-personal-token",
+      "way": "key",
+      "text": "A stolen personal Docker token reaches all its owner's repositories, as far as it permits",
+      "when": "if-made",
+      "when_note": "Only if one exists. Signing in to Docker Desktop makes one. One you make starts read-only for public images.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The repository permission applies to every repository your account can access.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Access token reference",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/reference.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/security/access-tokens/reference.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              29,
+              30
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Repo Public Read-only: View, search, and pull images from public repositories. This is the default.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Access token reference",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/reference.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/security/access-tokens/reference.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              33,
+              34
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "The default is None, which creates a token that doesn't expire.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Personal access tokens",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              53,
+              54
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Signing in to Docker Desktop creates a PAT for CLI authentication.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Personal access tokens",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/personal-access-tokens.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/security/access-tokens/personal-access-tokens.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              116,
+              117
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-org-token",
+      "way": "key",
+      "text": "A stolen Docker organization token uses the repositories and settings it was given",
+      "when": "if-made",
+      "when_note": "Only if somebody made one, on a Team or Business plan.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Each token has its own scopes, so it can only reach the repositories and organization settings you choose.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Organization access tokens",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/access-tokens/organization-access-tokens.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/security/access-tokens/organization-access-tokens.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              26,
+              27
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-docker-group",
+      "way": "app",
+      "text": "On Linux, a program allowed to use Docker can take over the whole computer",
+      "when": "if-made",
+      "when_note": "Only if somebody added the user to the docker group.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The docker group grants root-level privileges to the user.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Linux post-installation steps",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/engine/install/linux-postinstall.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/engine/install/linux-postinstall.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              37,
+              37
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "First of all, only trusted users should be allowed to control your Docker daemon.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Docker Engine security",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/engine/security/_index.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/engine/security/_index.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              89,
+              90
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-repos",
+      "way": "staff",
+      "text": "A coworker with that right changes or deletes your organization's image repositories",
+      "when": "if-made",
+      "when_note": "Only if a coworker is Editor or Owner, or a team of theirs has Read & Write or Admin on a repository.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Editors can create, edit, and delete repositories.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Core roles",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/security/roles-and-permissions/core-roles.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/security/roles-and-permissions/core-roles.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              30,
+              31
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "`Read & Write` access lets users pull, push, and view a repository.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Create and manage a team",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/accounts/organization/manage/manage-a-team.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/accounts/organization/manage/manage-a-team.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              99,
+              99
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "`Admin` access lets users pull, push, view, edit, and delete a repository.",
+          "from": "vendor",
+          "source_name": "Docker Docs, Create and manage a team",
+          "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/accounts/organization/manage/manage-a-team.md",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "docker/docs",
+            "file": "content/manuals/accounts/organization/manage/manage-a-team.md",
+            "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+            "lines": [
+              101,
+              102
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "name": "Limit which outside tools Codex may use",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-tools",
+      "to": {
+        "smaller": "The servers and tools you leave on stay within reach."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Turn off servers you don't need, and list only the needed tools for the others in enabled_tools.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The person using Codex",
+  "existing": "Go through the servers that are already configured.",
+  "could_break": "Tasks that need a tool you left out can't use it.",
+  "lockout": null,
+  "way_back": "Turn the server or tool on again in the configuration.",
+  "check": "Look at the connected MCP servers in Codex settings or in config.toml.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "enabled (optional): Set false to disable a server without deleting it.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Model Context Protocol",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "enabled_tools (optional): Tool allow list.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Model Context Protocol",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who",
+        "existing",
+        "check"
+      ],
+      "where": "Connect Codex to an MCP server",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Model Context Protocol",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back",
+        "could_break"
+      ],
+      "where": "Configure with config.toml",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Model Context Protocol",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

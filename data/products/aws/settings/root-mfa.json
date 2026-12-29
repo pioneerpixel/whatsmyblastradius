@@ -1,0 +1,136 @@
+{
+  "name": "Add multi-factor authentication to the root user",
+  "effect": "entry",
+  "limits": [],
+  "default": "AWS requires it. A user without it must add it within 14 days of the first sign-in attempt.",
+  "recommended": "Register a passkey or security key for the root user, and more than one device.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "AWS's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The root user",
+  "existing": "It only affects the root user's sign-in. The vendor doesn't say that it changes access keys.",
+  "could_break": "The vendor doesn't say",
+  "lockout": "A lost device means proving who you are with the account's email address and phone.",
+  "way_back": "Before: check the email and phone, register two devices. After: use another device, or verify by email and phone.",
+  "check": "Open the root user's Security Credentials page and look for a registered device.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "For increased security, we strongly recommend that you configure multi-factor authentication (MFA) to help protect your AWS resources.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "AWS recommends that you use a passkey or security key for MFA to AWS, wherever possible as they are more resistant to attacks such as phishing.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We strongly recommend enabling multiple MFA devices for your root user credentials to provide additional flexibility and resiliency in your security strategy.",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Root user best practices for your AWS account",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "All AWS account types (standalone, management, and member accounts) require MFA to be configured for their root user.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Users must register MFA within 14 days of their first sign-in attempt to access the AWS Management Console if MFA is not already enabled.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "If your MFA device is lost, stolen, or not working, you can still sign in as the root user by verifying your identity using that email and phone number.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When you enable MFA for the root user, it only affects the root user credentials.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "When you enable MFA for the root user, it only affects the root user credentials.",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "When you enable MFA for the root user, it only affects the root user credentials.",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "If MFA for your AWS account root user is lost, damaged, or not working, you can sign in using another MFA registered to the same root user credentials.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Root user best practices for your AWS account",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Multi-factor authentication for AWS account root user",
+      "from": "vendor",
+      "source_name": "AWS Identity and Access Management User Guide, Multi-factor authentication for AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "way_back",
+    "check"
+  ]
+}

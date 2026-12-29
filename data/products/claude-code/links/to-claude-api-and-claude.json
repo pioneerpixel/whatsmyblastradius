@@ -1,0 +1,37 @@
+{
+  "from": "claude-code",
+  "to": "claude-api-and-claude",
+  "type": "token",
+  "needs": [
+    "claude-code/key-stored",
+    "claude-code/app-read-outside"
+  ],
+  "gives": [
+    "claude-api-and-claude/key-api"
+  ],
+  "cuts": [],
+  "before": "If you connected them by creating an API key at Claude Code sign-in, someone who can read your saved sign-in may get that key.",
+  "after": "This applies only to a saved API key.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Claude Code creates a Console API key for you and stores it with your other credentials",
+      "from": "vendor",
+      "source_name": "Authentication, Claude Code",
+      "url": "https://code.claude.com/docs/en/authentication",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "On Linux, credentials are stored in ~/.claude/.credentials.json with file mode 0600.",
+      "from": "vendor",
+      "source_name": "Authentication, Claude Code",
+      "url": "https://code.claude.com/docs/en/authentication",
+      "read": "2026-12-28"
+    }
+  ]
+}

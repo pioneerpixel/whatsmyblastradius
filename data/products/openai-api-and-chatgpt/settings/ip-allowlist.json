@@ -1,0 +1,67 @@
+{
+  "name": "Accept OpenAI API requests only from your own networks",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-api",
+      "to": {
+        "smaller": "From an allowed address the key still works. Sign-in to the dashboard isn't restricted."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Turn on an IP allowlist (the list of allowed network addresses) with every server's address, starting with one project.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization owner",
+  "existing": "The list applies to keys that already exist. A project with its own list uses only that list.",
+  "could_break": "Programs on addresses you missed get errors.",
+  "lockout": "Programs and deploys outside the list are rejected.",
+  "way_back": "Before: confirm every address that calls the API. After: change the list under Settings, Security, IP allowlist. Allow up to 15 minutes. Dashboard sign-in isn't restricted.",
+  "check": "Open Settings, Security, IP allowlist, and use the Check tool.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "When you enable an allowlist, OpenAI rejects requests from other IP addresses even if they include a valid API key.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, IP allowlist",
+      "url": "https://developers.openai.com/api/docs/guides/ip-allowlist",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "It applies only to API requests; it does not restrict access to platform.openai.com or user sign-in.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, IP allowlist",
+      "url": "https://developers.openai.com/api/docs/guides/ip-allowlist",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Before you enable an allowlist; Configure an IP allowlist; Troubleshoot blocked requests",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, IP allowlist",
+      "url": "https://developers.openai.com/api/docs/guides/ip-allowlist"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back"
+  ]
+}

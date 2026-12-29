@@ -1,0 +1,684 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: #f3f6f7;
+  --surface: #ffffff;
+  --ink: #14232c;
+  --muted: #485a66;
+  --line: #c3d1d8;
+  --accent: #0d5580;
+  --on-accent: #ffffff;
+  --band: #10394a;
+  --full: #9c2139;
+  --less: #855000;
+  --gone: #2c6a4b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121c23;
+    --surface: #1b2932;
+    --ink: #e8eff2;
+    --muted: #abbdc7;
+    --line: #385060;
+    --accent: #84c8f0;
+    --on-accent: #0c2433;
+    --band: #0b2a37;
+    --full: #ff9dac;
+    --less: #f2bf68;
+    --gone: #8ed6ae;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.5 Barlow, system-ui, sans-serif;
+    /* Room for the bar at the bottom of a phone, so that it never covers what is focused. */
+    scroll-padding-block: 1rem 6rem;
+    overflow-wrap: break-word;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Barlow Semi Condensed", Barlow, system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem);
+    margin: 0 0 0.75rem;
+  }
+  h2 {
+    font-size: 1.6rem;
+    margin: 2.25rem 0 0.5rem;
+  }
+  h3 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.4rem;
+  }
+  h4 {
+    font-weight: 600;
+    margin: 1.25rem 0 0.25rem;
+  }
+  p {
+    margin: 0 0 0.75rem;
+    max-width: 70ch;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  main:focus:not(:focus-visible) {
+    outline: none;
+  }
+  strong,
+  dt {
+    font-weight: 600;
+  }
+  input[type="search"] {
+    width: 100%;
+    min-width: 0;
+    padding: 0.45rem 0.7rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--muted);
+    border-radius: 4px;
+  }
+  input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+    accent-color: var(--accent);
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  summary {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  main {
+    flex: 1;
+    padding-block: 1.25rem 3rem;
+  }
+  .skip {
+    position: absolute;
+    left: -999rem;
+  }
+  .skip:focus {
+    left: 0.5rem;
+    top: 0.5rem;
+    z-index: 30;
+    background: var(--surface);
+    padding: 0.5rem 1rem;
+  }
+  .top {
+    background: var(--band);
+    color: #fff;
+  }
+  .top a {
+    color: inherit;
+  }
+  .top :focus-visible {
+    outline-color: #fff;
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding-block: 0.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: 700 1.25rem "Barlow Semi Condensed", sans-serif;
+    text-decoration: none;
+  }
+  .top nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  .top nav a {
+    padding-block: 0.2rem;
+    text-decoration: none;
+  }
+  .top nav a:hover,
+  .top nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-block: 1.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .small {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .button {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .quiet {
+    padding: 0.35rem 0.8rem;
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--line);
+    border-radius: 4px;
+  }
+  .quiet:hover {
+    border-color: var(--accent);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .notice {
+    border: 2px solid var(--less);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 0.7rem 1rem;
+    margin-block: 0.75rem;
+  }
+  .notice p:last-child {
+    margin: 0;
+  }
+  .tag {
+    display: inline-block;
+    font: 600 0.8rem/1.3 Barlow, sans-serif;
+    padding: 0.05rem 0.4rem;
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink);
+    vertical-align: 0.05em;
+  }
+  .tag.cut {
+    border-color: var(--full);
+    color: var(--full);
+  }
+  .plain {
+    list-style: disc;
+    padding-left: 1.25rem;
+    max-width: 70ch;
+    margin-bottom: 0.75rem;
+  }
+  .plain li {
+    margin-bottom: 0.4rem;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+  }
+  .links li {
+    border-bottom: 1px solid var(--line);
+  }
+  .links a {
+    display: block;
+    padding-block: 0.5rem;
+  }
+
+  /* Rows with hairlines. Everything that opens looks the same: a "+" at the right end. */
+  .rows {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem;
+  }
+  .rows > li {
+    border-top: 1px solid var(--line);
+  }
+  .rows > li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .row > summary,
+  .line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-block: 0.6rem;
+  }
+  .row > summary {
+    list-style: none;
+  }
+  .row > summary::-webkit-details-marker {
+    display: none;
+  }
+  .row > summary::after {
+    content: "+";
+    content: "+" / "";
+    flex: none;
+    width: 1rem;
+    margin-left: auto;
+    text-align: right;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .row[open] > summary::after {
+    content: "\2212";
+    content: "\2212" / "";
+  }
+  .line {
+    padding-right: 1.6rem;
+  }
+  .text {
+    flex: 1;
+    min-width: 0;
+  }
+  .row:not(.part) > summary h3 {
+    display: inline;
+    font: inherit;
+    margin: 0;
+  }
+  .who {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .body {
+    padding-bottom: 0.75rem;
+  }
+  .body > .rows {
+    margin-left: 0.75rem;
+  }
+  .part {
+    border-bottom: 1px solid var(--line);
+  }
+  .part > summary h2,
+  .part > summary h3 {
+    display: inline;
+    margin: 0 0.4rem 0 0;
+    font-size: 1.3rem;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .of {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .first {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .first > li::marker {
+    font-weight: 700;
+  }
+  .first .rows {
+    list-style: none;
+  }
+  .working {
+    min-height: 17rem;
+  }
+  dl > div {
+    margin-bottom: 0.5rem;
+  }
+  dt {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  dd ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  dl > .cut {
+    border-left: 4px solid var(--full);
+    padding-left: 0.75rem;
+  }
+  .cut dt {
+    color: var(--full);
+  }
+
+  /* The three states. Shape and words say it, color only helps. */
+  .mark {
+    flex: none;
+    align-self: flex-start;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-top: 0.3rem;
+    border: 2px solid var(--full);
+    background: var(--full);
+    print-color-adjust: exact;
+  }
+  [data-state="smaller"] .mark {
+    border-color: var(--less);
+    background: linear-gradient(135deg, var(--less) 50%, transparent 50%);
+  }
+  [data-state="gone"] .mark {
+    border-style: dashed;
+    border-color: var(--gone);
+    background: transparent;
+  }
+  .state {
+    flex: none;
+    max-width: 6.5rem;
+    text-align: right;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--full);
+  }
+  [data-state="smaller"] .state {
+    color: var(--less);
+  }
+  [data-state="gone"] .state {
+    color: var(--gone);
+  }
+
+  details.words {
+    border-block: 1px solid var(--line);
+    margin-block: 1.5rem;
+  }
+  .words dl {
+    display: grid;
+    gap: 0.4rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    font-size: 0.95rem;
+    padding-bottom: 0.75rem;
+  }
+  .words dl > div {
+    margin: 0;
+  }
+  .words dt {
+    display: inline;
+    color: var(--ink);
+  }
+  .words dt::after {
+    content: ": ";
+  }
+  .words dd {
+    display: inline;
+  }
+
+  /* Tall enough to tap. */
+  .source a,
+  .crumbs a,
+  .other,
+  .part > .body > p > a {
+    display: inline-block;
+    padding-block: 0.2rem;
+  }
+  .sources {
+    list-style: none;
+    padding: 0;
+  }
+  .sources blockquote {
+    border-left: 4px solid var(--line);
+    padding-left: 0.75rem;
+    margin: 0.5rem 0 0.25rem;
+    max-width: 70ch;
+    white-space: pre-line;
+  }
+  .other {
+    margin-right: 1rem;
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+  }
+  .crumbs li + li::before {
+    content: "/";
+    padding-inline: 0.5rem;
+    color: var(--muted);
+  }
+
+  /* The picker: the one bold thing is the tiles. */
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .picker h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.4rem;
+  }
+  .picker p {
+    margin-bottom: 0.6rem;
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .search label {
+    font-weight: 600;
+  }
+  .to-results:not(:focus) {
+    position: absolute;
+    left: -999rem;
+  }
+  .tiles {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .tile {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 100%;
+    min-height: 3.25rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .tile:hover {
+    border-color: var(--accent);
+  }
+  .tile:has(:checked) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    print-color-adjust: exact;
+  }
+  .tile:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .tile input:focus-visible {
+    outline: none;
+  }
+  .tile:has(:checked) input {
+    accent-color: var(--on-accent);
+  }
+  .tile > span {
+    min-width: 0;
+  }
+  .tile-name {
+    display: block;
+    font: 700 1.1rem/1.15 "Barlow Semi Condensed", sans-serif;
+  }
+  .tile-note {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+  #tiles h3 {
+    font-size: 1.05rem;
+    margin: 0.75rem 0 0.4rem;
+  }
+  #picked {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 3px;
+    margin: 0 0 0.75rem;
+    max-height: 11rem;
+    overflow: auto;
+  }
+  #picked li {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 9rem auto 2.4rem;
+  }
+  #picked button {
+    margin: 3px;
+  }
+
+  /* On a phone, a bar leads to the results while they are out of sight. */
+  .bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    background: var(--surface);
+    border-top: 2px solid var(--accent);
+    font-weight: 600;
+  }
+
+  /* Results */
+  #results {
+    min-width: 0;
+    border-top: 4px solid var(--band);
+    padding-top: 0.75rem;
+  }
+  #results-title {
+    margin-top: 0;
+  }
+  .reach > .part,
+  .every > .part {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 3rem;
+  }
+  .tools {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 60rem) {
+    .home {
+      grid-template-columns: 22rem minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+    .picker {
+      position: sticky;
+      top: 0.5rem;
+      max-height: calc(100dvh - 1rem);
+      overflow: auto;
+      /* Room for the focus outlines. */
+      padding: 5px;
+      margin: -5px;
+    }
+    .bar {
+      display: none;
+    }
+    #results {
+      border-top: 0;
+      padding-top: 0.25rem;
+    }
+    dl > div {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      column-gap: 1rem;
+    }
+    /* The bar beside the lockout text must not move its columns. */
+    dl > .cut {
+      grid-template-columns: calc(10.25rem - 4px) minmax(0, 1fr);
+    }
+    .words dl > div {
+      display: block;
+    }
+  }
+}
+
+.print-only {
+  display: none;
+}
+@media print {
+  .print-only {
+    display: block;
+  }
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #333;
+    --line: #999;
+    --accent: #000;
+    --full: #9c2139;
+    --less: #855000;
+    --gone: #2c6a4b;
+  }
+  .top,
+  .foot,
+  .skip,
+  .picker,
+  .tools,
+  button.quiet,
+  #link-problem {
+    display: none !important;
+  }
+  .home {
+    display: block;
+  }
+  .part {
+    content-visibility: visible !important;
+  }
+  .row > summary::after {
+    content: none !important;
+  }
+  /* The first five as lines only: their details stand under "Every setting". */
+  .first .row:not(.sign-in) > .body {
+    display: none;
+  }
+  /* A product page prints with everything open. */
+  body[data-page="product"] details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  .rows > li {
+    break-inside: avoid;
+  }
+  #results {
+    border: 0;
+  }
+}

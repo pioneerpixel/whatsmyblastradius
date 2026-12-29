@@ -1,0 +1,26 @@
+{
+  "from": "google-workspace",
+  "to": "adobe",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account"
+  ],
+  "gives": [
+    "adobe/login-account"
+  ],
+  "cuts": [],
+  "before": "If you connected them by signing in to Adobe with Google, an attacker with your Google login may sign in to Adobe as you.",
+  "after": "Sign-in with Google stays unless it is switched off or disconnected.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Social login allows users with Adobe IDs to authenticate using credentials from providers such as Google, Facebook, or Apple.",
+      "from": "vendor",
+      "source_name": "Adobe Help Center, Manage authentication settings in Admin Console",
+      "url": "https://helpx.adobe.com/business/enterprise/identity-sso/set-up-identity/manage-authentication-settings.html",
+      "read": "2026-12-28"
+    }
+  ]
+}

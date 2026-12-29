@@ -1,0 +1,259 @@
+{
+  "id": "npm",
+  "compromised": "An owner of published packages and of an npm organization.",
+  "things": [
+    {
+      "id": "login-publish",
+      "way": "login",
+      "text": "Publish new versions of your npm packages",
+      "whole": true,
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Members added to the organization, including the organization owner, are automatically added to the developers team",
+          "from": "vendor",
+          "source_name": "npm Docs, About the developers team",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-teams/about-developers-team.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/organizations/managing-teams/about-developers-team.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "By default, the developers team has read/write access to all new packages created under the organization's scope.",
+          "from": "vendor",
+          "source_name": "npm Docs, About the developers team",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-teams/about-developers-team.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/organizations/managing-teams/about-developers-team.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              5,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-account",
+      "way": "login",
+      "text": "Change your npm account, and who belongs to your organization and its billing",
+      "when": "default",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Users who manage organization members and billing.",
+          "from": "vendor",
+          "source_name": "npm Docs, Organization roles and permissions",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              11,
+              11
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you enable 2FA, you will be prompted for a second form of authentication before performing certain actions on your account or packages to which you have write access.",
+          "from": "vendor",
+          "source_name": "npm Docs, About two-factor authentication",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/getting-started/setting-up-your-npm-user-account/about-two-factor-authentication.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/getting-started/setting-up-your-npm-user-account/about-two-factor-authentication.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              13,
+              13
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-trusted-workflow",
+      "way": "app",
+      "text": "A trusted workflow publishes a new package version, or stages one for a person to approve",
+      "when": "if-made",
+      "when_note": "Only if somebody set up trusted publishing. New setups start with staging only.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "When you configure a trusted publisher for your package, npm will accept publishes from the specific workflow you've authorized, in addition to traditional authentication methods like npm tokens and manual publishes.",
+          "from": "vendor",
+          "source_name": "npm Docs, Trusted publishing",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/packages-and-modules/securing-your-code/trusted-publishers.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/packages-and-modules/securing-your-code/trusted-publishers.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              15,
+              15
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "Configurations created after Sep 03, 2026 are automatically set to allow npm stage publish, and you can choose whether to also permit direct publishing with npm publish.",
+          "from": "vendor",
+          "source_name": "npm Docs, Trusted publishing",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/packages-and-modules/securing-your-code/trusted-publishers.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/packages-and-modules/securing-your-code/trusted-publishers.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              92,
+              92
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "key-token",
+      "way": "key",
+      "text": "A stolen token that may write publishes new versions, or stages them for approval",
+      "when": "if-made",
+      "when_note": "Only if somebody made such a token. npm says tokens stop publishing directly in January 2027.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Read and write (publish and stage): the token can publish new package versions directly to the registry.",
+          "from": "vendor",
+          "source_name": "npm Docs, About access tokens",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              51,
+              51
+            ]
+          }
+        },
+        {
+          "supports": [
+            "default"
+          ],
+          "quote": "The Bypass 2FA capability applies to tokens with write access and is set to false by default at token creation.",
+          "from": "vendor",
+          "source_name": "npm Docs, About access tokens",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              45,
+              45
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "The ability to publish new package versions directly with a granular access token will be removed in January 2027.",
+          "from": "vendor",
+          "source_name": "npm Docs, About access tokens",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              82,
+              82
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "staff-publish",
+      "way": "staff",
+      "text": "A coworker in your organization publishes new versions of its packages",
+      "when": "if-made",
+      "when_note": "Only if your npm organization has other members.",
+      "evidence": [
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "Users who create and publish packages in the organization scope.",
+          "from": "vendor",
+          "source_name": "npm Docs, Organization roles and permissions",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/organizations/managing-organization-members/organization-roles-and-permissions.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              13,
+              13
+            ]
+          }
+        },
+        {
+          "supports": [
+            "reach"
+          ],
+          "quote": "By default, the developers team has read/write access to all new packages created under the organization's scope.",
+          "from": "vendor",
+          "source_name": "npm Docs, About the developers team",
+          "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/organizations/managing-teams/about-developers-team.mdx",
+          "read": "2026-12-26",
+          "repo": {
+            "repository": "npm/documentation",
+            "file": "content/organizations/managing-teams/about-developers-team.mdx",
+            "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+            "lines": [
+              5,
+              5
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "name": "Keep the Copilot cloud agent's internet firewall on",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-network",
+      "to": {
+        "smaller": "Allowed addresses stay reachable. MCP servers aren't covered, and GitHub says attacks may bypass it."
+      }
+    }
+  ],
+  "default": "On, with a recommended list of allowed addresses.",
+  "recommended": "Leave the firewall on. Turn off Allow repository custom rules if repositories shouldn't add their own addresses.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "paid",
+    "note": "The cloud agent needs a paid Copilot plan"
+  },
+  "audience": "everyone",
+  "who": "A repository administrator, or an organization owner",
+  "existing": "Check the custom allowlist for addresses added earlier.",
+  "could_break": "A blocked download or request fails, and a warning appears on the pull request.",
+  "lockout": null,
+  "way_back": "If repositories can't add addresses, an organization owner adds the blocked address to the organization's custom allowlist.",
+  "check": "Open repository Settings, Copilot, Internet access.",
+  "ours": [
+    "existing",
+    "way_back",
+    "could_break",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "default",
+        "limit"
+      ],
+      "quote": "By default, Copilot's access to the internet is limited by a firewall.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Disabling the firewall will allow Copilot to connect to any host, increasing risks of exfiltration of code or other sensitive information.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The firewall does not apply directly to other MCP servers, including repository-configured replacements for the built-in Playwright server, or to processes started in configured Copilot setup steps.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Sophisticated attacks may bypass the firewall, potentially allowing unauthorized network access and data exfiltration.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "By default, a recommended allowlist is also enabled to allow the agent to download dependencies.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "could_break"
+      ],
+      "quote": "If Copilot tries to make a request which is blocked by the firewall, a warning is added to the pull request body (for new pull requests) or to a comment (for existing pull requests).",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "check"
+      ],
+      "quote": "In the sidebar, under \"Code, planning, and automation\", click Copilot, and then click Internet access.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan"
+      ],
+      "quote": "Copilot cloud agent is available for all paid Copilot plans.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Managing GitHub Copilot policies as an individual subscriber",
+      "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Organization owners can configure all firewall settings at the organization level, for both Copilot cloud agent and Copilot code review.",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "Repository administrators can configure firewall settings at the repository level, including enabling or disabling the firewall, enabling or disabling the recommended allowlist, and managing a custom allowlist.",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "You can only add custom allowlist rules at the repository level if the organization-level Allow repository custom rules setting is set to Enabled.",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "Organization-level and repository-level rules are combined.",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "from": "vendor",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "Items added to the organization custom allowlist apply to all repositories in the organization.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Customizing or disabling the firewall for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+      "read": "2026-12-28"
+    }
+  ]
+}

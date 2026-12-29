@@ -1,0 +1,225 @@
+{
+  "name": "Give npm tokens only the access they need, with a short life",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-token",
+      "to": {
+        "smaller": "Only the packages and rights chosen for the token, until its end date."
+      }
+    }
+  ],
+  "default": "Whoever makes a token chooses its packages, rights and end date. Bypass 2FA is off when a token is made.",
+  "recommended": "Make tokens read-only or stage-only, for chosen packages, with a near end date. Leave Bypass 2FA off. Delete the rest.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "npm's pages name no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each person for their own tokens",
+  "existing": "Delete old tokens and make new ones. The vendor says removal can take up to an hour.",
+  "could_break": "A job that needs more, or that uses an expired token, fails.",
+  "lockout": "A release job stops when its token expires or has too little access.",
+  "way_back": "Before: note which jobs use which token. After: make a new token with the access the job needs.",
+  "check": "Open your profile picture, then Access Tokens.",
+  "ours": [
+    "existing",
+    "lockout",
+    "could_break",
+    "way_back",
+    "check"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout",
+        "could_break"
+      ],
+      "quote": "Set a token expiration date",
+      "from": "vendor",
+      "source_name": "npm Docs, About access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          36,
+          36
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "lockout",
+        "could_break"
+      ],
+      "quote": "Select between Read-only or Read and write access.",
+      "from": "vendor",
+      "source_name": "npm Docs, About access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Under Select Packages, select either:",
+      "from": "vendor",
+      "source_name": "npm Docs, Creating and viewing access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/creating-and-viewing-access-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/creating-and-viewing-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Do not set Bypass 2FA to true if a package or organization requires fully enforced 2FA.",
+      "from": "vendor",
+      "source_name": "npm Docs, About access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          45,
+          45
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit",
+        "existing"
+      ],
+      "quote": "In some cases, there may be a delay of up to an hour before a token is successfully revoked.",
+      "from": "vendor",
+      "source_name": "npm Docs, Revoking access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/revoking-access-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/revoking-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          45,
+          45
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, About access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+      "read": "2026-12-28",
+      "quote": "The Bypass 2FA capability applies to tokens with write access and is set to false by default at token creation.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          45,
+          45
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default",
+        "lockout",
+        "could_break"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, About access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+      "read": "2026-12-28",
+      "quote": "You can set how long your token is valid for, at least one day in the future.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          41,
+          41
+        ]
+      }
+    },
+    {
+      "supports": [
+        "who",
+        "existing"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Revoking access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/revoking-access-tokens.mdx",
+      "read": "2026-12-28",
+      "quote": "You can revoke any token you have created, including granular access tokens.",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/revoking-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Creating and viewing access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/creating-and-viewing-access-tokens.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/creating-and-viewing-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2"
+      },
+      "where": "Creating granular access tokens on the website"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "from": "vendor",
+      "source_name": "npm Docs, Revoking access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/revoking-access-tokens.mdx",
+      "read": "2026-12-28",
+      "where": "Revoking tokens on the website",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/revoking-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2"
+      }
+    }
+  ]
+}

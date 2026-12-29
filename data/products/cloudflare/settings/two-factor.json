@@ -1,0 +1,188 @@
+{
+  "name": "Turn on a second sign-in step for Cloudflare",
+  "effect": "entry",
+  "limits": [],
+  "default": "The vendor doesn't say",
+  "recommended": "Add two security keys or an authenticator app, save the backup codes, and don't rely on email codes. A Super Administrator can require it for all members.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Cloudflare's pages name no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Each person for themselves. A Super Administrator can require it for all members.",
+  "existing": "The vendor doesn't say",
+  "could_break": "Recovery waits 24 hours or more, and device checks take three to five days, if you lose every second step and backup code.",
+  "lockout": "You can be locked out if your email address isn't verified, or if you lose your devices and backup codes.",
+  "way_back": "Before: verify your email address, save backup codes and add two methods. After: use a backup code, or Cloudflare's account recovery.",
+  "check": "Open My Profile, then Authentication.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We recommend that all Cloudflare user account holders enable two-factor authentication (2FA) to keep your accounts secure.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Enable 2FA",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/partials/support/2fa-enable.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/partials/support/2fa-enable.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "supports": [
+        "reach",
+        "limit",
+        "who"
+      ],
+      "quote": "Super Administrators can turn on 2FA Enforcement to require all members to enable 2FA.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Enable 2FA",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/partials/support/2fa-enable.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/partials/support/2fa-enable.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "Email 2FA works by sending you a TOTP code to your email address.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Two-factor authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/2fa.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/2fa.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          102,
+          102
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "To avoid being locked out of your account, be sure to generate and save your recovery codes.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Two-factor authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/2fa.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/2fa.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          82,
+          82
+        ]
+      }
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Self-serve recovery preserves existing email authentication and may enroll eligible profiles in email authentication.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Account recovery",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/account-recovery.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/account-recovery.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          126,
+          126
+        ]
+      }
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "If you do not verify your email address first, you may lock yourself out of your account.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Enable 2FA",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/partials/support/2fa-enable.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/partials/support/2fa-enable.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "Cloudflare recommends configuring multiple security keys.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Two-factor authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/2fa.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/2fa.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          30,
+          30
+        ]
+      }
+    },
+    {
+      "supports": [
+        "could_break",
+        "way_back"
+      ],
+      "where": "Recover with device-cookie verification; Wait for recovery to complete",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Account recovery",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/account-recovery.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/account-recovery.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    },
+    {
+      "supports": [
+        "way_back",
+        "check"
+      ],
+      "where": "Configure TOTP mobile application authentication; Use a backup code",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Two-factor authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/2fa.mdx",
+      "read": "2026-12-28",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/2fa.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464"
+      }
+    }
+  ]
+}

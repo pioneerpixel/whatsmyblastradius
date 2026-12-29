@@ -1,0 +1,56 @@
+{
+  "from": "microsoft-365",
+  "to": "entra",
+  "type": "same-account",
+  "needs": [
+    "microsoft-365/login-admin"
+  ],
+  "gives": [
+    "entra/login-directory",
+    "entra/login-azure"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your Microsoft 365 Global Administrator login can manage Microsoft Entra and take over Azure access.",
+  "after": "Whoever signs in with the administrator account still has this.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Start with the Global Administrator role because a Global Administrator has the same permissions across all cloud services for which your organization has subscribed.",
+      "from": "vendor",
+      "source_name": "Microsoft Entra docs, Securing privileged access for hybrid and cloud deployments",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/entra-docs",
+        "file": "docs/identity/role-based-access-control/security-planning.md",
+        "commit": "5b3ca46fb2802487785c9b34b25b6c37a13bcaba",
+        "lines": [
+          88,
+          88
+        ]
+      }
+    },
+    {
+      "supports": [
+        "reach",
+        "link"
+      ],
+      "quote": "When you elevate your access, you are assigned the User Access Administrator role in Azure at root scope (/).",
+      "from": "vendor",
+      "source_name": "Azure docs, Elevate access to manage all Azure subscriptions and management groups",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/elevate-access-global-admin.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          35,
+          35
+        ]
+      }
+    }
+  ]
+}

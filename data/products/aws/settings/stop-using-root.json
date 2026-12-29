@@ -1,0 +1,143 @@
+{
+  "name": "Stop using the root user for everyday work",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "login-root-only",
+      "to": "removed"
+    }
+  ],
+  "default": "A new account starts with the root user, which has access to everything.",
+  "recommended": "Make a separate administrator for everyday work. Keep the root login apart, with an email address used for nothing else, and use it only for tasks that need it.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "AWS's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The root user",
+  "undo": "The root user is a separate login with its own email address and password. The everyday administrator can't do the root-only tasks.",
+  "existing": "Delete any access keys made for the root user.",
+  "could_break": "Tasks such as closing a standalone account then need the root login.",
+  "lockout": null,
+  "way_back": "You can still sign in as the root user.",
+  "check": "Watch for root user sign-ins, for example with alerts.",
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "We strongly recommend that you don't use the root user for your everyday tasks and that you follow the root user best practices for your AWS account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "However, you can perform the tasks listed below only when you sign in as the root user of an account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "When you first create an Amazon Web Services (AWS) account, you begin with a single sign-in identity that has complete access to all AWS services and resources in the account.",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "The email address used for the root user should not be used for other purposes.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Root user best practices for your AWS account",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "quote": "The email address and password that you used to create your AWS account are the credentials you use to sign in as your root user.",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "undo"
+      ],
+      "quote": "However, you can perform the tasks listed below only when you sign in as the root user",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "where": "Don't create access keys for the root user",
+      "from": "vendor",
+      "source_name": "AWS documentation, Root user best practices for your AWS account",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "quote": "The email address and password that you used to create your AWS account are the credentials you use to sign in as your root user.",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Tasks that require root user credentials",
+      "from": "vendor",
+      "source_name": "AWS documentation, AWS account root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "Monitor access and usage",
+      "from": "vendor",
+      "source_name": "AWS documentation, Root user best practices for your AWS account",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing"
+      ],
+      "quote": "You can use the AWS Management Console, the AWS CLI or the AWS API to delete the root user access keys.",
+      "from": "vendor",
+      "source_name": "AWS documentation, Delete access keys for the root user",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user_manage_delete-key.html",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

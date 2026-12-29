@@ -1,0 +1,100 @@
+{
+  "name": "Require two-factor authentication in Slack",
+  "effect": "entry",
+  "limits": [],
+  "default": "Members don't have to use it. Owners and admins on paid plans must use it already.",
+  "recommended": "Require members to set up two-factor authentication. Owners and admins on paid plans already must use it.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Slack's page says it is available on all plans. Blocking text message codes needs a paid plan."
+  },
+  "audience": "organizations",
+  "who": "A Workspace Owner",
+  "existing": "People signed in have 24 hours to set it up, then they are signed out until they do.",
+  "could_break": "Anybody who doesn't set it up within 24 hours is signed out until they do.",
+  "lockout": "Somebody who can't complete the second step can't sign in.",
+  "way_back": "Before: save your backup codes. After: an owner or admin can turn 2FA off for a person. Only the Primary Owner can do it for an owner. The page names no one else.",
+  "check": "In Admin, open Workspace settings, then People. Click Filter and check Two-factor (2FA) below Authentication.",
+  "evidence": [
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "Owners and admins on paid plans are required to use 2FA when signing in to Slack even if they haven’t enabled mandatory 2FA.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Mandatory workspace two-factor authentication",
+      "url": "https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout",
+        "existing",
+        "could_break"
+      ],
+      "quote": "People who don't set up 2FA within 24 hours will be signed out of Slack and prompted to set up 2FA before they can sign in again.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Mandatory workspace two-factor authentication",
+      "url": "https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "where": "Turn on mandatory 2FA",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Mandatory workspace two-factor authentication",
+      "url": "https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "plan",
+        "who"
+      ],
+      "where": "Who can use this feature?",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Mandatory workspace two-factor authentication",
+      "url": "https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "check"
+      ],
+      "where": "See who has 2FA set up",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Mandatory workspace two-factor authentication",
+      "url": "https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Restore access for people who are locked out",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Mandatory workspace two-factor authentication",
+      "url": "https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back"
+      ],
+      "where": "Backup codes",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Set up two-factor authentication",
+      "url": "https://slack.com/help/articles/204509068-Set-up-two-factor-authentication",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

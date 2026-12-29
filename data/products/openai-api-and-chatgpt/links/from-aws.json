@@ -1,0 +1,55 @@
+{
+  "from": "aws",
+  "to": "openai-api-and-chatgpt",
+  "type": "workload-identity",
+  "needs": [
+    "aws/login-everything",
+    "aws/staff-admin",
+    "aws/login-assigned",
+    "aws/key-root",
+    "aws/key-long-lived",
+    "aws/app-role"
+  ],
+  "gives": [
+    "openai-api-and-chatgpt/app-outside"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "openai-api-and-chatgpt/name-the-outside-system"
+      ],
+      "limits": [
+        {
+          "thing": "openai-api-and-chatgpt/app-outside",
+          "to": {
+            "smaller": "Only workloads that match the mapping can use it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker who controls the AWS role you trusted may use your OpenAI API access.",
+  "after": "What the mapping names keeps its access, so whoever can change it still reaches the OpenAI API.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "AWS outbound identity federation: Exchange an AWS STS-issued OIDC JWT from GetWebIdentityToken for a short-lived OpenAI access token.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation for AWS",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/aws",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Matching on the exact sub claim provides the strongest isolation for AWS outbound identity federation.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Workload identity federation for AWS",
+      "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/aws",
+      "read": "2026-12-26"
+    }
+  ]
+}

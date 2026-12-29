@@ -1,0 +1,66 @@
+{
+  "name": "Require admin approval before people add apps",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-installed",
+      "to": {
+        "smaller": "Apps an administrator approves can still be added and reach what they are allowed to."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Require a Marketplace administrator to pre-approve apps. Then remove added apps you don't want.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "The vendor's page names no plan."
+  },
+  "audience": "organizations",
+  "who": "A Zoom App Marketplace administrator",
+  "undo": "A user can't approve an app for the account. A Marketplace administrator does.",
+  "existing": "The vendor doesn't say",
+  "could_break": "People can't add a new app until an administrator approves it.",
+  "lockout": null,
+  "way_back": "A Marketplace administrator can approve the app a person asked for.",
+  "check": "The vendor doesn't say",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A Zoom account may require an app be pre-approved by a Marketplace admin before the end user may authorize it.",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, End user authorization",
+      "url": "https://developers.zoom.us/docs/integrations/end-user-auth.md",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "All apps made available to end users must provide the proper ability for users to remove or deauthorize the app and receive deauthorization notifications from Zoom.",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, End user authorization",
+      "url": "https://developers.zoom.us/docs/integrations/end-user-auth.md",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "undo",
+        "could_break",
+        "way_back"
+      ],
+      "where": "Pre-approval request flow for users",
+      "from": "vendor",
+      "source_name": "Zoom Developer Docs, End user authorization",
+      "url": "https://developers.zoom.us/docs/integrations/end-user-auth.md"
+    }
+  ],
+  "ours": [
+    "way_back",
+    "could_break"
+  ]
+}

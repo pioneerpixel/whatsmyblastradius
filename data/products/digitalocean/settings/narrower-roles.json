@@ -1,0 +1,89 @@
+{
+  "name": "Give coworkers a narrower or custom team role",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-full",
+      "to": {
+        "smaller": "What the coworker's new role allows stays within reach."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give coworkers a read-only role, or a custom role with only what their work needs.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Custom roles are free on DigitalOcean"
+  },
+  "audience": "organizations",
+  "who": "A team owner",
+  "undo": "Team owners change roles. A coworker who isn't an owner can't give the old role back.",
+  "existing": "Change the role of people already on the team. Their tokens lose removed rights too. The vendor doesn't say so for storage keys, so replace those.",
+  "could_break": "New products are not added to custom roles until you edit them.",
+  "lockout": "Work or deploys that need a right the role lacks are refused. Existing tokens lose the removed rights too.",
+  "way_back": "Before: note each person's role. After: an owner changes the role again.",
+  "check": "The team's membership table lists everybody's role.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "A custom role is a new role you can create on a team that includes only the permissions you choose.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, Teams Custom Roles",
+      "url": "https://docs.digitalocean.com/platform/teams/roles/custom/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit",
+        "who",
+        "undo"
+      ],
+      "quote": "Owners can invite new people to a team, resend or revoke team invitations, change roles, and remove existing team members.",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Manage Team Membership",
+      "url": "https://docs.digitalocean.com/platform/teams/how-to/manage-membership/",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "plan",
+        "could_break"
+      ],
+      "where": "Teams Custom Roles (opening paragraphs); Considerations for Custom Roles",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, Teams Custom Roles",
+      "url": "https://docs.digitalocean.com/platform/teams/roles/custom/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing",
+        "lockout"
+      ],
+      "where": "Create a Personal Access Token: Scopes",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Create a Personal Access Token",
+      "url": "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back",
+        "check"
+      ],
+      "where": "View Team Membership; Modify Existing Members",
+      "from": "vendor",
+      "source_name": "DigitalOcean Docs, How to Manage Team Membership",
+      "url": "https://docs.digitalocean.com/platform/teams/how-to/manage-membership/",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "existing",
+    "lockout",
+    "way_back"
+  ]
+}

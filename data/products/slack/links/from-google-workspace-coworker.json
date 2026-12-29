@@ -1,0 +1,37 @@
+{
+  "from": "google-workspace",
+  "to": "slack",
+  "type": "sso",
+  "needs": [
+    "google-workspace/staff-account"
+  ],
+  "gives": [
+    "slack/staff-account",
+    "slack/staff-public"
+  ],
+  "cuts": [],
+  "before": "If you connected them with company sign-in (SSO, a paid plan), an attacker with a coworker's Google login may sign in to Slack as that coworker.",
+  "after": "Slack turns its own second step off for a connected account, going by Slack's page. Protect the Google login with its 2-Step Verification.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Google Workspace single sign-on (SSO) lets all members of your workspace sign in to Slack using their Google accounts.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Google Workspace single sign-on",
+      "url": "https://slack.com/help/articles/204078066-Google-Workspace-single-sign-on",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "2FA in Slack will be turned off when a member connects, or binds, their SSO account.",
+      "from": "vendor",
+      "source_name": "Slack Help Center, Mandatory workspace two-factor authentication",
+      "url": "https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication",
+      "read": "2026-12-26"
+    }
+  ]
+}

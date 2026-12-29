@@ -1,0 +1,40 @@
+{
+  "from": "github",
+  "to": "discord",
+  "type": "webhook",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code"
+  ],
+  "gives": [
+    "discord/key-webhook"
+  ],
+  "cuts": [],
+  "before": "If you connected them with a GitHub webhook, an attacker who acts in the repository can get GitHub to post about it in your channel.",
+  "after": "The webhook still posts the events you chose. Choose only the events you need.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "[Add a new webhook](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks) to your GitHub repo (in the repo's settings), and use this endpoint as the \"Payload URL.\"",
+      "from": "vendor",
+      "source_name": "Discord Developer Docs, Webhook Resource",
+      "url": "https://github.com/discord/discord-api-docs/blob/391bea74b9b5850901ccc1c61443f7adf31ce5d1/developers/resources/webhook.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "discord/discord-api-docs",
+        "file": "developers/resources/webhook.mdx",
+        "commit": "391bea74b9b5850901ccc1c61443f7adf31ce5d1",
+        "lines": [
+          278,
+          278
+        ]
+      }
+    }
+  ]
+}

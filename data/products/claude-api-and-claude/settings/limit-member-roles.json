@@ -1,0 +1,88 @@
+{
+  "name": "Give Claude Console members only the role they need",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "staff-keys",
+      "to": {
+        "smaller": "With the user role they can still use the playground (the test page in the Console)."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Give the user role to people who don't need API keys, in the organization and in each workspace. Delete the keys they made earlier.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "Anthropic's page names no paid plan"
+  },
+  "audience": "organizations",
+  "who": "An organization admin",
+  "undo": "Only an admin manages users, so the person can't give the role back to themselves.",
+  "existing": "The vendor doesn't say",
+  "could_break": "The person can no longer make keys or call the API with their own key.",
+  "lockout": "A program that runs on the person's own key can stop.",
+  "way_back": "Before: ask an admin to move programs to a service account key. After: an admin can give the role back.",
+  "check": "Open the members list in the Claude Console and each workspace's members.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Use playground only",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workspaces",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Can do all of the preceding, plus manage users",
+      "from": "vendor",
+      "source_name": "Claude Docs, Admin API",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "who",
+        "undo",
+        "way_back"
+      ],
+      "where": "Organization roles and permissions; Organization members",
+      "from": "vendor",
+      "source_name": "Claude Docs, Admin API",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "lockout",
+        "could_break"
+      ],
+      "where": "Select a workspace; Who can create which key",
+      "from": "vendor",
+      "source_name": "Claude Docs, Developer API keys",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "check"
+      ],
+      "where": "Managing workspaces: Add members to a workspace",
+      "from": "vendor",
+      "source_name": "Claude Docs, Workspaces",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces"
+    }
+  ],
+  "ours": [
+    "lockout",
+    "way_back",
+    "could_break",
+    "check"
+  ]
+}

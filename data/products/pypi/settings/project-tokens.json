@@ -1,0 +1,98 @@
+{
+  "name": "Use PyPI tokens limited to one project",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-token",
+      "to": {
+        "smaller": "Stays: uploading new versions of the project that the token is limited to."
+      }
+    }
+  ],
+  "default": "A token can be for the whole account or for one project. You choose when you make it.",
+  "recommended": "Replace each account-wide token with one limited to the project it uploads, then delete the old account-wide token in your account settings.",
+  "advice_from": "vendor",
+  "plan": {
+    "needs": "none",
+    "note": "PyPI's pages name no paid plan for this."
+  },
+  "audience": "everyone",
+  "who": "The owner of the token",
+  "existing": "The vendor doesn't say",
+  "could_break": "An upload that uses a project token for another project fails.",
+  "lockout": "An upload still using the deleted token fails, so a release can stop until it has the new token.",
+  "way_back": "Before: put the new token where uploads run and try it. After: make a new token in your account settings.",
+  "check": "The vendor doesn't say",
+  "ours": [
+    "lockout",
+    "could_break",
+    "way_back"
+  ],
+  "evidence": [
+    {
+      "supports": [
+        "recommendation"
+      ],
+      "quote": "When using an API token from a CI provider, we recommend scoping the token down to the minimum necessary projects.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Publishing to PyPI",
+      "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "default",
+        "could_break"
+      ],
+      "quote": "Alternatively, you can limit a token's scope to a specific project.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Publishing to PyPI",
+      "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "reach"
+      ],
+      "quote": "PyPI's normal API tokens are long-lived, meaning that an attacker who compromises a package's release token can use it until its legitimate user notices and manually revokes it.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Publishing to PyPI with a Trusted Publisher",
+      "url": "https://docs.pypi.org/trusted-publishers/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit",
+        "who",
+        "way_back"
+      ],
+      "quote": "In your account settings, go to the API tokens section and select \"Add API token\"",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Publishing to PyPI",
+      "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "quote": "You can create a token for an entire PyPI account, in which case, the token will work for all projects associated with that account.",
+      "from": "vendor",
+      "source_name": "PyPI Docs, Publishing to PyPI",
+      "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "lockout",
+        "way_back"
+      ],
+      "quote": "Set your password to the token value, including the pypi- prefix",
+      "source_name": "PyPI Docs, Publishing to PyPI",
+      "url": "https://docs.pypi.org/publishing/publishing-to-pypi/",
+      "from": "vendor",
+      "read": "2026-12-28"
+    }
+  ]
+}

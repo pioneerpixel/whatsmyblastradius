@@ -1,0 +1,27 @@
+---
+import { outgoing, sourceLink } from "../../lib/links.ts";
+import { licenseOf } from "../../lib/licenses.ts";
+import type { Evidence } from "../../lib/schema.ts";
+import { longDate } from "../lib/build.ts";
+
+interface Props {
+  list: Evidence[];
+  adviceLabel?: string | undefined;
+}
+const { list, adviceLabel } = Astro.props;
+const licenses = list.map((e) => licenseOf(e.url));
+const whose = { vendor: "The vendor's words", "vendor-files": "The vendor's words, from its open files", "us-government": "A US government source", checker: adviceLabel ?? "A checking tool's words" };
+const about = { reach: "what it reaches", limit: "what it limits", default: "the default", recommendation: "the recommendation", plan: "the plan", lockout: "lockout", link: "the connection", who: "who can change it", existing: "existing access", could_break: "what it could break", way_back: "the way back", check: "how to check it", undo: "why it can't be switched back" };
+---
+<ul class="sources">
+  {list.map((e, i) => (
+    <li>
+      {e.quote && <blockquote cite={e.url}>{e.quote}</blockquote>}
+      <p class="small">
+        {e.quote ? whose[e.from] : "Linked, not quoted"}, about {e.supports.map((s) => about[s]).join(" and ")}.{" "}
+        <a href={sourceLink(e, "product")} rel="noopener">{e.source_name}</a>{licenses[i] && <Fragment> (<a href={outgoing(licenses[i]!.url, "product")} rel="noopener license">{licenses[i]!.name}</a>)</Fragment>}{e.where && <Fragment>, under "{e.where}"</Fragment>},
+        read {longDate(e.read)}.
+      </p>
+    </li>
+  ))}
+</ul>

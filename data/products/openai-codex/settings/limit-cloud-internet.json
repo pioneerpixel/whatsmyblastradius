@@ -1,0 +1,77 @@
+{
+  "name": "Turn off unrestricted internet in Codex cloud environments",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "app-cloud-network",
+      "to": {
+        "smaller": "Domains you allow, a saved network secret's destinations, package domains if on, and a VPN stay reachable."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "In each cloud environment, turn off Allow unrestricted internet access and add only the domains the work needs.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "Whoever can edit the environment",
+  "existing": "Publish or republish each environment that exists, then check access in a new task.",
+  "could_break": "Setup or tasks fail if they need a domain you didn't allow.",
+  "lockout": "A task that deploys to a domain you didn't allow stops.",
+  "way_back": "Before: note the domains each task needs. After: add the domain and republish.",
+  "check": "Open the environment and look at Network access.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "For restricted access, turn off Allow unrestricted internet access.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Cloud environments",
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environments",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Restricting public internet access doesn’t disable the configured VPN.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Cloud environments",
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environments",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Share within an Enterprise workspace",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Cloud environments",
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environments",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "existing",
+        "way_back",
+        "check",
+        "could_break"
+      ],
+      "where": "Connect to services",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Cloud environments",
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environments",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

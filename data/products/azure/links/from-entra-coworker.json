@@ -1,0 +1,68 @@
+{
+  "from": "entra",
+  "to": "azure",
+  "type": "same-account",
+  "needs": [
+    "entra/staff-account"
+  ],
+  "gives": [
+    "azure/staff-owners"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "azure/fewer-owners"
+      ],
+      "limits": [
+        {
+          "thing": "azure/staff-owners",
+          "to": {
+            "smaller": "The coworkers who stay Owner can still change everything and give access."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by making a coworker Owner in Azure, an attacker with that coworker's work login is Owner there too.",
+  "after": "The coworkers who stay Owner still open Azure with their work login.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "You can assign a role to a user, group, service principal, or managed identity.",
+      "from": "vendor",
+      "source_name": "Azure docs, Steps to assign an Azure role",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/role-assignments-steps.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "You should have a maximum of 3 subscription owners to reduce the potential for breach by a compromised owner.",
+      "from": "vendor",
+      "source_name": "Azure docs, Best practices for Azure RBAC",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "MicrosoftDocs/azure-docs",
+        "file": "articles/role-based-access-control/best-practices.md",
+        "commit": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+        "lines": [
+          31,
+          31
+        ]
+      }
+    }
+  ]
+}

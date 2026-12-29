@@ -1,0 +1,229 @@
+---
+import Base from "../../layouts/Base.astro";
+import Evidence from "../../components/Evidence.astro";
+import Words from "../../components/Words.astro";
+import { analyze, type SmallerRef } from "../../../lib/engine.ts";
+import { settingMarks, settingOrder } from "../../../lib/first.ts";
+import { outgoing } from "../../../lib/links.ts";
+import type { LoadedProduct } from "../../../lib/load.ts";
+import { coveredOnly, WAYS } from "../../../lib/model.ts";
+import { ALWAYS_SAID, CUT_OFF, ifLinks, isUnsaid, linkPhrase, PAID_LINE, REACH_INTRO, shortName, SOME_SETUPS, STAFF_NOTE, STATE_WORD, WAY_LABEL } from "../../../lib/words.ts";
+import { built, data, entry, indexOf, longDate, nameOf, readDate } from "../../lib/build.ts";
+import { settingRows } from "../../lib/words.ts";
+
+export const getStaticPaths = () => data.products.map((product) => ({ params: { id: product.id }, props: { product } }));
+
+const { product } = Astro.props as { product: LoadedProduct };
+const { id, info, settings } = product;
+const listed = entry(id);
+const name = shortName(listed.name);
+const category = data.categories.find((c) => c.id === listed.category)!;
+const compromised = (info.compromised ?? category.compromised).replace(/\.?$/, ".");
+const open = info.open_files;
+const { model, texts, ids } = built;
+
+// Connections between covered products only, and only their things.
+const covered = coveredOnly(data);
+const isCovered = (full: string) => covered.products.some((p) => p.id === full.split("/")[0]);
+const links = covered.products.flatMap((p) => p.links).filter((l) => l.to === id || [l.from].flat().includes(id));
+// Links of the same kind between the same products share one line.
+const titled = new Map<string, typeof links>();
+for (const l of links) {
+  const heading = ifLinks([l.from].flat().map((from) => linkPhrase(l.type, nameOf(from), nameOf(l.to))));
+  titled.set(heading, [...(titled.get(heading) ?? []), l]);
+}
+
+const thingText = (full: string) => `${nameOf(full.split("/")[0]!)}: ${texts.things[ids.things.indexOf(full)]!.text}`;
+/** A setting's name, with the warning where nothing else says it. */
+const warned = (full: string) => {
+  const i = ids.settings.indexOf(full);
+  return `${texts.settings[i]!.name}${model.settings[i]!.lockout ? ` (${CUT_OFF.toLowerCase()})` : ""}`;
+};
+const settingHref = (full: string) => {
+  const [owner, s] = full.split("/");
+  return owner === id ? `#${s}` : `/products/${owner}#${s}`;
+};
+
+const index = indexOf(id);
+const result = analyze(model, [index]);
+const marksOf = settingMarks(model);
+const inOrder = settingOrder(model, result);
+const ways = WAYS.flatMap((way) => {
+  const lines = result.details(index, way).lines;
+  return lines.length ? [{ way, lines }] : [];
+});
+const thingData = (t: number) => info.things.find((x) => `${id}/${x.id}` === ids.things[t])!;
+const staysOf = (ref: SmallerRef) => ("setting" in ref ? texts.settings[ref.setting]!.limits[ref.limit] : texts.links[ref.link]!.cuts[ref.cut]![ref.limit]);
+const at = (s: string) => ids.settings.indexOf(`${id}/${s}`);
+const together = (i: number) => [...new Set(model.settings[i]!.limits.flatMap((l) => l.with))].map((x) => ids.settings[x]!).map(warned);
+
+const title = `${name}: what an attacker could reach`;
+const description = `If ${name} is compromised: what is within reach, which settings shrink it, and the source's exact words.`;
+const path = `/products/${id}`;
+const url = new URL(path, Astro.site).href;
+const modified = readDate(id);
+const h1 = `If ${name} is compromised`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [["Home", "/"], ["Products", "/products"], [name, path]].map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: new URL(p!, Astro.site).href })),
+  },
+  { "@context": "https://schema.org", "@type": "TechArticle", headline: h1, url, dateModified: modified },
+];
+// "AWS" is also known by its long name.
+const otherNames = [...(listed.name.startsWith(name) ? [] : [listed.name.replace(/ \(.*/, "")]), ...listed.other_names].join(", ");
+const allText = [
+  "compromised",
+  compromised,
+  info.names_note,
+  ...info.things.flatMap((t) => [t.text, t.when_note]),
+  ...settings.flatMap((s) => [s.name, s.recommended, s.default, s.could_break, s.existing]),
+  ...links.flatMap((l) => [l.before, l.after]),
+].join(" ");
+---
+<Base {title} {description} {path} kind="product" {jsonLd}>
+  <nav aria-label="Breadcrumb" class="crumbs">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/products">Products</a></li>
+      <li aria-current="page">{name}</li>
+    </ol>
+  </nav>
+  <h1>{h1}</h1>
+  <p>Your login here: {compromised} Sources read up to {longDate(modified)}.</p>
+  {(listed.who_for || info.names_note || otherNames) && <p class="small">{listed.who_for && `${listed.who_for}. `}{info.names_note ?? (otherNames && `Also known as ${otherNames}.`)}</p>}
+  {open && (
+    <div class="notice">
+      <p><strong>This page is built from files the vendor publishes under an open license, not from its documentation.</strong></p>
+      <p>License: {open.license}. <a href={outgoing(open.repository, "product")} rel="noopener">The files</a>.</p>
+      <p>What the files leave open: {open.leaves_open}</p>
+    </div>
+  )}
+  {info.evidence && (info.names_note || open) && <details class="row"><summary><span class="text">Sources for these notes</span></summary><div class="body"><Evidence list={info.evidence} /></div></details>}
+  <p><a class="button" href={`/#1.${listed.code}`}>Check it with your other products</a></p>
+  <p class="small">{ALWAYS_SAID}</p>
+
+  <section id="reach">
+    <h2>What an attacker could reach</h2>
+    <p class="small">{REACH_INTRO}</p>
+    {ways.map(({ way, lines }) => (
+      <section>
+        <h3>{WAY_LABEL[way][0]!.toUpperCase() + WAY_LABEL[way].slice(1)}</h3>
+        {way === "staff" && <p class="small">{STAFF_NOTE}</p>}
+        <ul class="rows">
+          {lines.map((l) => {
+            const t = thingData(l.thing);
+            return (
+              <li data-state={l.after}>
+                <details class="row">
+                  <summary>
+                    <span class="mark" aria-hidden="true"></span>
+                    <span class="text">
+                      {t.text}
+                      {t.whole && <Fragment> <span class="tag">Whole account</span></Fragment>}
+                      {t.when !== "default" && <Fragment> <span class="tag">{SOME_SETUPS}</span></Fragment>}
+                      {l.paidOnly && <Fragment> <span class="tag">{PAID_LINE}</span></Fragment>}
+                    </span>
+                    <span class="state">{STATE_WORD[l.after]}</span>
+                  </summary>
+                  <div class="body">
+                    {t.when_note && <p>{t.when_note}</p>}
+                    {[...new Set(l.smaller.map(staysOf))].map((s) => <p>What stays: {s}</p>)}
+                    <Evidence list={t.evidence} />
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </section>
+
+  <section id="settings">
+    <h2>What to change</h2>
+    {info.settings_note && <p>{info.settings_note}</p>}
+    <ul class="rows">
+      {inOrder.map((i) => {
+        const s = settings.find((x) => at(x.id) === i)!;
+        return (
+          <li>
+            <details class="row" id={s.id}>
+              <summary>
+                <h3 class="text">
+                  {s.name}
+                  {marksOf([i]).map((m) => <Fragment> <span class={m === CUT_OFF ? "tag cut" : "tag"}>{m}</span></Fragment>)}
+                </h3>
+              </summary>
+              <div class="body">
+                <dl>
+                  {settingRows(texts.settings[i]!, together(i)).map(([label, value]) => (
+                    <div class={label === CUT_OFF ? "cut" : undefined}><dt>{label}</dt><dd>{value}</dd></div>
+                  ))}
+                  {!isUnsaid(s.default) && <div><dt>Vendor's default</dt><dd>{s.default}</dd></div>}
+                  {s.limits.length > 0 && (
+                    <div>
+                      <dt>What it limits</dt>
+                      <dd>
+                        <ul>
+                          {s.limits.map((l) => (
+                            <li>
+                              {info.things.find((t) => t.id === l.thing)!.text}: <strong>{STATE_WORD[l.to === "removed" ? "gone" : "smaller"]}</strong>.
+                              {l.to !== "removed" && ` ${l.to.smaller}`}
+                              {l.with && ` Only together with: ${l.with.map((x) => warned(`${id}/${x}`)).join(", ")}.`}
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  )}
+                  {s.undo && <div><dt>Why it can't just be switched back</dt><dd>{s.undo}</dd></div>}
+                </dl>
+                <Evidence list={s.evidence} adviceLabel={s.advice_label} />
+              </div>
+            </details>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section id="connections">
+    <h2>Connections to other products</h2>
+    {info.links_note && <p>{info.links_note}</p>}
+    {links.length === 0 && <p>None is listed for {name}. That doesn't mean there is none.</p>}
+    <ul class="rows">
+      {[...titled].map(([heading, same]) => (
+        <li>
+          <details class="row">
+            <summary><span class="text">{heading}</span></summary>
+            <div class="body">
+              {same.map((l) => (
+                <Fragment>
+                  <p><strong>Before:</strong> {l.before}</p>
+                  <p><strong>After:</strong> {l.after}</p>
+                  {l.needs.some(isCovered) && <p>Needs one of these: {l.needs.filter(isCovered).map(thingText).join("; ")}.</p>}
+                  {l.gives.length > 0 && <p>Then within reach: {l.gives.map(thingText).join("; ")}.</p>}
+                  {l.cuts.map((c) => (
+                    <p>
+                      Cut by {c.settings.map((s, i) => <Fragment>{i > 0 && " and "}<a href={settingHref(s)}>{warned(s)}</a></Fragment>)}:{" "}
+                      {c.limits.map((x) => (x.to === "removed" ? `${thingText(x.thing)}: no longer reached through this connection.` : x.to.smaller)).join(" ")}
+                    </p>
+                  ))}
+                  <p>{[...[l.from].flat(), l.to].filter((e) => e !== id).map((e) => <a href={`/products/${e}`} class="other">{nameOf(e)}</a>)}</p>
+                  <Evidence list={l.evidence} />
+                </Fragment>
+              ))}
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Words text={allText} />
+</Base>
+<script>
+  import "../../scripts/site.ts";
+</script>

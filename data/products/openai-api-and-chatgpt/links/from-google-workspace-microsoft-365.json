@@ -1,0 +1,42 @@
+{
+  "from": [
+    "google-workspace",
+    "microsoft-365"
+  ],
+  "to": "openai-api-and-chatgpt",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account",
+    "microsoft-365/login-account"
+  ],
+  "gives": [
+    "openai-api-and-chatgpt/login-account"
+  ],
+  "cuts": [],
+  "before": "If you connected them, an attacker with your Google or Microsoft login may sign in to ChatGPT as you and read your chats.",
+  "after": "This stays as it is. OpenAI's page says ChatGPT doesn't require its own second step with a Google or Microsoft sign-in.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If you use a social login provider (Google, Microsoft, Apple), you aren’t required to enable MFA on your ChatGPT account, but you can set it up with your social login provider.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-26",
+      "for": "google-workspace"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "If you use a social login provider (Google, Microsoft, Apple), you aren’t required to enable MFA on your ChatGPT account, but you can set it up with your social login provider.",
+      "from": "vendor",
+      "source_name": "ChatGPT Learn, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-26",
+      "for": "microsoft-365"
+    }
+  ]
+}

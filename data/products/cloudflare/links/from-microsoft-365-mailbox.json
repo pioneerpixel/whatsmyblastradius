@@ -1,0 +1,121 @@
+{
+  "from": "microsoft-365",
+  "to": "cloudflare",
+  "type": "email-reset",
+  "needs": [
+    "microsoft-365/login-account",
+    "microsoft-365/app-all-mailboxes"
+  ],
+  "gives": [
+    "cloudflare/login-everything",
+    "cloudflare/login-members",
+    "cloudflare/login-transfer"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "cloudflare/two-factor"
+      ],
+      "limits": [
+        {
+          "thing": "cloudflare/login-everything",
+          "to": {
+            "smaller": "An attacker who also has your second step, or an emailed code as that step, still gets in."
+          }
+        },
+        {
+          "thing": "cloudflare/login-members",
+          "to": {
+            "smaller": "An attacker who also has your second step, or an emailed code as that step, still gets in."
+          }
+        },
+        {
+          "thing": "cloudflare/login-transfer",
+          "to": {
+            "smaller": "An attacker who also has your second step, or an emailed code as that step, still gets in."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by using this mailbox for your Cloudflare sign-in, an attacker who reads it can set a new Cloudflare password.",
+  "after": "With a security key or authenticator app, the password alone isn't enough to sign in. Recovering a lost second step asks for more than the mailbox, going by Cloudflare's page.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Cloudflare will send an email with instructions to reset your password.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Change password or email",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/change-password-or-email.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/change-password-or-email.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          74,
+          74
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "When you log in to the website, you enter your username, password, and the secret code generated from the authenticator app.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Two-factor authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/2fa.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/2fa.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          66,
+          66
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Email 2FA works by sending you a TOTP code to your email address.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Two-factor authentication",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/2fa.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/2fa.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          102,
+          102
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The email-based methods require access to your sign-in email.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, Account recovery",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/fundamentals/user-profiles/account-recovery.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/fundamentals/user-profiles/account-recovery.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          13,
+          13
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Keep the Codex login in the system's key store",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-login-file",
+      "to": {
+        "smaller": "The login is kept in the operating system's credential store instead of a plain file."
+      }
+    }
+  ],
+  "default": "Codex keeps the login in ~/.codex/auth.json or in the system's credential store.",
+  "recommended": "For the Codex CLI, set cli_auth_credentials_store = \"keyring\" in config.toml.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The person using Codex, or an administrator who enforces it",
+  "existing": "The vendor doesn't say",
+  "could_break": "It fails where the computer has no credential store, and copying the file to a headless machine may not work.",
+  "lockout": "Codex can't store the login where no credential store is available.",
+  "way_back": "Before: check that the computer has a credential store. After: set the option back to auto or file.",
+  "check": "Look for cli_auth_credentials_store in config.toml, and for ~/.codex/auth.json.",
+  "evidence": [
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Use cli_auth_credentials_store to control where the Codex CLI stores cached credentials:",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "lockout"
+      ],
+      "quote": "keyring stores credentials in your operating system credential store and fails if it is unavailable.",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "default"
+      ],
+      "where": "Login caching",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "who"
+      ],
+      "where": "Credential storage",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "way_back",
+        "check"
+      ],
+      "where": "Credential storage",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "could_break"
+      ],
+      "where": "Fallback: Authenticate locally and copy your auth cache",
+      "from": "vendor",
+      "source_name": "Codex docs, Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "read": "2026-12-28"
+    }
+  ],
+  "ours": [
+    "could_break",
+    "way_back",
+    "check"
+  ]
+}

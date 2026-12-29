@@ -1,0 +1,60 @@
+{
+  "from": "github-copilot",
+  "to": "github",
+  "type": "same-account",
+  "needs": [
+    "github-copilot/login-agent"
+  ],
+  "gives": [
+    "github/app-propose-code"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "github/main-branch-rules"
+      ],
+      "limits": [
+        {
+          "thing": "github/app-propose-code",
+          "to": {
+            "smaller": "The agent's branch and pull requests stay. Your branch rules apply to it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, an attacker using your Copilot cloud agent can have code read and changes pushed in your repositories.",
+  "after": "The agent pushes to one branch and can't approve or merge its own pull request.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Copilot cloud agent is an autonomous agent that has access to your code and can push changes to your repository.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Risks and mitigations for GitHub Copilot cloud agent",
+      "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "The agent is also subject to any branch protections and required checks for the working repository.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Risks and mitigations for GitHub Copilot cloud agent",
+      "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Copilot cloud agent cannot mark its pull requests as \"Ready for review\" and cannot approve or merge a pull request.",
+      "from": "vendor",
+      "source_name": "GitHub Docs, Risks and mitigations for GitHub Copilot cloud agent",
+      "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
+      "read": "2026-12-28"
+    }
+  ]
+}

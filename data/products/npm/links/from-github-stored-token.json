@@ -1,0 +1,74 @@
+{
+  "from": "github",
+  "to": "npm",
+  "type": "token",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code",
+    "github/staff-workflow-secrets"
+  ],
+  "gives": [
+    "npm/key-token"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "npm/disallow-tokens"
+      ],
+      "limits": [
+        {
+          "thing": "npm/key-token",
+          "to": {
+            "smaller": "Packages set to disallow tokens can't be published with it. Other packages stay open."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by storing an npm token in GitHub, an attacker who can change the code a workflow runs may get that token.",
+  "after": "The token keeps its other rights until you delete it.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "For example, GitHub Actions provides the ability to store secrets, such as access tokens, that you can then use to authenticate.",
+      "from": "vendor",
+      "source_name": "npm Docs, About access tokens",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/integrations/integrating-npm-with-external-services/about-access-tokens.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Granular access tokens cannot be used to publish packages, regardless of their bypass 2FA setting.",
+      "from": "vendor",
+      "source_name": "npm Docs, Requiring 2FA for package publishing",
+      "url": "https://github.com/npm/documentation/blob/c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2/content/packages-and-modules/securing-your-code/requiring-2fa-for-package-publishing-and-settings-modification.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "npm/documentation",
+        "file": "content/packages-and-modules/securing-your-code/requiring-2fa-for-package-publishing-and-settings-modification.mdx",
+        "commit": "c8e4e53da08b6b95f1d660b89ceaa7e2f182e1f2",
+        "lines": [
+          40,
+          40
+        ]
+      }
+    }
+  ]
+}

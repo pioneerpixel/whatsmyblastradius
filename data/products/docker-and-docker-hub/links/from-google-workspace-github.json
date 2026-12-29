@@ -1,0 +1,61 @@
+{
+  "from": [
+    "google-workspace",
+    "github"
+  ],
+  "to": "docker-and-docker-hub",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account",
+    "github/login-account"
+  ],
+  "gives": [
+    "docker-and-docker-hub/login-account",
+    "docker-and-docker-hub/login-org"
+  ],
+  "cuts": [],
+  "before": "If you connected them, or your Docker account uses the same email address, an attacker with your Google or GitHub login may sign in to Docker as you.",
+  "after": "The same email address is enough to connect the provider again. Docker's pages don't say whether two-factor authentication applies.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Create an account with Google or GitHub.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Create a Docker account",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/accounts/individual/create-account.md",
+      "read": "2026-12-26",
+      "for": "google-workspace",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/accounts/individual/create-account.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          51,
+          51
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Choose a Google or GitHub account that uses the same email address as your Docker account, then finish the provider sign-in.",
+      "from": "vendor",
+      "source_name": "Docker Docs, Manage your account",
+      "url": "https://github.com/docker/docs/blob/5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60/content/manuals/accounts/individual/manage-account.md",
+      "read": "2026-12-26",
+      "for": "github",
+      "repo": {
+        "repository": "docker/docs",
+        "file": "content/manuals/accounts/individual/manage-account.md",
+        "commit": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+        "lines": [
+          91,
+          92
+        ]
+      }
+    }
+  ]
+}

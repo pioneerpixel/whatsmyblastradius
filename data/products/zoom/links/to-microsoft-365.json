@@ -1,0 +1,63 @@
+{
+  "from": "zoom",
+  "to": "microsoft-365",
+  "type": "oauth-app",
+  "needs": [
+    "zoom/login-account"
+  ],
+  "gives": [
+    "microsoft-365/app-user-data"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "microsoft-365/limit-app-consent"
+      ],
+      "limits": [
+        {
+          "thing": "microsoft-365/app-user-data",
+          "to": {
+            "smaller": "Zoom keeps the calendar access it was given until the token expires or somebody removes it."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them, Zoom holds a token for your Microsoft 365 calendar, and an attacker with your Zoom login may reach calendar data through Zoom.",
+  "after": "A calendar connection you approved stays. A Microsoft 365 administrator can remove Zoom's access.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "This means Zoom stores the refresh token when organizations use OAuth to connect Outlook or Google Calendar to Zoom services.",
+      "from": "vendor",
+      "source_name": "Zoom Technical Library, Zoom Calendaring Endpoints",
+      "url": "https://library.zoom.com/admin-corner/third-party-integrations/zoom-calendaring-integration-explainer/zoom-calendaring-endpoints",
+      "read": "2026-12-28"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Microsoft 365 administrators can remove Zoom’s calendar access from all user accounts by deleting the Zoom application in the Entra ID Enterprise Application portal, and Google Workspace administrators can revoke access using the Google Cloud Platform Console.",
+      "from": "vendor",
+      "source_name": "Zoom Technical Library, Zoom Calendaring Endpoints",
+      "url": "https://library.zoom.com/admin-corner/third-party-integrations/zoom-calendaring-integration-explainer/zoom-calendaring-endpoints",
+      "read": "2026-12-28"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "limit"
+      ],
+      "where": "How long is an OAuth token good for?; Can I revoke an OAuth token or credential?",
+      "from": "vendor",
+      "source_name": "Zoom Technical Library, Zoom Calendaring Endpoints",
+      "url": "https://library.zoom.com/admin-corner/third-party-integrations/zoom-calendaring-integration-explainer/zoom-calendaring-endpoints",
+      "limits": [
+        "microsoft-365/app-user-data"
+      ]
+    }
+  ]
+}

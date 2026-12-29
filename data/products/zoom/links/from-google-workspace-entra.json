@@ -1,0 +1,43 @@
+{
+  "from": [
+    "google-workspace",
+    "entra"
+  ],
+  "to": "zoom",
+  "type": "sso",
+  "needs": [
+    "google-workspace/login-account",
+    "entra/login-account"
+  ],
+  "gives": [
+    "zoom/login-account",
+    "zoom/login-admin"
+  ],
+  "cuts": [],
+  "before": "If you connected them with single sign-on, an attacker with your Google Workspace or Entra login may sign in to Zoom as you.",
+  "after": "Company sign-in stays in place, so whoever controls that login still gets in.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Zoom SSO works with any SAML 2.0 or OIDC identity provider",
+      "from": "vendor",
+      "source_name": "Zoom Technical Library, SSO Field Guide",
+      "url": "https://library.zoom.com/admin-corner/account-and-endpoint-management/sso-field-guide",
+      "read": "2026-12-28",
+      "for": "google-workspace"
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Once configured, users authenticate using their company credentials against your company’s identity provider instead of using alternative authentication methods like Oauth through a third-party app or a direct username and password with Zoom.",
+      "from": "vendor",
+      "source_name": "Zoom Technical Library, SSO Field Guide",
+      "url": "https://library.zoom.com/admin-corner/account-and-endpoint-management/sso-field-guide",
+      "read": "2026-12-28",
+      "for": "entra"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "from": "github",
+  "to": "cloudflare",
+  "type": "token",
+  "needs": [
+    "github/login-code",
+    "github/staff-main-branch",
+    "github/key-classic-token",
+    "github/app-installed-repos",
+    "github/app-workflow-write",
+    "github/app-propose-code",
+    "github/staff-workflow-secrets"
+  ],
+  "gives": [
+    "cloudflare/key-token"
+  ],
+  "cuts": [
+    {
+      "settings": [
+        "cloudflare/scoped-tokens"
+      ],
+      "limits": [
+        {
+          "thing": "cloudflare/key-token",
+          "to": {
+            "smaller": "The token still does what it was limited to, such as releasing that site."
+          }
+        }
+      ]
+    }
+  ],
+  "before": "If you connected them by storing a Cloudflare API token in GitHub, an attacker who can change the code a workflow runs may get that token.",
+  "after": "A token limited to one account or site still works there until it is deleted or expires.",
+  "evidence": [
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "CLOUDFLARE_API_TOKEN: Set to the Cloudflare API token you generated.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, GitHub Actions",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/external-cicd/github-actions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/external-cicd/github-actions.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          43,
+          43
+        ]
+      }
+    },
+    {
+      "supports": [
+        "link"
+      ],
+      "quote": "Don't store the value of CLOUDFLARE_API_TOKEN in your repository, as it gives access to deploy Workers on your account.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, GitHub Actions",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/external-cicd/github-actions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/external-cicd/github-actions.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          47,
+          47
+        ]
+      }
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "We recommend scoping these down as much as possible to limit the access of your token.",
+      "from": "vendor",
+      "source_name": "Cloudflare Docs, GitHub Actions",
+      "url": "https://github.com/cloudflare/cloudflare-docs/blob/f49b5fc508f04a2397764b2a5e27b3d723f01464/src/content/docs/workers/ci-cd/external-cicd/github-actions.mdx",
+      "read": "2026-12-26",
+      "repo": {
+        "repository": "cloudflare/cloudflare-docs",
+        "file": "src/content/docs/workers/ci-cd/external-cicd/github-actions.mdx",
+        "commit": "f49b5fc508f04a2397764b2a5e27b3d723f01464",
+        "lines": [
+          32,
+          32
+        ]
+      }
+    }
+  ]
+}

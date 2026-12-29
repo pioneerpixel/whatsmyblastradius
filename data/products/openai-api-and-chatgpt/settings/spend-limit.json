@@ -1,0 +1,65 @@
+{
+  "name": "Set a hard monthly spend limit for the OpenAI API",
+  "effect": "reach",
+  "limits": [
+    {
+      "thing": "key-api",
+      "to": {
+        "smaller": "A stolen key still works up to the limit, and spend can go slightly over it."
+      }
+    }
+  ],
+  "default": "The vendor doesn't say",
+  "recommended": "Set a monthly spend limit for the organization, each project or key, and turn on Enforce a hard limit.",
+  "advice_from": "ours",
+  "plan": {
+    "needs": "none",
+    "note": "OpenAI's page names no paid plan"
+  },
+  "audience": "everyone",
+  "who": "The vendor doesn't say",
+  "existing": "A limit on the organization or project covers its keys that already exist.",
+  "could_break": "Your own programs get errors once the limit is reached.",
+  "lockout": "Live programs stop when the hard limit is reached.",
+  "way_back": "Before: check your usual monthly spend and set alerts. After: raise or remove the limit in the same place. Traffic resumes once the change spreads.",
+  "check": "Open the Limits page and look at Spend.",
+  "evidence": [
+    {
+      "supports": [
+        "limit",
+        "lockout"
+      ],
+      "quote": "To stop traffic after tracked spend reaches a configured amount, enforce a hard spend limit for your organization, an individual project, or an API key.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Spend limits",
+      "url": "https://developers.openai.com/api/docs/guides/spend-limits",
+      "read": "2026-12-26"
+    },
+    {
+      "supports": [
+        "limit"
+      ],
+      "quote": "Enforcement is not instantaneous, so recorded spend can slightly exceed the configured amount.",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Spend limits",
+      "url": "https://developers.openai.com/api/docs/guides/spend-limits",
+      "read": "2026-12-26"
+    },
+    {
+      "read": "2026-12-28",
+      "supports": [
+        "existing",
+        "could_break",
+        "way_back",
+        "check"
+      ],
+      "where": "Configure a spend limit; Understand hard-limit behavior; Restore API traffic",
+      "from": "vendor",
+      "source_name": "OpenAI API docs, Spend limits",
+      "url": "https://developers.openai.com/api/docs/guides/spend-limits"
+    }
+  ],
+  "ours": [
+    "way_back"
+  ]
+}
